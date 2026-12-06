@@ -85,16 +85,11 @@ class SplitData:
 
 # ── classical ────────────────────────────────────────────────────────────────
 def _make_classical(family, params, y_train, calibrate=True):
+    #random forest 
     if family == 'RF':
         return RandomForestClassifier(**params, class_weight='balanced',
                                       n_jobs=-1, random_state=SEED)
     if family == 'SVM':
-        # probability=True fits an internal 5-fold Platt calibration on every
-        # fit. During a hyperparameter search that cost is wasted: selection is
-        # on ROC-AUC, which is invariant to any monotone rescaling of the score,
-        # so decision_function() ranks identically to the calibrated
-        # probability. Only the winning config is refitted calibrated, which is
-        # exactly the trick classical_config.py uses in DILI_proxy_clean.
         return SVC(**params, kernel='rbf', class_weight='balanced',
                    probability=calibrate, random_state=SEED)
     if family == 'XGB':

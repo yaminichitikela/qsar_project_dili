@@ -1,0 +1,11 @@
+endpoint,arm,selection,protocol,consensus,n_members,members,n_repeats,auc,auc_sd,ba,mcc,inflated
+dict,assay_new_only,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.7501639344262295,0.02771471772411231,0.709931693989071,0.42751098370417023,True
+dict,assay_new_structure,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.8545901639344262,0.02343048135757414,0.8102185792349725,0.6131896800901169,True
+dict,assay_old_only,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.7223406193078326,0.032466520081998865,0.6882650273224044,0.38494669473077886,True
+dict,assay_old_structure,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.8392714025500909,0.02368239621975961,0.7899089253187613,0.5722487083025062,True
+dict,structure,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.8502348362855608,0.02330350264694505,0.7974335748792271,0.5873520515592443,True
+dili,assay_new_only,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.676710358056266,0.021394333683419527,0.6512814364876386,0.3125728785140725,True
+dili,assay_new_structure,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.7612132352941176,0.020511389188821224,0.7099904092071612,0.43007815295163815,True
+dili,assay_old_only,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.6344762361466325,0.02204466374591966,0.6172820758738278,0.24218452568158333,True
+dili,assay_old_structure,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.7470588235294118,0.019581043515162745,0.7024936061381074,0.40864587512789435,True
+dili,structure,rungE,protocol_matched,consensus_full,8,gcn+gat+gin+sage+mvgnn+graphormer+gps_lap+gps_rwse,20,0.7136606651466311,0.01708419505629549,0.6777586681342873,0.3619642706835525,True

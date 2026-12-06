@@ -1,0 +1,56 @@
+\begin{table}[htbp]
+\centering
+\caption{\textit{(Part 3 of 6)} MMP summary assay (AID 720637) -- 10-fold cross-validation, 1:1 up-sampled train. Values are mean $\pm$ margin of error of the 95\% confidence interval, computed from the ten test-fold scores using a paired $t$-interval with the Nadeau--Bengio correction for the overlap between training sets. Following Wheeler (2020), the margin of error is rounded to one significant digit, or two when its leading digit is 1 or 2, and the mean is rounded to the same precision; percentage margins are in points. Best bold, second best underlined.}
+\label{tab:mmp_up_loo}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{CPT} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{CCR} & \textbf{ROC-AUC (95\% CI)} & \textbf{PR-AUC (95\% CI)} & \textbf{MCC} & \textbf{F1} \\
+ & & (\%) & (\%) & (\%) & & & & \\
+\midrule
+\multicolumn{9}{l}{\textit{Classical Machine Learning}} \\
+\midrule
+\multirow{2}{*}{Random Forest} & 0.5 & $54\,{\scriptstyle \pm 5}$ & $95.7\,{\scriptstyle \pm 2.8}$ & $74.8\,{\scriptstyle \pm 1.6}$ & \multirow{2}{*}{$0.897\,{\scriptstyle \pm 0.026}$} & \multirow{2}{*}{$0.68\,{\scriptstyle \pm 0.05}$} & $0.56\,{\scriptstyle \pm 0.04}$ & $0.60\,{\scriptstyle \pm 0.03}$ \\
+ & 0.8 & $20\,{\scriptstyle \pm 7}$ & {\boldmath$99.4\,{\scriptstyle \pm 0.3}$} & $60\,{\scriptstyle \pm 3}$ &  &  & $0.37\,{\scriptstyle \pm 0.07}$ & $0.31\,{\scriptstyle \pm 0.10}$ \\
+\multirow{2}{*}{SVM} & 0.5 & $48\,{\scriptstyle \pm 9}$ & $97.4\,{\scriptstyle \pm 0.9}$ & $73\,{\scriptstyle \pm 4}$ & \multirow{2}{*}{$0.903\,{\scriptstyle \pm 0.023}$} & \multirow{2}{*}{$0.70\,{\scriptstyle \pm 0.05}$} & $0.56\,{\scriptstyle \pm 0.06}$ & $0.59\,{\scriptstyle \pm 0.07}$ \\
+ & 0.8 & $36\,{\scriptstyle \pm 8}$ & $98.7\,{\scriptstyle \pm 0.5}$ & $67\,{\scriptstyle \pm 4}$ &  &  & $0.50\,{\scriptstyle \pm 0.07}$ & $0.50\,{\scriptstyle \pm 0.09}$ \\
+\multirow{2}{*}{XGBoost} & 0.5 & $65\,{\scriptstyle \pm 5}$ & $92.6\,{\scriptstyle \pm 2.1}$ & $79.0\,{\scriptstyle \pm 2.9}$ & \multirow{2}{*}{$0.891\,{\scriptstyle \pm 0.024}$} & \multirow{2}{*}{$0.67\,{\scriptstyle \pm 0.06}$} & $0.56\,{\scriptstyle \pm 0.06}$ & $0.63\,{\scriptstyle \pm 0.05}$ \\
+ & 0.8 & $44\,{\scriptstyle \pm 5}$ & $97.8\,{\scriptstyle \pm 0.6}$ & $70.6\,{\scriptstyle \pm 2.7}$ &  &  & $0.53\,{\scriptstyle \pm 0.06}$ & $0.56\,{\scriptstyle \pm 0.05}$ \\
+\midrule
+\multicolumn{9}{l}{\textit{Graph Neural Networks}} \\
+\midrule
+\multirow{2}{*}{GCN} & 0.5 & $81\,{\scriptstyle \pm 5}$ & $88\,{\scriptstyle \pm 3}$ & $84.5\,{\scriptstyle \pm 2.2}$ & \multirow{2}{*}{$0.915\,{\scriptstyle \pm 0.018}$} & \multirow{2}{*}{$0.69\,{\scriptstyle \pm 0.07}$} & $0.59\,{\scriptstyle \pm 0.05}$ & $0.64\,{\scriptstyle \pm 0.04}$ \\
+ & 0.8 & $67\,{\scriptstyle \pm 7}$ & $95.1\,{\scriptstyle \pm 1.3}$ & $81\,{\scriptstyle \pm 3}$ &  &  & $0.63\,{\scriptstyle \pm 0.06}$ & $0.68\,{\scriptstyle \pm 0.05}$ \\
+\multirow{2}{*}{GAT} & 0.5 & $81\,{\scriptstyle \pm 4}$ & $86.4\,{\scriptstyle \pm 1.9}$ & $83.5\,{\scriptstyle \pm 1.8}$ & \multirow{2}{*}{$0.906\,{\scriptstyle \pm 0.017}$} & \multirow{2}{*}{$0.68\,{\scriptstyle \pm 0.08}$} & $0.56\,{\scriptstyle \pm 0.03}$ & $0.619\,{\scriptstyle \pm 0.029}$ \\
+ & 0.8 & $68\,{\scriptstyle \pm 6}$ & $93.9\,{\scriptstyle \pm 1.1}$ & $81.0\,{\scriptstyle \pm 2.8}$ &  &  & $0.61\,{\scriptstyle \pm 0.04}$ & $0.67\,{\scriptstyle \pm 0.03}$ \\
+\multirow{2}{*}{GIN} & 0.5 & $77\,{\scriptstyle \pm 5}$ & $91.6\,{\scriptstyle \pm 2.1}$ & $84.4\,{\scriptstyle \pm 2.4}$ & \multirow{2}{*}{$0.923\,{\scriptstyle \pm 0.017}$} & \multirow{2}{*}{$0.73\,{\scriptstyle \pm 0.06}$} & $0.63\,{\scriptstyle \pm 0.05}$ & $0.68\,{\scriptstyle \pm 0.04}$ \\
+ & 0.8 & $67\,{\scriptstyle \pm 6}$ & $95.7\,{\scriptstyle \pm 1.2}$ & $81.4\,{\scriptstyle \pm 2.7}$ &  &  & \underline{$0.65\,{\scriptstyle \pm 0.04}$} & \underline{$0.70\,{\scriptstyle \pm 0.04}$} \\
+\multirow{2}{*}{SAGE} & 0.5 & $79\,{\scriptstyle \pm 6}$ & $89.2\,{\scriptstyle \pm 2.8}$ & $84.1\,{\scriptstyle \pm 2.5}$ & \multirow{2}{*}{$0.912\,{\scriptstyle \pm 0.019}$} & \multirow{2}{*}{$0.70\,{\scriptstyle \pm 0.07}$} & $0.59\,{\scriptstyle \pm 0.05}$ & $0.65\,{\scriptstyle \pm 0.04}$ \\
+ & 0.8 & $63\,{\scriptstyle \pm 6}$ & $95.5\,{\scriptstyle \pm 0.7}$ & $79.3\,{\scriptstyle \pm 2.8}$ &  &  & $0.61\,{\scriptstyle \pm 0.04}$ & $0.67\,{\scriptstyle \pm 0.04}$ \\
+\midrule
+\multicolumn{9}{l}{\textit{Multi-View Graph Neural Network}} \\
+\midrule
+\multirow{2}{*}{MV-GNN$^_{cross}$} & 0.5 & $78\,{\scriptstyle \pm 8}$ & $89\,{\scriptstyle \pm 5}$ & $84\,{\scriptstyle \pm 3}$ & \multirow{2}{*}{$0.907\,{\scriptstyle \pm 0.026}$} & \multirow{2}{*}{$0.70\,{\scriptstyle \pm 0.06}$} & $0.59\,{\scriptstyle \pm 0.07}$ & $0.65\,{\scriptstyle \pm 0.06}$ \\
+ & 0.8 & $64\,{\scriptstyle \pm 7}$ & $95.6\,{\scriptstyle \pm 1.7}$ & $79.8\,{\scriptstyle \pm 2.9}$ &  &  & $0.63\,{\scriptstyle \pm 0.05}$ & $0.67\,{\scriptstyle \pm 0.04}$ \\
+\midrule
+\multicolumn{9}{l}{\textit{Graph Transformers}} \\
+\midrule
+\multirow{2}{*}{Graphormer} & 0.5 & $85\,{\scriptstyle \pm 5}$ & $75\,{\scriptstyle \pm 7}$ & $80.2\,{\scriptstyle \pm 2.9}$ & \multirow{2}{*}{$0.880\,{\scriptstyle \pm 0.027}$} & \multirow{2}{*}{$0.61\,{\scriptstyle \pm 0.07}$} & $0.46\,{\scriptstyle \pm 0.06}$ & $0.52\,{\scriptstyle \pm 0.05}$ \\
+ & 0.8 & $72\,{\scriptstyle \pm 9}$ & $86\,{\scriptstyle \pm 4}$ & $79\,{\scriptstyle \pm 4}$ &  &  & $0.49\,{\scriptstyle \pm 0.07}$ & $0.57\,{\scriptstyle \pm 0.06}$ \\
+\multirow{2}{*}{GraphGPS} & 0.5 & \underline{$86\,{\scriptstyle \pm 4}$} & $81\,{\scriptstyle \pm 5}$ & $83.7\,{\scriptstyle \pm 2.4}$ & \multirow{2}{*}{$0.914\,{\scriptstyle \pm 0.017}$} & \multirow{2}{*}{$0.71\,{\scriptstyle \pm 0.04}$} & $0.53\,{\scriptstyle \pm 0.06}$ & $0.58\,{\scriptstyle \pm 0.05}$ \\
+ & 0.8 & $78\,{\scriptstyle \pm 6}$ & $89\,{\scriptstyle \pm 4}$ & $83.4\,{\scriptstyle \pm 2.3}$ &  &  & $0.58\,{\scriptstyle \pm 0.06}$ & $0.64\,{\scriptstyle \pm 0.05}$ \\
+\midrule
+\multicolumn{9}{l}{\textit{Consensus Ensembles}} \\
+\midrule
+\multirow{2}{*}{Consensus-Classical} & 0.5 & $53\,{\scriptstyle \pm 6}$ & $96.6\,{\scriptstyle \pm 1.2}$ & $74.8\,{\scriptstyle \pm 2.9}$ & \multirow{2}{*}{$0.903\,{\scriptstyle \pm 0.024}$} & \multirow{2}{*}{$0.70\,{\scriptstyle \pm 0.05}$} & $0.57\,{\scriptstyle \pm 0.05}$ & $0.61\,{\scriptstyle \pm 0.04}$ \\
+ & 0.8 & $32\,{\scriptstyle \pm 6}$ & \underline{$99.10\,{\scriptstyle \pm 0.20}$} & $65.7\,{\scriptstyle \pm 2.9}$ &  &  & $0.49\,{\scriptstyle \pm 0.06}$ & $0.47\,{\scriptstyle \pm 0.07}$ \\
+\multirow{2}{*}{Consensus-GNN} & 0.5 & $80\,{\scriptstyle \pm 4}$ & $90.7\,{\scriptstyle \pm 1.5}$ & {\boldmath$85.4\,{\scriptstyle \pm 2.0}$} & \multirow{2}{*}{\underline{$0.924\,{\scriptstyle \pm 0.016}$}} & \multirow{2}{*}{\underline{$0.74\,{\scriptstyle \pm 0.07}$}} & $0.63\,{\scriptstyle \pm 0.03}$ & $0.683\,{\scriptstyle \pm 0.028}$ \\
+ & 0.8 & $63\,{\scriptstyle \pm 6}$ & $96.6\,{\scriptstyle \pm 0.9}$ & $80\,{\scriptstyle \pm 3}$ &  &  & $0.65\,{\scriptstyle \pm 0.05}$ & $0.69\,{\scriptstyle \pm 0.05}$ \\
+\multirow{2}{*}{Consensus-GT} & 0.5 & {\boldmath$87\,{\scriptstyle \pm 4}$} & $82\,{\scriptstyle \pm 6}$ & $84\,{\scriptstyle \pm 3}$ & \multirow{2}{*}{$0.916\,{\scriptstyle \pm 0.019}$} & \multirow{2}{*}{$0.71\,{\scriptstyle \pm 0.06}$} & $0.54\,{\scriptstyle \pm 0.07}$ & $0.59\,{\scriptstyle \pm 0.06}$ \\
+ & 0.8 & $72\,{\scriptstyle \pm 6}$ & $92\,{\scriptstyle \pm 3}$ & $82.0\,{\scriptstyle \pm 2.9}$ &  &  & $0.60\,{\scriptstyle \pm 0.06}$ & $0.66\,{\scriptstyle \pm 0.05}$ \\
+\multirow{2}{*}{Consensus (Full)} & 0.5 & $78\,{\scriptstyle \pm 5}$ & $92.9\,{\scriptstyle \pm 1.5}$ & \underline{$85.2\,{\scriptstyle \pm 2.4}$} & \multirow{2}{*}{{\boldmath$0.932\,{\scriptstyle \pm 0.016}$}} & \multirow{2}{*}{{\boldmath$0.77\,{\scriptstyle \pm 0.05}$}} & {\boldmath$0.66\,{\scriptstyle \pm 0.04}$} & {\boldmath$0.71\,{\scriptstyle \pm 0.04}$} \\
+ & 0.8 & $46\,{\scriptstyle \pm 6}$ & $98.6\,{\scriptstyle \pm 0.7}$ & $72.3\,{\scriptstyle \pm 2.9}$ &  &  & $0.59\,{\scriptstyle \pm 0.05}$ & $0.60\,{\scriptstyle \pm 0.06}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

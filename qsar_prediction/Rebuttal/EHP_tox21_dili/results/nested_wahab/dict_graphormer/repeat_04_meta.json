@@ -1,0 +1,24 @@
+{
+  "repeat": 4,
+  "auc": 0.6249329039184112,
+  "inner": 0.7506105912061796,
+  "inner_sd": 0.03864457625563227,
+  "cand": 6,
+  "n_test": 177,
+  "secs": 1874.3,
+  "cfg_hidden": 256,
+  "cfg_num_layers": 4,
+  "cfg_num_heads": 8,
+  "cfg_dropout": 0.4,
+  "cfg_weight_decay": 0.0001,
+  "config": {
+    "batch_size": 64,
+    "lr": 0.0003,
+    "hidden": 256,
+    "num_layers": 4,
+    "num_heads": 8,
+    "dropout": 0.4,
+    "weight_decay": 0.0001,
+    "sign_flip": true
+  }
+}

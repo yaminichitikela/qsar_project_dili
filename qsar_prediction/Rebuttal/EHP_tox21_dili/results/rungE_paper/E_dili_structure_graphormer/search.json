@@ -1,0 +1,120 @@
+{
+  "chosen": 6,
+  "scores": [
+    0.7324924924924925,
+    0.7331531531531532,
+    0.7376876876876878,
+    0.7338738738738739,
+    0.677957957957958,
+    0.7366366366366366,
+    0.7405405405405405,
+    0.7254054054054054
+  ],
+  "hp_folds": 3,
+  "candidates": [
+    {
+      "hidden": 256,
+      "heads": 8,
+      "layers": 4,
+      "dropout": 0.2461,
+      "lr": 0.00222774,
+      "weight_decay": 1.1759e-06,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 20,
+      "lam": 1.0,
+      "extra_encoder": 128
+    },
+    {
+      "hidden": 256,
+      "heads": 8,
+      "layers": 3,
+      "dropout": 0.3304,
+      "lr": 0.0015396,
+      "weight_decay": 9.2696e-05,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 20,
+      "lam": 1.0,
+      "extra_encoder": 128
+    },
+    {
+      "hidden": 128,
+      "heads": 4,
+      "layers": 5,
+      "dropout": 0.3253,
+      "lr": 0.00074446,
+      "weight_decay": 1.93918e-05,
+      "batch_size": 64,
+      "max_epochs": 300,
+      "patience": 40,
+      "lam": 1.0,
+      "extra_encoder": 128
+    },
+    {
+      "hidden": 256,
+      "heads": 4,
+      "layers": 4,
+      "dropout": 0.4641,
+      "lr": 0.0029085,
+      "weight_decay": 0.0005261639,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 40,
+      "lam": 1.0,
+      "extra_encoder": 128
+    },
+    {
+      "hidden": 128,
+      "heads": 4,
+      "layers": 5,
+      "dropout": 0.4334,
+      "lr": 0.00011869,
+      "weight_decay": 0.0009210345,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 20,
+      "lam": 1.0,
+      "extra_encoder": 128
+    },
+    {
+      "hidden": 256,
+      "heads": 4,
+      "layers": 4,
+      "dropout": 0.2062,
+      "lr": 0.00109983,
+      "weight_decay": 0.0001642057,
+      "batch_size": 64,
+      "max_epochs": 300,
+      "patience": 20,
+      "lam": 1.0,
+      "extra_encoder": 128
+    },
+    {
+      "hidden": 256,
+      "heads": 4,
+      "layers": 4,
+      "dropout": 0.3567,
+      "lr": 0.00111668,
+      "weight_decay": 0.0001050639,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 20,
+      "lam": 1.0,
+      "extra_encoder": 128
+    },
+    {
+      "hidden": 256,
+      "heads": 8,
+      "layers": 4,
+      "dropout": 0.2374,
+      "lr": 0.00020129,
+      "weight_decay": 6.417e-06,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 20,
+      "lam": 1.0,
+      "extra_encoder": 128
+    }
+  ]
+}

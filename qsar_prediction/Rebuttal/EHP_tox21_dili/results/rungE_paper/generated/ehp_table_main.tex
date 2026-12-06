@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering
+\caption{Comparison with the published expanded Tox21 models of
+Xu~\textit{et al.}~\cite{xu2026expanded} on their DILI and DICT data sets, under
+their evaluation protocol. Published values are the best-performing cell of
+their Table~S3 for each feature set, taken over 19 feature-selection settings
+and five classifiers. Our values are the consensus of seven graph models. Both
+are means $\pm$ standard deviation over the same 20 stratified 70/30 splits,
+to two decimal places.}
+\label{tab:ehp_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{DILI}} & \multicolumn{3}{c}{\textbf{DICT}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Feature set} & \textbf{AUC-ROC} & \textbf{BA} & \textbf{MCC} & \textbf{AUC-ROC} & \textbf{BA} & \textbf{MCC} \\
+\midrule
+\multicolumn{7}{l}{\textit{Xu~et al.\ (best cell per feature set, Table~S3)}} \\
+\midrule
+Structure only & 0.73 $\pm$ 0.03 & 0.70 $\pm$ 0.02 & 0.40 $\pm$ 0.04 & 0.80 $\pm$ 0.04 & 0.76 $\pm$ 0.03 & 0.51 $\pm$ 0.06 \\
+Assay (new) + Structure & 0.74 $\pm$ 0.03 & 0.70 $\pm$ 0.02 & 0.41 $\pm$ 0.04 & 0.82 $\pm$ 0.02 & 0.76 $\pm$ 0.02 & 0.53 $\pm$ 0.05 \\
+Assay (old) + Structure & 0.74 $\pm$ 0.03 & 0.69 $\pm$ 0.02 & 0.40 $\pm$ 0.04 & 0.83 $\pm$ 0.02 & 0.77 $\pm$ 0.02 & 0.53 $\pm$ 0.04 \\
+Assay only (new) & 0.65 $\pm$ 0.03 & 0.62 $\pm$ 0.02 & 0.26 $\pm$ 0.04 & 0.69 $\pm$ 0.02 & 0.66 $\pm$ 0.02 & 0.34 $\pm$ 0.04 \\
+Assay only (old) & 0.62 $\pm$ 0.03 & 0.61 $\pm$ 0.02 & 0.23 $\pm$ 0.05 & 0.66 $\pm$ 0.04 & 0.65 $\pm$ 0.03 & 0.30 $\pm$ 0.07 \\
+\midrule
+\multicolumn{7}{l}{\textit{This work (consensus of seven graph models)}} \\
+\midrule
+Structure only & 0.71 $\pm$ 0.02 & 0.68 $\pm$ 0.02 & 0.36 $\pm$ 0.03 & 0.85 $\pm$ 0.02 & 0.80 $\pm$ 0.03 & 0.59 $\pm$ 0.06 \\
+Assay (new) + Structure & 0.76 $\pm$ 0.02 & 0.71 $\pm$ 0.02 & 0.43 $\pm$ 0.04 & 0.85 $\pm$ 0.02 & 0.80 $\pm$ 0.02 & 0.60 $\pm$ 0.04 \\
+Assay (old) + Structure & 0.75 $\pm$ 0.02 & 0.70 $\pm$ 0.02 & 0.41 $\pm$ 0.03 & 0.84 $\pm$ 0.02 & 0.79 $\pm$ 0.03 & 0.57 $\pm$ 0.05 \\
+Assay only (new) & 0.68 $\pm$ 0.02 & 0.65 $\pm$ 0.02 & 0.31 $\pm$ 0.03 & 0.76 $\pm$ 0.03 & 0.72 $\pm$ 0.03 & 0.44 $\pm$ 0.05 \\
+Assay only (old) & 0.64 $\pm$ 0.02 & 0.62 $\pm$ 0.02 & 0.25 $\pm$ 0.03 & 0.73 $\pm$ 0.03 & 0.69 $\pm$ 0.03 & 0.38 $\pm$ 0.05 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

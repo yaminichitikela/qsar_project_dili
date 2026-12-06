@@ -1,0 +1,11 @@
+arm,endpoint,sel_method,cutoff,model,pub_auc
+assay_new_only,DICT,xgboost,20.0,xgboost,0.69
+assay_new_structure,DICT,xgboost,60.0,xgboost,0.82
+assay_old_only,DICT,xgboost,60.0,xgboost,0.66
+assay_old_structure,DICT,xgboost,60.0,xgboost,0.83
+structure,DICT,xgboost,100.0,nb,0.8
+assay_new_only,DILI,xgboost,40.0,rf,0.65
+assay_new_structure,DILI,xgboost,160.0,xgboost,0.74
+assay_old_only,DILI,xgboost,60.0,rf,0.62
+assay_old_structure,DILI,xgboost,160.0,xgboost,0.74
+structure,DILI,xgboost,160.0,nb,0.73

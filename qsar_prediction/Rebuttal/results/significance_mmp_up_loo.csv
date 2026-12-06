@@ -1,0 +1,7 @@
+Assay,SplitScheme,Comparison,Model_A,Model_B,n_train_basis,N,MeanROCAUC_A,MeanROCAUC_B,MeanDiff,CorrectedT_stat,CorrectedT_pvalue,Wilcoxon_pvalue,CorrectedT_pvalue_Holm,Wilcoxon_pvalue_Holm,Significant_at_0.05_Holm
+AID_720637 (MMP summary),"LOO (10-fold), up-sampled",Best GNN vs. best classical,GIN,SVM,distinct,10,0.9226,0.9033,0.0192,2.093,0.0659,0.0039,0.0659,0.006,False
+AID_720637 (MMP summary),"LOO (10-fold), up-sampled",Consensus vs. best classical,CONSENSUS,SVM,distinct,10,0.9319,0.9033,0.0286,3.8368,0.004,0.002,0.0081,0.006,True
+AID_720637 (MMP summary),"LOO (10-fold), up-sampled",Consensus vs. best individual,CONSENSUS,GIN,distinct,10,0.9319,0.9226,0.0094,4.101,0.0027,0.002,0.0081,0.006,True
+AID_720637 (MMP summary),"LOO (10-fold), up-sampled",Best GNN vs. best classical,GIN,SVM,rows,10,0.9226,0.9033,0.0192,2.3867,0.0408,0.0039,0.0408,0.006,True
+AID_720637 (MMP summary),"LOO (10-fold), up-sampled",Consensus vs. best classical,CONSENSUS,SVM,rows,10,0.9319,0.9033,0.0286,4.375,0.0018,0.002,0.0036,0.006,True
+AID_720637 (MMP summary),"LOO (10-fold), up-sampled",Consensus vs. best individual,CONSENSUS,GIN,rows,10,0.9319,0.9226,0.0094,4.6764,0.0012,0.002,0.0036,0.006,True

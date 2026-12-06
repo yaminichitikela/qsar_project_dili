@@ -1,0 +1,180 @@
+% =====================================================================
+% CHANGE 1 -- main_paper.tex : REPLACE the Results subsection body
+%   \subsection{Comparison with Published DILI and DICT Models}
+% The old first paragraph cited Table~\ref{tab:ehp_comparison}; that table
+% is deleted and the baseline now appears in the figure.
+% =====================================================================
+
+\subsection{Comparison with Published DILI and DICT Models}
+
+\textbf{Figure~\ref{fig:ehp_dili}} compares the graph model consensus with the
+best-performing published model of Xu~\textit{et al.}~\cite{xu2026expanded} for
+each of the five feature categories on their DILI data set, under their
+evaluation protocol. The corresponding DICT comparison is given in
+Supplementary Figure~\ref{fig:ehp_dict}, and per-model results for both
+endpoints in Supplementary Table~\ref{tab:ehp_comparison_full}.
+
+The consensus sits above the published baseline on four of the five DILI
+feature categories. The margin is largest where assay readouts are used
+without structural descriptors: AUC-ROC rises from 0.65 to 0.68 on the
+expanded assay panel and from 0.62 to 0.64 on the legacy panel. Where the two
+feature types are combined the margin narrows, to 0.74 against 0.76 for
+Assay (new) + Structure and 0.74 against 0.75 for Assay (old) + Structure. On
+structural descriptors alone the consensus does not exceed the baseline,
+reaching 0.71 against their 0.73. Balanced accuracy and MCC track AUC-ROC in
+each category; the MCC difference is the most visible in the figure, rising
+from 0.23 to 0.25 on the legacy assay panel and from 0.26 to 0.31 on the
+expanded panel. On DICT the ordering is the same but the margins are wider
+throughout, from 0.009 to 0.071 AUC-ROC
+(Supplementary Figure~\ref{fig:ehp_dict}).
+
+The comparison also reproduces the central finding of
+Xu~\textit{et al.}~\cite{xu2026expanded}, that the expanded assay panel is more
+informative than the legacy panel, and locates where that advantage acts. Used
+on their own, the expanded readouts outperform the legacy ones by 0.043
+AUC-ROC on DILI and 0.034 on DICT, slightly larger than the 0.03 separating the
+published models on both endpoints. Once structural descriptors are added the
+advantage largely disappears, falling to 0.015 on DILI and 0.014 on DICT. The
+expanded panel therefore carries information the legacy panel does not, but
+much of that information is also recoverable from molecular structure, so the
+gain from expanding the panel is realised mainly when assay data are used
+alone.
+
+The consensus performs similarly to the individual graph models rather than
+substantially better. Across the five DILI categories the best individual
+model exceeds the consensus by 0.002 to 0.006 AUC-ROC, and on DICT the
+consensus leads by up to 0.016; in every category the two agree to within one
+standard deviation. Its value is therefore not a gain in accuracy but the
+removal of a selection step, since it is defined before evaluation and
+requires no choice of architecture after the test folds have been scored.
+
+Consistent with the hyperparameter analysis reported by
+Xu~\textit{et al.}\ for their own classifiers, tuning yielded no measurable
+benefit for the graph models on these data sets. Across four architectures and
+both endpoints, nested hyperparameter selection changed AUC-ROC by between
+$-0.009$ and $+0.005$, within the variation across test folds.
+
+The comparison retains the evaluation protocol of
+Xu~\textit{et al.}~\cite{xu2026expanded} throughout, including feature
+selection computed on the full data set and a classification threshold
+determined on the test fold. The values in Figure~\ref{fig:ehp_dili} are
+therefore comparable with their published values but are not estimates of
+performance on unseen compounds. Under per-fold feature selection and a
+validation-fold threshold, the same models reach AUC-ROC 0.61 on DILI and
+0.71 on DICT.
+
+
+% =====================================================================
+% CHANGE 2 -- main_paper.tex : the figure float (replaces the old one)
+% =====================================================================
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_ehp_dili.pdf}
+    \caption{Graph model consensus compared with the best-performing published
+    model of Xu~\textit{et al.}~\cite{xu2026expanded} (baseline) for predicting
+    DILI potential, for each of the five feature categories, with the baseline
+    model, feature selection method and feature composition shown beneath the
+    panel. Hatched bars are the published baseline and solid bars the graph
+    consensus. Results are presented as mean $\pm$ standard deviation (SD), and
+    the error bars represent the SD of 20 model iterations. Note: AUC-ROC, area
+    under the receiver operating characteristic curve; BA, balanced accuracy;
+    MCC, Matthews correlation coefficient; NB, naive Bayes; RF, random forest;
+    XGBoost, eXtreme gradient boosting.}
+    \label{fig:ehp_dili}
+\end{figure*}
+
+
+% =====================================================================
+% CHANGE 3 -- main_paper.tex : DELETE
+%   the whole \begin{table*} ... \end{table*} float labelled
+%   tab:ehp_comparison, and any \ref{tab:ehp_comparison} in the text
+%   (the replacement body above no longer cites it).
+% =====================================================================
+
+
+% =====================================================================
+% CHANGE 4 -- tables.tex : ADD the DICT figure to the appendix
+% =====================================================================
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_ehp_dict.pdf}
+    \caption{Graph model consensus compared with the best-performing published
+    model of Xu~\textit{et al.}~\cite{xu2026expanded} (baseline) for predicting
+    DICT potential, for each of the five feature categories. Hatched bars are
+    the published baseline and solid bars the graph consensus. Results are
+    presented as mean $\pm$ standard deviation (SD), and the error bars
+    represent the SD of 20 model iterations.}
+    \label{fig:ehp_dict}
+\end{figure*}
+
+
+% =====================================================================
+% CHANGE 5 -- tables.tex : the per-model table, SDs to two decimals
+%   (replaces the previous tab:ehp_comparison_full)
+%   -> see generated/ehp_table_appendix.tex
+% =====================================================================
+\begin{table*}[t]
+\centering
+\caption{Per-model results on the expanded Tox21 DILI and DICT data sets of
+Xu~\textit{et al.}~\cite{xu2026expanded}, under their evaluation protocol.
+Values are mean $\pm$ standard deviation over their 20 stratified 70/30
+splits, to two decimal places. The consensus averages the predicted
+probabilities of the seven graph models.}
+\label{tab:ehp_comparison_full}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+ & & \multicolumn{4}{c}{\textbf{DILI}} & \multicolumn{4}{c}{\textbf{DICT}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+\textbf{Feature set} & \textbf{Model} & \textbf{AUC-ROC} & \textbf{BA} & \textbf{MCC} & \textbf{F1}
+ & \textbf{AUC-ROC} & \textbf{BA} & \textbf{MCC} & \textbf{F1} \\
+\midrule
+\multirow{8}{*}{Structure only} & GCN & 0.72 $\pm$ 0.02 & 0.68 $\pm$ 0.02 & 0.36 $\pm$ 0.03 & 0.67 $\pm$ 0.04 & 0.84 $\pm$ 0.02 & 0.79 $\pm$ 0.03 & 0.56 $\pm$ 0.05 & 0.81 $\pm$ 0.04 \\
+ & GAT & 0.70 $\pm$ 0.02 & 0.66 $\pm$ 0.02 & 0.33 $\pm$ 0.04 & 0.65 $\pm$ 0.04 & 0.84 $\pm$ 0.02 & 0.79 $\pm$ 0.03 & 0.57 $\pm$ 0.06 & 0.81 $\pm$ 0.04 \\
+ & GIN & 0.71 $\pm$ 0.02 & 0.67 $\pm$ 0.02 & 0.35 $\pm$ 0.03 & 0.65 $\pm$ 0.04 & 0.84 $\pm$ 0.03 & 0.79 $\pm$ 0.03 & 0.57 $\pm$ 0.05 & 0.82 $\pm$ 0.04 \\
+ & GraphSAGE & 0.71 $\pm$ 0.02 & 0.68 $\pm$ 0.02 & 0.36 $\pm$ 0.03 & 0.67 $\pm$ 0.05 & 0.84 $\pm$ 0.02 & 0.79 $\pm$ 0.03 & 0.57 $\pm$ 0.05 & 0.82 $\pm$ 0.03 \\
+ & MV-GNN$^{\text{cross}}$ & 0.71 $\pm$ 0.02 & 0.67 $\pm$ 0.02 & 0.35 $\pm$ 0.03 & 0.66 $\pm$ 0.04 & 0.85 $\pm$ 0.02 & 0.79 $\pm$ 0.03 & 0.58 $\pm$ 0.06 & 0.81 $\pm$ 0.04 \\
+ & Graphormer & 0.71 $\pm$ 0.02 & 0.67 $\pm$ 0.01 & 0.35 $\pm$ 0.03 & 0.67 $\pm$ 0.03 & 0.85 $\pm$ 0.02 & 0.80 $\pm$ 0.03 & 0.59 $\pm$ 0.05 & 0.83 $\pm$ 0.02 \\
+ & GraphGPS & 0.71 $\pm$ 0.01 & 0.67 $\pm$ 0.01 & 0.35 $\pm$ 0.03 & 0.67 $\pm$ 0.03 & 0.85 $\pm$ 0.02 & 0.79 $\pm$ 0.03 & 0.57 $\pm$ 0.05 & 0.81 $\pm$ 0.03 \\
+ & \textbf{Consensus} & 0.71 $\pm$ 0.02 & 0.68 $\pm$ 0.02 & 0.36 $\pm$ 0.03 & 0.67 $\pm$ 0.04 & 0.85 $\pm$ 0.02 & 0.80 $\pm$ 0.03 & 0.59 $\pm$ 0.06 & 0.82 $\pm$ 0.04 \\
+\midrule
+\multirow{8}{*}{Assay (new) + Structure} & GCN & 0.75 $\pm$ 0.02 & 0.70 $\pm$ 0.02 & 0.42 $\pm$ 0.04 & 0.68 $\pm$ 0.04 & 0.84 $\pm$ 0.03 & 0.79 $\pm$ 0.02 & 0.58 $\pm$ 0.05 & 0.80 $\pm$ 0.03 \\
+ & GAT & 0.76 $\pm$ 0.02 & 0.70 $\pm$ 0.01 & 0.42 $\pm$ 0.03 & 0.69 $\pm$ 0.03 & 0.85 $\pm$ 0.02 & 0.80 $\pm$ 0.03 & 0.60 $\pm$ 0.05 & 0.82 $\pm$ 0.03 \\
+ & GIN & 0.76 $\pm$ 0.02 & 0.71 $\pm$ 0.02 & 0.42 $\pm$ 0.04 & 0.69 $\pm$ 0.03 & 0.84 $\pm$ 0.02 & 0.79 $\pm$ 0.02 & 0.57 $\pm$ 0.05 & 0.80 $\pm$ 0.03 \\
+ & GraphSAGE & 0.76 $\pm$ 0.02 & 0.71 $\pm$ 0.02 & 0.42 $\pm$ 0.04 & 0.69 $\pm$ 0.03 & 0.84 $\pm$ 0.02 & 0.80 $\pm$ 0.02 & 0.59 $\pm$ 0.05 & 0.82 $\pm$ 0.03 \\
+ & MV-GNN$^{\text{cross}}$ & 0.76 $\pm$ 0.02 & 0.71 $\pm$ 0.02 & 0.42 $\pm$ 0.04 & 0.69 $\pm$ 0.03 & 0.85 $\pm$ 0.02 & 0.80 $\pm$ 0.02 & 0.59 $\pm$ 0.05 & 0.81 $\pm$ 0.02 \\
+ & Graphormer & 0.75 $\pm$ 0.02 & 0.71 $\pm$ 0.02 & 0.42 $\pm$ 0.04 & 0.69 $\pm$ 0.04 & 0.85 $\pm$ 0.02 & 0.80 $\pm$ 0.02 & 0.58 $\pm$ 0.04 & 0.79 $\pm$ 0.04 \\
+ & GraphGPS & 0.75 $\pm$ 0.02 & 0.70 $\pm$ 0.02 & 0.42 $\pm$ 0.04 & 0.68 $\pm$ 0.03 & 0.85 $\pm$ 0.03 & 0.80 $\pm$ 0.02 & 0.59 $\pm$ 0.05 & 0.80 $\pm$ 0.03 \\
+ & \textbf{Consensus} & 0.76 $\pm$ 0.02 & 0.71 $\pm$ 0.02 & 0.43 $\pm$ 0.04 & 0.69 $\pm$ 0.04 & 0.85 $\pm$ 0.02 & 0.80 $\pm$ 0.02 & 0.60 $\pm$ 0.04 & 0.81 $\pm$ 0.03 \\
+\midrule
+\multirow{8}{*}{Assay (old) + Structure} & GCN & 0.74 $\pm$ 0.02 & 0.69 $\pm$ 0.02 & 0.39 $\pm$ 0.03 & 0.67 $\pm$ 0.04 & 0.83 $\pm$ 0.03 & 0.77 $\pm$ 0.03 & 0.54 $\pm$ 0.05 & 0.78 $\pm$ 0.04 \\
+ & GAT & 0.75 $\pm$ 0.02 & 0.70 $\pm$ 0.02 & 0.41 $\pm$ 0.04 & 0.68 $\pm$ 0.04 & 0.83 $\pm$ 0.03 & 0.78 $\pm$ 0.02 & 0.56 $\pm$ 0.05 & 0.79 $\pm$ 0.03 \\
+ & GIN & 0.75 $\pm$ 0.02 & 0.69 $\pm$ 0.02 & 0.40 $\pm$ 0.03 & 0.67 $\pm$ 0.04 & 0.83 $\pm$ 0.03 & 0.78 $\pm$ 0.03 & 0.55 $\pm$ 0.05 & 0.79 $\pm$ 0.03 \\
+ & GraphSAGE & 0.74 $\pm$ 0.02 & 0.69 $\pm$ 0.02 & 0.39 $\pm$ 0.05 & 0.69 $\pm$ 0.03 & 0.83 $\pm$ 0.03 & 0.78 $\pm$ 0.03 & 0.55 $\pm$ 0.06 & 0.79 $\pm$ 0.04 \\
+ & MV-GNN$^{\text{cross}}$ & 0.75 $\pm$ 0.02 & 0.70 $\pm$ 0.02 & 0.41 $\pm$ 0.04 & 0.69 $\pm$ 0.03 & 0.83 $\pm$ 0.03 & 0.78 $\pm$ 0.03 & 0.55 $\pm$ 0.05 & 0.78 $\pm$ 0.04 \\
+ & Graphormer & 0.72 $\pm$ 0.02 & 0.68 $\pm$ 0.02 & 0.37 $\pm$ 0.04 & 0.66 $\pm$ 0.04 & 0.83 $\pm$ 0.02 & 0.77 $\pm$ 0.02 & 0.54 $\pm$ 0.04 & 0.78 $\pm$ 0.03 \\
+ & GraphGPS & 0.74 $\pm$ 0.02 & 0.70 $\pm$ 0.02 & 0.40 $\pm$ 0.04 & 0.68 $\pm$ 0.04 & 0.84 $\pm$ 0.02 & 0.79 $\pm$ 0.03 & 0.57 $\pm$ 0.05 & 0.79 $\pm$ 0.04 \\
+ & \textbf{Consensus} & 0.75 $\pm$ 0.02 & 0.70 $\pm$ 0.02 & 0.41 $\pm$ 0.03 & 0.69 $\pm$ 0.03 & 0.84 $\pm$ 0.02 & 0.79 $\pm$ 0.03 & 0.57 $\pm$ 0.05 & 0.80 $\pm$ 0.04 \\
+\midrule
+\multirow{8}{*}{Assay only (new)} & GCN & 0.67 $\pm$ 0.02 & 0.64 $\pm$ 0.02 & 0.29 $\pm$ 0.04 & 0.63 $\pm$ 0.05 & 0.74 $\pm$ 0.02 & 0.70 $\pm$ 0.02 & 0.40 $\pm$ 0.04 & 0.73 $\pm$ 0.04 \\
+ & GAT & 0.67 $\pm$ 0.02 & 0.65 $\pm$ 0.02 & 0.31 $\pm$ 0.05 & 0.65 $\pm$ 0.04 & 0.74 $\pm$ 0.03 & 0.70 $\pm$ 0.02 & 0.41 $\pm$ 0.05 & 0.73 $\pm$ 0.05 \\
+ & GIN & 0.68 $\pm$ 0.02 & 0.65 $\pm$ 0.02 & 0.32 $\pm$ 0.04 & 0.66 $\pm$ 0.04 & 0.74 $\pm$ 0.03 & 0.71 $\pm$ 0.03 & 0.41 $\pm$ 0.06 & 0.72 $\pm$ 0.06 \\
+ & GraphSAGE & 0.67 $\pm$ 0.03 & 0.64 $\pm$ 0.02 & 0.29 $\pm$ 0.05 & 0.64 $\pm$ 0.04 & 0.74 $\pm$ 0.03 & 0.71 $\pm$ 0.02 & 0.42 $\pm$ 0.04 & 0.74 $\pm$ 0.05 \\
+ & MV-GNN$^{\text{cross}}$ & 0.67 $\pm$ 0.02 & 0.64 $\pm$ 0.02 & 0.29 $\pm$ 0.04 & 0.63 $\pm$ 0.04 & 0.74 $\pm$ 0.03 & 0.70 $\pm$ 0.02 & 0.41 $\pm$ 0.04 & 0.70 $\pm$ 0.06 \\
+ & Graphormer & 0.66 $\pm$ 0.02 & 0.63 $\pm$ 0.02 & 0.28 $\pm$ 0.05 & 0.64 $\pm$ 0.05 & 0.74 $\pm$ 0.03 & 0.71 $\pm$ 0.03 & 0.41 $\pm$ 0.06 & 0.72 $\pm$ 0.05 \\
+ & GraphGPS & 0.65 $\pm$ 0.02 & 0.63 $\pm$ 0.02 & 0.26 $\pm$ 0.05 & 0.63 $\pm$ 0.05 & 0.74 $\pm$ 0.03 & 0.70 $\pm$ 0.03 & 0.42 $\pm$ 0.05 & 0.73 $\pm$ 0.07 \\
+ & \textbf{Consensus} & 0.68 $\pm$ 0.02 & 0.65 $\pm$ 0.02 & 0.31 $\pm$ 0.03 & 0.65 $\pm$ 0.04 & 0.76 $\pm$ 0.03 & 0.72 $\pm$ 0.03 & 0.44 $\pm$ 0.05 & 0.73 $\pm$ 0.05 \\
+\midrule
+\multirow{8}{*}{Assay only (old)} & GCN & 0.64 $\pm$ 0.03 & 0.62 $\pm$ 0.02 & 0.24 $\pm$ 0.05 & 0.62 $\pm$ 0.05 & 0.70 $\pm$ 0.03 & 0.68 $\pm$ 0.03 & 0.35 $\pm$ 0.07 & 0.72 $\pm$ 0.05 \\
+ & GAT & 0.62 $\pm$ 0.02 & 0.60 $\pm$ 0.02 & 0.22 $\pm$ 0.03 & 0.59 $\pm$ 0.06 & 0.72 $\pm$ 0.03 & 0.69 $\pm$ 0.03 & 0.38 $\pm$ 0.05 & 0.72 $\pm$ 0.05 \\
+ & GIN & 0.64 $\pm$ 0.02 & 0.61 $\pm$ 0.02 & 0.24 $\pm$ 0.04 & 0.62 $\pm$ 0.06 & 0.72 $\pm$ 0.03 & 0.68 $\pm$ 0.03 & 0.38 $\pm$ 0.06 & 0.70 $\pm$ 0.06 \\
+ & GraphSAGE & 0.63 $\pm$ 0.02 & 0.62 $\pm$ 0.02 & 0.24 $\pm$ 0.04 & 0.63 $\pm$ 0.04 & 0.71 $\pm$ 0.03 & 0.69 $\pm$ 0.02 & 0.38 $\pm$ 0.05 & 0.72 $\pm$ 0.06 \\
+ & MV-GNN$^{\text{cross}}$ & 0.62 $\pm$ 0.02 & 0.61 $\pm$ 0.02 & 0.23 $\pm$ 0.04 & 0.60 $\pm$ 0.05 & 0.69 $\pm$ 0.03 & 0.66 $\pm$ 0.02 & 0.33 $\pm$ 0.05 & 0.70 $\pm$ 0.07 \\
+ & Graphormer & 0.61 $\pm$ 0.02 & 0.60 $\pm$ 0.02 & 0.22 $\pm$ 0.04 & 0.57 $\pm$ 0.07 & 0.71 $\pm$ 0.03 & 0.68 $\pm$ 0.03 & 0.37 $\pm$ 0.06 & 0.71 $\pm$ 0.07 \\
+ & GraphGPS & 0.61 $\pm$ 0.02 & 0.60 $\pm$ 0.02 & 0.21 $\pm$ 0.04 & 0.59 $\pm$ 0.05 & 0.70 $\pm$ 0.04 & 0.68 $\pm$ 0.03 & 0.36 $\pm$ 0.06 & 0.69 $\pm$ 0.08 \\
+ & \textbf{Consensus} & 0.64 $\pm$ 0.02 & 0.62 $\pm$ 0.02 & 0.25 $\pm$ 0.03 & 0.63 $\pm$ 0.04 & 0.73 $\pm$ 0.03 & 0.69 $\pm$ 0.03 & 0.38 $\pm$ 0.05 & 0.73 $\pm$ 0.05 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,11 @@
+endpoint,arm,pub_auc,pub_model,pub_sel,cons_auc,cons_sd,best_auc,best_model,n_families,d_cons,d_best
+DILI,Structure only,0.73,nb,xgboost/160,0.6048785281861782,0.0198148976093198,,,0,-0.12512147181382183,
+DILI,Assay (new) + Structure,0.74,xgboost,xgboost/160,,,,,0,,
+DILI,Assay (old) + Structure,0.74,xgboost,xgboost/160,0.6059143222506392,0.0265704047210492,,,0,-0.13408567774936075,
+DILI,Assay only (new),0.65,rf,xgboost/40,,,,,0,,
+DILI,Assay only (old),0.62,rf,xgboost/60,,,,,0,,
+DICT,Structure only,0.8,nb,xgboost/100,0.7083064949006977,0.0398131400257825,,,0,-0.0916935050993023,
+DICT,Assay (new) + Structure,0.82,xgboost,xgboost/60,,,,,0,,
+DICT,Assay (old) + Structure,0.83,xgboost,xgboost/60,0.7241621129326047,0.0346675281288361,,,0,-0.10583788706739528,
+DICT,Assay only (new),0.69,rf,xgboost/40,,,,,0,,
+DICT,Assay only (old),0.66,xgboost,xgboost/60,,,,,0,,

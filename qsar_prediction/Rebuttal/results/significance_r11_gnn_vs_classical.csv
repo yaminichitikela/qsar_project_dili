@@ -1,0 +1,9 @@
+Assay,Comparison,Model_A,Model_B,basis,N,A,B,diff,t,p,wilcoxon,Holm_script,Holm_within_assay
+AID_720637 (MMP summary),Consensus vs. best individual,Consensus,GIN,distinct,10,0.9319,0.9226,0.0093,3.6231,0.0055,0.002,0.022,0.011
+AID_720637 (MMP summary),Consensus vs. best individual,Consensus,GIN,rows,10,0.9319,0.9226,0.0093,4.1314,0.0026,0.002,0.0104,0.0052
+AID_720637 (MMP summary),Best graph vs. best classical,GIN,SVM,distinct,10,0.9226,0.9033,0.0192,2.093,0.0659,0.0039,0.1977,0.0659
+AID_720637 (MMP summary),Best graph vs. best classical,GIN,SVM,rows,10,0.9226,0.9033,0.0192,2.3867,0.0408,0.0039,0.1224,0.0408
+AID_1347037 (Caspase CHO-K1),Consensus vs. best individual,Consensus,GIN,distinct,10,0.827,0.8076,0.0194,1.2073,0.2581,0.1602,0.5162,0.5162
+AID_1347037 (Caspase CHO-K1),Consensus vs. best individual,Consensus,GIN,rows,10,0.827,0.8076,0.0194,1.4143,0.1909,0.1602,0.3818,0.3818
+AID_1347037 (Caspase CHO-K1),Best graph vs. best classical,GIN,SVM,distinct,10,0.8076,0.7928,0.0148,0.4358,0.6733,0.5566,0.6733,0.6733
+AID_1347037 (Caspase CHO-K1),Best graph vs. best classical,GIN,SVM,rows,10,0.8076,0.7928,0.0148,0.5105,0.622,0.5566,0.622,0.622

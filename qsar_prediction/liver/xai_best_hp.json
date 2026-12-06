@@ -1,0 +1,14 @@
+{
+  "grph": {
+    "n_layers": 4,
+    "hidden": 512,
+    "n_heads": 8,
+    "dropout": 0.2
+  },
+  "gps": {
+    "n_layers": 4,
+    "hidden": 256,
+    "n_heads": 4,
+    "dropout": 0.3
+  }
+}

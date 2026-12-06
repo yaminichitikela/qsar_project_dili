@@ -81,6 +81,9 @@
 \usepackage{stfloats}
 \usepackage[ruled]{algorithm2e}
 
+\usepackage{lineno}
+\linenumbers
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Common support packages
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -148,12 +151,12 @@
 
 \begin{figure*}[h]
     \centering
-    \includegraphics[width=.4\textwidth]{figures/TOC Graphic.png}
+    \includegraphics[width=.7\textwidth]{figures/fig10_cellline_fragments_summary.png}
 \end{figure*}
-\begin{figure*}[h]
-    \centering
-    \includegraphics[width=\textwidth]{figures/dili_toc_graphic.png}
-\end{figure*}
+% \begin{figure*}[h]
+%     \centering
+%     \includegraphics[width=\textwidth]{figures/dili_toc_graphic.png}
+% \end{figure*}
 
 \clearpage
 
@@ -161,6 +164,9 @@
 \begin{abstract}
 Caspase-3 and -7 are key effector caspases in the apoptotic pathway, a form of programmed cell death, and their activities serve as a well-established biomarker for evaluating environmental chemical toxicity and informing chemical risk assessment. Loss of mitochondrial membrane potential is a key event in the activation of Caspase-3/7 signaling and the subsequent induction of apoptosis. Therefore, simultaneous assessment of mitochondrial membrane potential and Caspase-3/7 activity enables elucidation of the mechanisms and pathways through which apoptosis is initiated. Quantitative Structure–Activity Relationship (QSAR) modeling have been widely used for toxicity prediction. While advanced graph deep learning approaches, such as graph transformers (GTs), have shown outstanding performance in many domains, they have not been fully leveraged in QSAR modeling.
 %
+We developed a novel graph-based Quantitative Structure–Activity Relationship (QSAR) modeling pipeline that has not previously reported, encompassing assay data preprocessing, feature representations (fingerprints and molecular graphs), and benchmarking machine learning (ML) models, including classic ML models, graph neural networks, graph transformers, and their consensus ensembles. The pipeline has been applied to predict environmental chemical-induced Caspase-3/7 activation, mitochondrial membrane potential disruption, and FDA-approved Drug-Induced Liver Injury (DILI), enabling a sensitive and mechanism-informed framework for assessing human hepatotoxicity. For example in the prediction of FDA-approved DILI, the full consensus model achieved an ROC-AUC of 0.643 $\pm$ 0.02 and an F1 score of 0.73 $\pm$ 0.02, improving the previous best model reported for the same DILI test data with AUC 0.63 and F1 0.65. We also investigated cell-line-specific responses to environmental chemical exposure by identifying structural motifs that selectively induce Caspase-3/7 activation in individual cell lines. Among compounds active in human embryonic kidney (HEK293) cells, the structural motifs 1,1-dichloroethane and chlorobenzene fragments were enriched relative to compounds active in other cell lines. Human neuroblastoma (SK-N-SH) is uniquely impacted by an epoxide fragment.
+
+{\em Scientific contribution statement}: We developed a novel graph-based Quantitative Structure–Activity Relationship (QSAR) modeling pipeline for predicting caspase-3/7 activation and mitochondrial membrane potential disruption, encompassing assay data preprocessing, feature representation (fingerprints and molecular graphs), and the benchmarking of machine learning (ML) models, including classical ML models, graph neural networks, graph transformers, and their consensus ensembles.
 \end{abstract}
 
 \section*{Keywords}
@@ -183,7 +189,9 @@ Caspase-3/7, Human hepatotoxicity, QSAR, Graph Transformers, Graph Neural Networ
 
 % Mitochondrial membrane potential (MMP) is a critical indicator for maintaining cellular energy homeostasis and survival, and its collapse is an early hallmark event in the intrinsic pathway of apoptosis. When drugs or environmental compounds induce mitochondrial damage, the decrease in membrane potential leads to the opening of mitochondrial permeability transition pores, releasing pro-apoptotic factors such as cytochrome c, which in turn activates the caspase cascade. Caspase-3/7, as downstream effectors of this pathway, are activated, marking the irreversible stage of apoptosis. Therefore, \emph{simultaneously} monitoring mitochondrial membrane potential and Caspase-3/7 activity can comprehensively capture the entire process from the initiation of mitochondrial damage to the execution of apoptosis, providing a mechanistically clear series of biomarkers for evaluating compound-induced apoptotic toxicity.
 
-Apoptosis is a form of programmed cell death mediated by Caspase-3/7 that is crucial for maintaining internal homeostasis \cite{bursch2008cell}. As the central enzymes of the apoptotic execution phase, Caspase-3/7 constitute the common pathway through which cells irreversibly commit to apoptosis. Environmental compounds can induce excessive apoptosis by activating Caspase-3/7; therefore, monitoring their activity serves as a key indicator for assessing the apoptotic toxicity of such compounds. The collapse of mitochondrial membrane potential is an early event in intrinsic apoptosis that triggers the Caspase cascade \cite{gogvadze2006mitochondrial}. The \emph{simultaneous} monitoring of membrane potential and Caspase-3/7 activity enables the systematic capture of the entire process from mitochondrial damage to the execution of apoptosis, thereby providing mechanistically defined biomarkers for evaluating the apoptotic toxicity of compounds.
+Apoptosis is a form of programmed cell death mediated by Caspase-3/7 that is crucial for maintaining internal homeostasis \cite{bursch2008cell}. Their activation marks the convergence point of both extrinsic and intrinsic apoptotic pathways and represents a critical, irreversible step toward cell death, as the hundreds of substrates cleaved by these enzymes cannot be restored. Environmental compounds can induce excessive apoptosis by activating Caspase-3/7; therefore, monitoring their activity serves as a key indicator for assessing the apoptotic toxicity of such compounds. The mitochondrial pathway (also known as the intrinsic pathway) is a primary mechanism of apoptosis; it originates within the cell and is regulated by the mitochondria. During this process, the mitochondrial membrane undergoes a series of characteristic changes: mitochondrial outer membrane permeabilization leads to the loss of membrane potential, followed by the release of cytochrome c from the mitochondrial intermembrane space into the cytoplasm. There, it assembles with Apaf-1, dATP, and procaspase-9 to form an apoptosome complex, which subsequently activates Caspase-3/7. These effector caspases carry out the process of cell death, signaling its entry into a terminal and irreversible stage. Many drugs and chemical compounds induce apoptosis precisely by triggering collapse of mitochondrial membrane potential and the release of cytochrome c, which in turn activates Caspase-3/7. The loss of membrane potential occurs upstream of the activation of effector Caspase-3/7; in hepatocytes, specifically, the loss of membrane potential is a necessary prerequisite for Caspase-3/7 activation. Thus, the collapse of mitochondrial membrane potential is an early event in intrinsic apoptosis that triggers the Caspase cascade \cite{gogvadze2006mitochondrial}. The \emph{simultaneous} monitoring of membrane potential and Caspase-3/7 activity enables the systematic capture of the entire process from mitochondrial damage to the execution of apoptosis, thereby providing mechanistically defined biomarkers for evaluating the apoptotic toxicity of compounds.  This makes it possible to identify the stage at which a compound acts within the cascade, and therefore to determine whether it perturbs upstream events at the mitochondrial membrane or the downstream caspase-mediated execution phase.
+
+% As the central enzymes of the apoptotic execution phase, Caspase-3/7 constitute the common pathway through which cells irreversibly commit to apoptosis. Environmental compounds can induce excessive apoptosis by activating Caspase-3/7; therefore, monitoring their activity serves as a key indicator for assessing the apoptotic toxicity of such compounds. The collapse of mitochondrial membrane potential is an early event in intrinsic apoptosis that triggers the Caspase cascade \cite{gogvadze2006mitochondrial}. The \emph{simultaneous} monitoring of membrane potential and Caspase-3/7 activity enables the systematic capture of the entire process from mitochondrial damage to the execution of apoptosis, thereby providing mechanistically defined biomarkers for evaluating the apoptotic toxicity of compounds.
 
 Rapid and accurate assessment of the potential toxicity of environmental chemicals and drugs remains a major challenge facing the field. Computational predictive models can serve as a powerful complement to traditional experimental methods, aiding in the prioritization and strategic direction of toxicity testing. Consequently, such models hold the promise of not only shortening testing cycles and reducing costs but also minimizing or even eliminating reliance on animal experimentation. 
 Quantitative high-throughput screening (qHTS) generates full concentration--response curves for each compound, reducing false positives and false negatives relative to single-dose assays~\cite{inglese2006}. Xia~\textit{et al.}~\cite{xia2008} profiled 1,408 compounds for cytotoxicity across 13 human and rodent cell lines, showing that no single cell line can serve as a universal surrogate for organ toxicity. The Toxicology in the 21st Century (Tox21) programme subsequently scaled these assays to 10K compounds using an automated robotic platform~\cite{atteneramos2013}. The Tox21 data, publicly available in PubChem BioAssay~\cite{wang2014pubchem}, has greatly enabled the development of computational modeling for predicting \emph{in vivo} toxicity to replace costly and time-consuming animal testing.
@@ -201,14 +209,14 @@ Classical QSAR fingerprints encode molecules as fixed-length binary vectors, dis
 
 The attention-based transformer architecture has demonstrated outstanding predictive performance across multiple domains \cite{vaswani2017attention}, such as topping the leaderboard in the molecular property prediction \cite{masters2022gps++}. As a key technique for the emerging large language models (LLMs), it has been fundamental for the powerful prediction capability of LLMs. Inspired by the success of transformers in natural language processing, graph transformer research applies transformers in graph data through tokenization and structural and positional encoding techniques. \emph{Graph transformers (GTs)} aggregate information from all nodes in a given graph, thus not suffering local structural bias in GNNs \cite{muller2023attending}. However, {\bf graph transformers (GTs) have not been fully leveraged in QSAR modeling on in vitro assay modeling and in vivo human hepatoxocity. To the best of our knowledge, there is no prior QSAR study on a comprehensive evaluation of fingerprint-based and graph-based approaches (GNNs and GTs) for Caspase and mitochondrial toxicity prediction}.
 
-Moreover, applicability domain analysis has established best practices for QSAR model development~\cite{Tropsha2010}. The applicability domain defines the chemical space in which model predictions are considered reliable; compounds outside this region should be treated with caution~\cite{Zhu2016}. 
+Moreover, applicability domain (AD) has been standard requirement for QSAR model development~\cite{Tropsha2010}. The applicability domain defines the chemical space in which model predictions are considered reliable; compounds outside this region should be treated with caution~\cite{Zhu2016}. 
 
 
 In this study, we propose a graph-based QSAR modeling pipeline that encompasses assay data preprocessing, feature representations (fingerprints and molecular graphs), and benchmarking machine learning (ML) models, including classic ML models, GNNs, advanced graph transformers, and their consensus ensembles.
-The developed pipeline enabled a comprehensive study on the performance of various machine learning models as QSAR models, including three classical ML classifiers, four GNNs, two GTs, and four consensus models. Based on \emph{in vitro} Caspase and mitochondrial assays in PubChem, we applied the pipeline to predict Caspase-3/7 activation and mitochondrial membrane potential disruption. Experimental evaluations under repeated cross-validation show that no single architecture family is consistently superior across endpoints; instead, a consensus model combining classical, GNN and graph-transformer predictions gives the best or near-best performance on all three \emph{in vitro} endpoints. Since these QSAR models for predicting toxicity on \emph{in vitro} assays usually do not generalize well to \emph{in vivo} human hepatotoxicity \cite{Zhu2016}, we also conducted graph-based QSAR modeling for FDA-approved Drug-Induced Liver Injury (DILI) dataset \cite{seal2024improved}. Here, the full consensus model achieved an ROC-AUC of 0.643 and an F1 score of 0.731, exceeding the previous best model (ROC-AUC 0.63, F1 0.65) despite using only molecular graph structure, without the additional physicochemical and pharmacokinetic descriptors that model incorporated.
+The developed pipeline enabled a comprehensive study on the performance of various machine learning models as QSAR models, including three classical ML classifiers, four GNNs, one multi-view GNN, two GTs, and four consensus models. Based on \emph{in vitro} Caspase and mitochondrial assays in PubChem, we applied the pipeline to predict Caspase-3/7 activation and mitochondrial membrane potential disruption. Experimental evaluations show that graph-based models and their consensus assembles give the best or near-best performance on all three \emph{in vitro} endpoints. Since these QSAR models for predicting toxicity on \emph{in vitro} assays usually do not generalize well to \emph{in vivo} human hepatotoxicity \cite{Zhu2016}, we also conducted graph-based QSAR modeling for FDA-approved Drug-Induced Liver Injury (DILI) dataset \cite{seal2024improved}. Here, the full consensus model achieved an ROC-AUC of 0.643 $\pm$ 0.02 and an F1 score of 0.73 $\pm$ 0.02, exceeding the previous best model reported for the same held-out test set with ROC-AUC 0.63 and F1 0.65, without the additional physicochemical and pharmacokinetic descriptors that model incorporated.
 
 Moreover, the interplay between mitochondrial dysfunction and Caspase-3/7 activation remains unexplored, representing a critical gap in linking early mechanistic events to downstream toxicological outcomes.
-Next, we performed a cross-assay mechanistic analysis to characterize the relationship between mitochondrial perturbation, Caspase-3/7 activation, and cell viability, providing insight into the apoptotic mechanisms induced by tested compounds. We conducted a comprehensive comparison between MMP disruption pathway and Caspase-3/7 activation to identify chemical substructures that are presented in compounds with dual activations. For example, phenolic compounds bearing a  para-hydroxyphenyl motif, as well as members of the lipophilic chain family with long alkyl chains can trigger the collapse of MMP, leading to the activation of Caspases-3 and -7. To understand the impacts of different cellular contexts on toxic responses for the same compound, we identified \emph{cell-line-specific} chemical substructures that exclusively activate Caspase-3/7 in a specific cell line but not in all other cell lines. Human embryonic kidney (HEK293) was the only cell line with a distinct structural motif: 1,1-dichloroethane and chlorobenzene. Human neuroblastoma (SK-N-SH) is uniquely impacted by an epoxide fragment and rat hepatoma (H-4-II-E) is uniquely impacted by a tetramethylcyclohexene motif and an acetaldehyde fragment. We also offered fine-grained insights into the interplay with MMP disruption and cell viability, particularly compounds with different activation outcomes in MMP and cell viability assays.
+Next, we performed a cross-assay mechanistic analysis to characterize the relationship between mitochondrial perturbation, Caspase-3/7 activation, and cell viability, providing insight into the apoptotic mechanisms induced by tested compounds. We conducted a comprehensive comparison between MMP disruption pathway and Caspase-3/7 activation to identify chemical substructures that are presented in compounds with dual activations. For example, phenolic compounds bearing a  para-hydroxyphenyl motif, as well as members of the lipophilic chain family with long alkyl chains can trigger the collapse of MMP, leading to the activation of Caspases-3 and -7. To understand the impacts of different cellular contexts on toxic responses for the same compound, we identified \emph{cell-line-specific} chemical substructures that exclusively activate Caspase-3/7 in a specific cell line but not in all other cell lines. Among compounds active in HEK293 cells, 1,1-dichloroethane and chlorobenzene structural fragments were more enriched than among compounds active in other cell lines. Human neuroblastoma (SK-N-SH) is uniquely impacted by an epoxide fragment and rat hepatoma (H-4-II-E) is uniquely impacted by a tetramethylcyclohexene motif and an acetaldehyde fragment.
 
 
 
@@ -287,58 +295,66 @@ CHO-K1 & Chinese hamster ovary (Viab.)                 & 9{,}667 & 1346979 \\[2p
 \multicolumn{4}{l}{\textit{Tox21 MMP Assays}} \\
 \hline
 % \rule{0pt}{2.2ex}HepG2 & Human liver carcinoma (MMP)                & 10{,}486 & 720635 \\ \hline
-HepG2 & Human liver carcinoma (MMP Viab.)           & 10{,}486 & 720634 \\ \hline
-HepG2 & Human liver carcinoma (MMP summary assay)  & 10{,}337 & 720637 \\
+HepG2 & Human liver carcinoma (MMP summary assay)  & 10{,}337 & 720637 \\ \hline
+HepG2 & Human liver carcinoma (MMP Viab.)           & 10{,}486 & 720634 \\
 \hline
 \end{tabular}
 \end{table}
 
-From Tox21, we use the qHTS summary assay for Caspase-3/7 induction by small molecules in HepG2 cells (AID~1347034), in which replicate measurements have already been consolidated by PubChem, and the cell-viability counter screen (AID~1346981). HepG2 is a human hepatocellular carcinoma cell line widely used to model hepatotoxicity. AID~1347034 is the dataset used for all HepG2 caspase-3/7 predictive modelling in this study.
+From Tox21, we use the qHTS assay for Caspase-3/7 induction by small molecules in HepG2 cells (summary assay AID~1347034), where the activity calls were made taken into account cytotoxicity interference from the cell viability counter screen (AID~1346981). HepG2 is a human hepatocellular carcinoma cell line widely used to model hepatotoxicity. 
+
+%AID~1347034 is the dataset used for all HepG2 caspase-3/7 predictive modelling in this study.
 
 
-We also use a qHTS sumamry assay for Caspase-3/7 induction in CHO-K1 cells
-(AID~1347037) and its cell-viability counter screen (AID~1346979).
+We also use a qHTS assay for Caspase-3/7 induction in CHO-K1 cells
+(summary assay AID~1347037) where the activity calls already considered cytotoxicity interference in the cell viability counter screen (AID~1346979).
 CHO-K1 is a subclone of the parental Chinese hamster ovary (CHO) cell
 line derived from the ovary of an adult female Chinese hamster; it is
 widely employed in toxicology research as a \emph{non-human} mammalian
 reference cell line, providing a complementary species perspective to
-the human HepG2 data~\cite{ATCC_CHOK1}. AID~1347037 is the dataset used for all CHO-K1 caspase-3/7 predictive modelling in this study.
+the human HepG2 data~\cite{ATCC_CHOK1}. 
+
+%AID~1347037 is the dataset used for all CHO-K1 caspase-3/7 predictive modelling in this study.
 
 In addition, we adopt thirteen NCATS assays measure Caspase-3/7 cellular toxicity across thirteen distinct cell lines, spanning a broad range of tissue types and organisms. Combining with Tox21 assays, fourteen cell types are considered in this study. Table~\ref{tab:celllines} provides a short summary and detailed descriptions on diverse cell lines are referred to Supplementary S1.
 
-We use the PubChem qHTS summary assay for small molecule disruptors of the MMP in HepG2 cells (AID~720637). In addition to the mitochondrial potential assay, these cells were also used to test the cytotoxicity by determining the cell viability in the culture based on the quantification of ATP present (a crucial molecule for various cellular processes). The cytotoxicity (AID~720634) was measured in the same assay well of the MMP assay, and the activity calls of the summary assay already take this viability counter-screen into account, so that compounds registering as MMP-active only as a consequence of general cytotoxicity are not labelled active. AID~720637 is the dataset used for all MMP predictive modelling in this study.
+We use the PubChem qHTS assay for small molecule disruptors of the MMP in HepG2 cells (summary assay AID~720637). These cells were also used to test the cytotoxicity by determining the cell viability in the culture based on the quantification of ATP present (a crucial molecule for various cellular processes) in the assay (AID~720634). The activity calls of the summary assay already take this cell viability counter screen into account so that compounds registering as MMP-active (in the raw MMP assay with AID 720635) only as a consequence of general cytotoxicity are not labelled active. 
+
+% AID~720637 is the dataset used for all MMP predictive modelling in this study.
 
 \paragraph{Activity Score and Outcome}
 
-Each assay file includes a continuous activity score derived from the concentration-response curve fitting. When dose-response data are available, the \texttt{Fit\_LogAC50} value is used to quantify potency: it represents the logarithm (base 10) of the half-maximal activity concentration (AC50) in molar units, estimated by fitting a four-parameter Hill equation to the observed response curve. This value is then used to calculate a relative activity score by mapping the \texttt{Fit\_LogAC50} onto a scaled score range defined for each curve class, such that more potent compounds (lower AC50 values) receive higher scores. The resulting scores are normalised to the range of 0 to 100.
+Each assay file includes a built-in continuous activity score derived from the concentration-response curve fitting. When dose-response data are available, the \texttt{Fit\_LogAC50} value is used to quantify potency: it represents the logarithm (base 10) of the half-maximal activity concentration (AC50) in molar units, estimated by fitting a four-parameter Hill equation to the observed response curve. This value is then used to calculate a relative activity score by mapping the \texttt{Fit\_LogAC50} onto a scaled score range defined for each curve class, such that more potent compounds (lower AC50 values) receive higher scores. The resulting scores are normalised to the range of 0 to 100.
 
 Activity classification follows PubChem conventions based on the
 computed activity score. Compounds with a score of 0 are classified as \textit{inactive}; those with scores between 40 and 100 are classified as \textit{active}; and those with scores between 1 and 39 are classified as \textit{inconclusive}. The inconclusive category captures compounds with intermediate concentration-response behaviour that cannot be reliably assigned to either outcome.
 
 \paragraph{Data Cleaning}
 
-Before analysis, metadata rows were removed from each downloaded assay file. Duplicate records were then resolved by grouping all records for each assay by compound ID (\texttt{PubChem\_CID}): for a compound tested more than once, its activity score is averaged across all of its records, and its outcome (Active, Inactive or Inconclusive) is set from that averaged score. This avoids favouring the single highest-activity reading among a compound's repeats, which would systematically overstate compound activity, and keeping only one record for each compound also facilitates AI model training with a unique outcome.
+Before analysis, metadata rows were removed from each downloaded assay file. Duplicate records were then resolved by first grouping all records for each assay by compound ID (\texttt{PubChem\_CID}). We also computed the InChIKey (RDKit version 2025.09.2) for every compound in these assays to make sure that no compounds with different compound ID share the same InChIKey.  Then for a compound tested more than once, its activity score is averaged across all of its records, and its outcome (Active, Inactive or Inconclusive) is set from that averaged score. This avoids favouring the single highest-activity reading among a compound's repeats, which would systematically overstate compound activity. Keeping only one record for each compound also facilitates AI model training with a unique outcome.
 
-\textbf{Table~\ref{tab:dedup_example}} illustrates the procedure with two representative cases from the MMP summary assay (AID~720637) raw data. In Case~1, the compound with \texttt{CID 439501} appears three times, all with the Active outcome but different scores; averaging the three scores (69, 74, 79) gives a final score of 74.0, keeping the Active call. In Case~2, the compound with \texttt{CID 727} appears eight times across three different outcomes (Inactive, Active, Inconclusive) with scores from 0 to 41; averaging all eight scores gives a final score of 16.4, which falls in the Inconclusive range, whereas the previous highest-score procedure would have called this compound Active (its single highest reading was 41). Note that the same cleaning procedure was applied to all Tox21 and NCATS assay files.
+\textbf{Table~\ref{tab:dedup_example}} illustrates the procedure with a representative example from the MMP summary assay (AID~720637) raw data, where we keep the average score for all the replicate records. Note that the same cleaning procedure was applied to all Tox21 and NCATS assay files.
+There are two
+Caspase-3/7 induction datasets in HepG2 cells, one from Tox21 (AID~1347034) and another from NCATS (AID~654). We did not combine them into a single dataset because different assays may have different AC50 potency of corresponding positive controls, which then results in different scores for the same test chemical even if acts similarly in those, and vice versa. We use the Tox21 assay (AID~1347034) in our QSAR modeling since it includes more active compounds than the NCATS assay (303 vs 15 compounds). This procedure yielded our final assays for Caspase-3/7, MMP, and cell viability covering 14 distinct cell lines, as shown in \textbf{Table~\ref{tab:assay_summary}}.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Deduplication examples under the current score-averaging procedure. The final row of each case (shaded) is the single record kept after averaging.}
+\caption{A deduplication example under the current score-averaging procedure. The final row (shaded) is the single record kept after averaging.}
 \label{tab:dedup_example}
 \begin{tabular}{llc}
 \toprule
 \textbf{PubChem CID} & \textbf{Outcome} & \textbf{Score} \\
 \midrule
-\multicolumn{3}{l}{\textit{Case 1 --- Same outcome, different scores}} \\
-\midrule
-1215403 & Active & 69 \\
-1215403 & Active & 74 \\
-1215403 & Active & 79 \\
-\rowcolor{yellow!15}
-1215403 & Active & 74.0 \\
-\midrule
-\multicolumn{3}{l}{\textit{Case 2 --- Multiple outcomes for the same compound}} \\
+% \multicolumn{3}{l}{\textit{Case 1 --- Same outcome, different scores}} \\
+% \midrule
+% 1215403 & Active & 69 \\
+% 1215403 & Active & 74 \\
+% 1215403 & Active & 79 \\
+% \rowcolor{yellow!15}
+% 1215403 & Active & 74.0 \\
+% \midrule
+\multicolumn{3}{l}{\textit{Multiple outcomes for the same compound}} \\
 \midrule
 9290403 & Inactive & 0 \\
 9290403 & Active & 41 \\
@@ -354,16 +370,11 @@ Before analysis, metadata rows were removed from each downloaded assay file. Dup
 \end{tabular}
 \end{table}
 
-\paragraph{Data Integration}
+% \paragraph{Data Integration}
 
-When multiple assays from different
-sources profiled the same cell line, these assay files were merged. For example, the two
-Caspase-3/7 induction datasets in HepG2 cells, one from Tox21
-(AID~1347034 and another from NCATS (AID~654), were combined into a
-single dataset, after which the same deduplication strategy described
-above was applied. This procedure yielded our final assays for Caspase-3/7, MMP, and cell viability covering 14 distinct cell lines, as shown in \textbf{Table~\ref{tab:assay_summary}}.
 
-As shown in Table~\ref{tab:assay_summary}, Caspase-3/7 activation rates varied substantially across multiple cell lines, ranging from 0.38\% in HUV-EC-C to 3.6\% in Jurkat cells among the 1,333-compound panels. In the combined HepG2 caspase screen (7,716 compounds), the activation rate was 3.65\% using the summary-assay version AID~1347034; in the CHO-K1 caspase screen (7,671 compounds), it was 2.23\% using the summary-assay version AID~1347037. Mitochondrial and cell viability assays exhibited significantly higher activation rates: the PubChem MMP summary assay (AID~720637) recorded 10.58\% active and 26.7\% inconclusive, removing compounds that are likely active only because of a cytotoxicity artifact rather than true MMP disruption.
+
+As shown in Table~\ref{tab:assay_summary}, Caspase-3/7 activation rates varied substantially across multiple cell lines, ranging from 0.38\% in HUV-EC-C to 3.6\% in Jurkat cells among the 1,333-compound panels. The HepG2 and CHO-K1 assays from Tox21 record relatively high activation rates at 3.95\% and 2.23\%, including 303 and 171 active compounds respectively. Mitochondrial and cell viability assays exhibited significantly higher activation rates, where the MMP assay recorded 10.58\% active, accompanied by a significant inconclusive fraction (26.7\% of 8,099 tested).
 
 \begin{table*}[t]
 \centering
@@ -380,9 +391,9 @@ inconclusive compound counts with activation rates.}
 \multicolumn{7}{l}{\textit{Caspase-3/7 Activation Assays}} \\
 \hline
 HepG2                 & Caspase (654, NCATS)           &   15  & 1{,}296 &   22  & 1{,}333 &  1.13 \\
-HepG2                 & Caspase (1347034, summary)     &  303  & 6{,}968 &  400  & 7{,}671 &  3.95 \\
+HepG2                 & Caspase (1347034, Tox21)     &  303  & 6{,}968 &  400  & 7{,}671 &  3.95 \\
 % HepG2                 & Caspase (654+1347034, merged) &  282  & 7{,}003 &  431  & 7{,}716 &  3.65 \\
-CHO-K1                & Caspase (1347037, summary)     &  171  & 7{,}325 &  175  & 7{,}671 &  2.23 \\
+CHO-K1                & Caspase     &  171  & 7{,}325 &  175  & 7{,}671 &  2.23 \\
 Jurkat                & Caspase   &   48  & 1{,}203 &   82  & 1{,}333 &  3.60 \\
 HUV-EC-C              & Caspase   &    5  & 1{,}313 &   15  & 1{,}333 &  0.38 \\
 SH-SY5Y               & Caspase   &   10  & 1{,}286 &   37  & 1{,}333 &  0.75 \\
@@ -399,8 +410,8 @@ Renal Proximal Tubule & Caspase   &    8  & 1{,}301 &   24  & 1{,}333 &  0.60 \\
 \multicolumn{7}{l}{\textit{MMP and Cell Viability Assays}} \\
 \hline
 % HepG2  & MMP (720635)                & 1{,}412 & 3{,}213 & 3{,}474 & 8{,}099 & 17.43 \\
+HepG2  & MMP &   857   & 5{,}080 & 2{,}162 & 8{,}099 & 10.58 \\
 HepG2  & Cell Viability (MMP)        &   321   & 7{,}135 &   643   & 8{,}099 &  3.96 \\
-HepG2  & MMP summary assay (720637) &   857   & 5{,}080 & 2{,}162 & 8{,}099 & 10.58 \\
 CHO-K1 & Cell Viability             & 1{,}155 & 5{,}457 & 1{,}059 & 7{,}671 & 15.06 \\
 HepG2  & Cell Viability             &   593   & 6{,}169 &   909   & 7{,}671 &  7.73 \\
 \hline
@@ -427,34 +438,23 @@ For the graph-based learning track, each compound was encoded as a directed mole
 
 \paragraph{Data Partitioning}
 
-Each dataset was evaluated under three partitioning schemes.
+Each dataset was evaluated under three partitioning schemes as follows:
 
-\emph{Repeated random split.} Each dataset was split using two sequential
-stratified splits: 10\% was held out as the test set, and the remaining 90\%
-was split into 80\% train and 10\% validation. This was repeated five times,
-each with a separate random seed, giving the random split the same kind of
-spread of results already reported for the 10-fold and scaffold-split
-schemes below.
+{\noindent \em Repeated Random Splits.} Each dataset was split under 80:10:10
+stratified splits, where 80\% was used for training, 10\% was used for validation, and 10\% was held out as the test set. This was repeated five times, each with a separate random seed.
 
-\emph{10-fold cross-validation.} Each dataset was divided into ten stratified
+%giving the random split the same kind of spread of results already reported for the 10-fold and scaffold-split schemes below.
+
+{\noindent \em 10-Fold Cross-Validation.} Each dataset was divided into ten stratified
 folds. This was repeated ten times: in each round, one fold served as the
 test set and a second fold as the validation set, rotating so that every
 compound was used as a test compound exactly once.
 
-\emph{Scaffold split.} Compounds were grouped by Bemis--Murcko scaffold~\cite{bemis1996properties} --- the ring systems of a molecule together with the acyclic linkers joining them, obtained by removing all terminal side chains, and computed from the molecular graph without stereochemistry --- and whole scaffold groups were assigned to training, validation or test, so no scaffold appeared in more than one set.  Bin sizes are strongly skewed: binning gave 1,932 bins for the HepG2 caspase-3/7 dataset, 1,988 for CHO-K1 and 1,686 for the MMP assay, with roughly one fifth of compounds in singleton bins. We used the bin-assignment heuristic of Yang~\textit{et al.}~\cite{yang2019analyzing}, as adopted for MV-GNN by Ma~\textit{et al.}~\cite{ma2022cross}, with 8:1:1 target proportions. Any bin larger than half the desired test-set size, that is above 5\% of the dataset, goes straight to training, which protects scaffold diversity in the held-out sets; in all three datasets exactly two bins qualify, the acyclic bin with an empty scaffold and the benzene bin, together about 45\% of each dataset. The remaining bins are shuffled with a repeat-specific seed and filled bin by bin into the test set, then the validation set, with the rest going to training. The split is not stratified, so held-out class ratios follow the bins: across the five CHO-K1 repeats the test sets held 20 to 35 actives (2.7--4.7\% against 2.3\% overall), leaving only 112 to 130 of the 171 actives for training. The procedure was repeated five times with a fresh shuffle, and reported values are means over the five repeats.
+{\noindent \em Repeated Scaffold Splits.} Compounds were grouped by Bemis--Murcko scaffold, and whole scaffold groups were assigned to training, validation or test, so no scaffold appeared in more than one set.  Bin sizes are strongly skewed: binning gave 1,932 bins for the HepG2 caspase-3/7 dataset, 1,988 for CHO-K1 and 1,686 for the MMP assay, with roughly one fifth of compounds in singleton bins. We used the bin-assignment heuristic of Yang~\textit{et al.}~\cite{yang2019analyzing}, as adopted for MV-GNN$^{cross}$ by Ma~\textit{et al.}~\cite{ma2022cross}, with 80:10:10 target proportions. Any bin larger than half the desired test-set size, that is above 5\% of the dataset, goes straight to training, which protects scaffold diversity in the held-out sets; in all three datasets exactly two bins qualify, the acyclic bin with an empty scaffold and the benzene bin, together about 45\% of each dataset. The remaining bins are shuffled with a repeat-specific seed and filled bin by bin into the test set, then the validation set, with the rest going to training. The split is not stratified, so held-out class ratios follow the bins: across the five CHO-K1 repeats the test sets held 20 to 35 actives (2.7--4.7\% against 2.3\% overall), leaving only 112 to 130 of the 171 actives for training. The procedure was repeated five times with a fresh shuffle, and reported values are means over the five repeats.
 
 Scaffold split is a more challenging setting than random splitting, as
-Yang~\textit{et al.}~\cite{yang2019analyzing} note, and it is the protocol
-MV-GNN$^{\text{cross}}$~\cite{ma2020multiview,ma2022cross} is evaluated under.
-Because held-out compounds carry Bemis--Murcko scaffolds absent from training,
-the model must generalize across chemical series rather than interpolate
-within them, and because the split is not stratified, fewer actives reach the
-training set, leaving a smaller balanced training set. ROC-AUC is accordingly
-lower under the scaffold split than under the repeated random split or the
-10-fold cross-validation for every model on all three datasets, so all three
-protocols are reported for better comparison. Validation and test sets kept
-their natural class ratios under all three schemes; balancing was applied to
-the training set only.
+Yang~\textit{et al.}~\cite{yang2019analyzing} note, and it is the protocol MV-GNN$^{cross}$~\cite{ma2022cross} is evaluated under. Because held-out compounds carry Bemis--Murcko scaffolds absent from training, the model must generalize across chemical scaffolds rather than interpolate within them. ROC-AUC is accordingly lower under the scaffold split than under the repeated random split or the 10-fold cross-validation for every model on all three datasets, so all three protocols are reported for better comparison. Validation and test sets kept their natural/raw class ratios under all three schemes; balancing was applied to the training set only.
+
 
 \paragraph{Class Balancing}
 
@@ -462,46 +462,40 @@ All three \emph{in vitro} endpoints are class-imbalanced, with
 inactive-to-active ratios of 5.9:1 for the MMP summary assay (857 active,
 5,080 inactive), 24.8:1 for HepG2 Caspase-3/7 (282 active, 7,003 inactive)
 and 42.8:1 for CHO-K1 Caspase-3/7 (171 active, 7,325 inactive) in the
-curated datasets (Supplementary Table~S1). Two balancing strategies were
+curated datasets \textbf{Table~\ref{tab:assay_summary}}. Two balancing strategies were
 evaluated on the training set: random majority-class downsampling, and
 random up-sampling of the active class, in which active compounds are drawn
 with replacement until they match the inactive count so that no inactive
-compound is discarded. Balancing was applied to the training set only;
-validation and test sets retained the natural class ratio of each dataset.
-Because the training set holds 80\% of the compounds under the random split,
-the counts below are drawn from 685 of the 857 MMP actives, 226 of the 282
-HepG2 actives and 137 of the 171 CHO-K1 actives.
+compound is discarded. Balancing was applied to the training set only; validation and test sets retained the natural class ratio of each datasets. 
 
-Under the 80:10:10 random split, downsampling to a 1:1 ratio gives a
-training set of 1,370 compounds (685 active, 685 inactive) for the MMP
-summary assay, 452 compounds (226 active, 226 inactive) for HepG2
-Caspase-3/7 and 274 compounds (137 active, 137 inactive) for CHO-K1
-Caspase-3/7; the split is stratified, so these counts are identical across
-repeats. Up-sampling to the same 1:1 ratio instead retains every inactive
-compound, giving 8,128 compounds (4,064 active, 4,064 inactive) for the MMP
-summary assay, 11,202 compounds (5,601 active, 5,601 inactive) for HepG2
-Caspase-3/7 and 11,718 compounds (5,859 active, 5,859 inactive) for CHO-K1
-Caspase-3/7. Scaffold splits are not stratified, so the corresponding
-training-set sizes vary by a few tens of compounds between repeats. A 1:5
-downsampling ratio was additionally evaluated on CHO-K1 Caspase-3/7 under
-the scaffold split, giving a mean of 720 training compounds (120 active, 600
-inactive) across the five repeats, ranging from 672 to 780.
+Under the 80:10:10 random split, downsampling to a 1:1 ratio gives a training set of 1,370
+compounds (685 active, 685 inactive) for the MMP assay, 452
+compounds (226 active, 226 inactive) for HepG2 Caspase-3/7 and 274 compounds (137 active, 137 inactive)
+for CHO-K1 Caspase-3/7. Up-sampling to the same
+1:1 ratio instead retains every inactive compound, giving
+8,128 compounds (4064 active, 4064 inactive) for the MMP summary assay,
+11,202 compounds for HepG2 Caspase-3/7 and
+11,718 compounds for CHO-K1 Caspase-3/7. Scafold splits are not stratified, so the training set vary by a few tens of compounds between repeats. A
+1:5 downsampling ratio was additionally evaluated on CHO-K1 Caspase-3/7
+under the scaffold split, giving 720 training compounds (120
+active, 600 inactive).
 
-Both strategies were run under all three partitioning schemes for each
-assay. Under 10-fold cross-validation, up-sampling gave a higher mean
-ROC-AUC than 1:1 downsampling across all models on every assay, by 0.022 on
-the MMP summary assay (0.887 to 0.909), 0.028 on HepG2 (0.841 to 0.869) and
-0.022 on CHO-K1 (0.779 to 0.801), with correspondingly larger differences in
-PR-AUC (0.617 to 0.699, 0.244 to 0.362, and 0.117 to 0.212 respectively).
-Up-sampled results are therefore reported in the main text, with the 1:1
-downsampled results given alongside them for every assay and partitioning
-scheme in Supplementary Tables~S2--S5.
+% Both strategies were run under all three partitioning schemes for each
+% assay. Under 10-fold cross-validation, up-sampling gave a higher mean
+% ROC-AUC than 1:1 downsampling across all models on every assay, e.g., 0.887 to 0.909 in the MMP assay.
+% Up-sampled results are therefore reported in the main text, with the 1:1
+% downsampled results given alongside them for every assay and partitioning
+% scheme in Supplementary Tables~S2--S4.
 
+% , by 0.022 on
+% the MMP summary assay (0.887 to 0.909), 0.028 on HepG2 (0.841 to 0.869) and
+% 0.022 on CHO-K1 (0.779 to 0.801), with correspondingly larger differences in
+% PR-AUC (0.617 to 0.699, 0.244 to 0.362, and 0.117 to 0.212 respectively).
 
 \paragraph{Uncertainty and Statistical Comparison}
 
-For 10-fold cross-validation and the repeated scaffold split, 95\%
-confidence intervals for ROC-AUC and PR-AUC were computed from the ten fold
+For 10-fold cross-validation, the repeated random split, and the repeated scaffold split, 95\%
+confidence intervals for all performance measures were computed from the ten fold
 values or five repeat values using a paired $t$-interval with the
 Nadeau--Bengio correction. Comparisons between models were made with a
 paired test across folds, with $p$-values corrected for multiple comparisons
@@ -509,19 +503,20 @@ using the Holm method.
 
 \paragraph{Classical Machine Learning}
 
-Three classical machine learning algorithms were trained and evaluated on the datasets under a grid-search hyperparameter optimisation protocol: Random Forest~\cite{breiman2001random} and Support Vector Machine (SVM) with an RBF kernel~\cite{cortes1995support} (both scikit-learn, version 1.6.1), and XGBoost~\cite{chen2016xgboost} (xgboost, version 2.1.4). All models were trained on the balanced training sets, and hyperparameters were optimised using ROC-AUC on the imbalanced validation set. Full hyperparameter configurations are provided in Supplementary S1.%\ref{apx:hyperparameter}.
-We added one more method, chemical-structure-only workflow of Xu~\textit{et al.}~\cite{xu2026expanded}
-couples ECFP4 fingerprints with a feature selection step and a classical
-classifier, searching over four feature selection methods, five classifiers, and
-four training-set resampling variants to select one configuration on validation
-ROC-AUC; the configuration selected here was Random Forest feature selection
-with an RBF SVM. It is replicated as an external baseline because that study
-reported chemical structure alone to perform on par with chemical structure
-combined with the full Tox21 assay panel for DILI prediction
+Three classical machine learning algorithms were trained and evaluated on the datasets under a grid-search hyperparameter optimisation protocol: Random Forest~\cite{breiman2001random} and Support Vector Machine (SVM) with an RBF kernel~\cite{cortes1995support} (both scikit-learn, version 1.6.1), and XGBoost~\cite{chen2016xgboost} (xgboost, version 2.1.4). All models were trained on the balanced training sets, and hyperparameters were optimised using ROC-AUC on the imbalanced validation set. Full hyperparameter configurations are provided in Supplementary S1.
+%\ref{apx:hyperparameter}.
+For DILI prediction, we additionally added the chemical-structure-only workflow of a recent Expanded Tox21 paper by Xu~\textit{et al.}~\cite{xu2026expanded}.
+This method couples ECFP4 fingerprints with a feature selection step and a classical machine learning classifier, searching over four feature selection methods and five classifiers for the best-performing model.
+Their results show that models constructed by combining both assay data (pre-existing + expanded) and chemical structure consistently outperformed those constructed based on assay data alone but showed similar performance to those constructed based on chemical structure. Due to the simple implementation, we choose their chemical structural method to include in our study.
+The top-performing model in our data was Random Forest feature selection with an SVM (Supplementary Table S1).
+
+% It is replicated as an external baseline because that study
+% reported chemical structure alone to perform on par with chemical structure
+% combined with the full Tox21 assay panel for DILI prediction.
 
 \paragraph{Graph Neural Networks}
 
-Four representative message-passing graph neural network architectures were trained and evaluated: Graph Convolutional Network (GCN)~\cite{kipf2016semi}, Graph Attention Network (GAT)~\cite{velivckovic2017graph}, Graph Isomorphism Network (GIN)~\cite{xu2018powerful}, and GraphSAGE~\cite{hamilton2017inductive}. All four architectures were implemented within a shared modular framework built on PyTorch Geometric (version 2.6.1)~\cite{fey2019fast}, using the \texttt{GCNConv}, \texttt{GATConv}, \texttt{GINConv}, and \texttt{SAGEConv} layer primitives, respectively. Input atom features were projected to a hidden dimension via a linear layer with batch normalisation and ReLU activation, followed by three to four message-passing layers, each equipped with batch normalisation, ReLU activation, dropout, and a residual skip connection. Global mean pooling produced a fixed-length graph-level embedding passed to a two-layer MLP classification head trained with binary cross-entropy loss. GAT incorporated multi-head attention with 4 or 8 heads; GIN employed a learnable parameter $\varepsilon$ and an internal two-layer MLP for neighbour aggregation. MV-GNN$^{\text{cross}}$~\cite{ma2020multiview}, termed CD-MVGNN in the published version of that work~\cite{ma2022cross}, is a multi-view message passing architecture with both atom-central encoder and bond-central encoder and uses the self-attentive aggregation to learn different weights of the atom/bond embeddings to produce the final graph embedding. It also allows information communication of the two views to improve the expressive power.
+Four representative message-passing graph neural network architectures were trained and evaluated: Graph Convolutional Network (GCN)~\cite{kipf2016semi}, Graph Attention Network (GAT)~\cite{velivckovic2017graph}, Graph Isomorphism Network (GIN)~\cite{xu2018powerful}, and GraphSAGE~\cite{hamilton2017inductive}. All four architectures were implemented within a shared modular framework built on PyTorch Geometric (version 2.6.1)~\cite{fey2019fast} and PyTorch (version 2.7.1), using the \texttt{GCNConv}, \texttt{GATConv}, \texttt{GINConv}, and \texttt{SAGEConv} layer primitives, respectively. Input atom features were projected to a hidden dimension via a linear layer with batch normalisation and ReLU activation, followed by three to four message-passing layers, each equipped with batch normalisation, ReLU activation, dropout, and a residual skip connection. Global mean pooling produced a fixed-length graph-level embedding passed to a two-layer MLP classification head trained with binary cross-entropy loss. GAT incorporated multi-head attention with 4 or 8 heads; GIN employed a learnable parameter $\varepsilon$ and an internal two-layer MLP for neighbour aggregation. MV-GNN$^{cross}$ \cite{ma2022cross} is a multi-view message passing architecture with both atom-central encoder and bond-central encoder and uses the self-attentive aggregation to learn different weights of the atom/bond embeddings to produce the final graph embedding. It also allows information communication of the two views to improve the expressive power.
 
 \paragraph{Graph Transformers}
 
@@ -536,9 +531,11 @@ A consensus ensemble strategy was implemented, which aggregates the predictions 
 
 \paragraph{In vivo FDA-approved DILI Prediction}
 
-We evaluated our graph-based pipeline on the FDA-approved Drug-Induced Liver Injury (DILI) dataset, comprising 1,111 compounds from DILIst \cite{thakkar2020drug} and DILIrank \cite{chen2016dilirank} that have been classified as inducing DILI or not and were developed from FDA-approved drug labels. Briefly, DILIrank categorizes drugs into four classes by combining FDA drug labeling information with verified causality evidence from published assessments~\cite{chen2016dilirank}: Most-DILI-concern, Less-DILI-concern, No-DILI-concern, and an Ambiguous DILI-concern category for drugs with unclear or conflicting annotations. DILIst extends this scheme by incorporating additional drugs from independent DILI annotation sources (clinical case registries, literature evidence, and the FDA Adverse Event Reporting System) where sufficient agreement with existing annotations was found, and defines a binary label by combining the Most- and Less-DILI-concern categories as DILI-positive and the No-DILI-concern category as DILI-negative, with Ambiguous-concern drugs excluded~\cite{thakkar2020drug}. As in Seal et al.~\cite{seal2024improved}, the data was partitioned into the \emph{DILI training} set of 888 compounds and the \emph{DILI held-out test} set of 223 compounds using a scaffold-based method (based on the Butina clustering of a bulk Tanimoto fingerprint matrix split with a cutoff threshold of 0.70). This ensures that the DILI test set included a wide variety of compounds that are structurally less similar to those used in training, representing a more challenging split compared to random splits yet matching practical scenarios. We performed SMILES canonicalization using RDKit (version 2025.09.2), removed those compounds that cannot be parsed, and resulted in the DILI training set of 874 compounds (with 553 hepatotoxic and 321 non-hepatotoxic compounds) and the DILI held-out test set of 222 compounds (with 155 hepatotoxic and 67 non-hepatotoxic compounds). We also incorporated the same training data from \cite{seal2024improved}, which uses different in vivo and in vitro data sources, such as liver injury end points for human, preclinical, and animal hepatotoxicity, DILI datasets compiled by various studies, and in vitro assays on mitochondrial toxicity, bile salt export pump inhibition, and the formation of reactive metabolites. This training data is called the \emph{Proxy-DILI} data: after deduplication and removing all 1,111 gold-standard compounds, there are 12,900 unique compounds (active: 4,217; inactive: 8,683). 
+We evaluated our graph-based pipeline on the FDA-approved Drug-Induced Liver Injury (DILI) dataset from Seal et al.~\cite{seal2024improved}. The human in vivo data set for liver toxicity was collected by combining DILIst~\cite{thakkar2020drug}  (714 toxic and 440 nontoxic compounds) and DILIrank~\cite{chen2016dilirank} (268 toxic and 76 nontoxic compounds) data sets. DILIst categorizes compounds into two groups based on their potential to induce DILI. DILIrank, released by the FDA prior to DILIst, classifies drugs into four categories—Most-DILI-concern, Less-DILI-concern, No-DILI-concern, and Ambiguous-DILI-concern. Compounds labeled as Most-DILI-concern or Less-DILI-concern were treated as DILI-positive, whereas those classified as No-DILI-concern were treated as DILI-negative. Compounds assigned to the Ambiguous-DILI- concern category were excluded. When merging DILIist and DILIrank, if a compound appeared in both sources with conflicting labels, the hepatotoxic label was retained. 
 
-We trained all nine base models -- three classical classifiers (RF, SVM, XGBoost), four graph neural networks (GCN, GAT, GIN, GraphSAGE), and two graph transformers (Graphormer, GraphGPS) -- under two settings: \textit{Proxy-only} with only the \emph{Proxy-DILI} data of 12,900 compounds as the training data and \textit{Proxy+DILI} combining the Proxy-DILI and the DILI training data. Each model family was evaluated using 5-fold cross-validation with ensembling: for the graph-based models, each fold's Proxy-only model was pretrained on that fold's 12,900-compound Proxy-DILI training split, and the Proxy+DILI model was obtained by further fine-tuning on the DILI training data; for the classical models, each fold's Proxy+DILI model was independently retrained on the combined data. Evaluations on the same held-out DILI test set under the same two settings enable a fair comparison of the selected models for their predictive performance for in vivo FDA data. Consensus models (Classical, GNN, GT, and the full nine-model consensus) were also built and evaluated to confirm their advantages. 
+As in Seal et al.~\cite{seal2024improved}, the data was partitioned into the \emph{DILI training} set of 888 compounds and the \emph{DILI held-out test} set of 223 compounds using a scaffold-based method (based on the Butina clustering of a bulk Tanimoto fingerprint matrix split with a cutoff threshold of 0.70). This ensures that the DILI test set included a wide variety of compounds that are structurally less similar to those used in training, representing a more challenging split compared to random splits yet matching practical scenarios. We performed SMILES canonicalization using RDKit (version 2025.09.2), removed those compounds that cannot be parsed, and resulted in the DILI training set of 874 compounds (with 553 hepatotoxic and 321 non-hepatotoxic compounds) and the DILI held-out test set of 222 compounds (with 155 hepatotoxic and 67 non-hepatotoxic compounds). We also incorporated the same training data from \cite{seal2024improved}, which uses different in vivo and in vitro data sources, such as liver injury end points for human, preclinical, and animal hepatotoxicity, DILI datasets compiled by various studies, and in vitro assays on mitochondrial toxicity, bile salt export pump inhibition, and the formation of reactive metabolites. This training data is called the \emph{Proxy-DILI} data: after InChIKey-based deduplication and removing all 1,111 gold-standard compounds, there are 11,303 unique compounds (active: 3,172; inactive: 8,131). 
+
+We trained all nine base models -- three classical classifiers (RF, SVM, XGBoost), four graph neural networks (GCN, GAT, GIN, GraphSAGE), and two graph transformers (Graphormer, GraphGPS) -- under two settings: \textit{Proxy-only} with only the \emph{Proxy-DILI} data of 11,303 compounds as the training data and \textit{Proxy+DILI} combining the Proxy-DILI and the DILI training data. Each model family was evaluated using three data partitioning schemes: for the graph-based models, Proxy-only model was pretrained on the 11,303-compound Proxy-DILI training data, and the Proxy+DILI model was obtained by further fine-tuning on the DILI training split; for the classical models, Proxy+DILI model was independently retrained on the combined data. Evaluations on the same held-out DILI test set under the same two settings enable a fair comparison of the selected models for their predictive performance for in vivo FDA data. Consensus models (Classical, GNN, GT, and the full nine-model consensus) were also built and evaluated to confirm their advantages. 
 
 %minus the held-out 223 (DILI$+$: 4,650; DILI$-$: 8,959) with supervised DILI labels at $\eta=10^{-3}$ for 80 epochs, followed by Stage~2 fine-tuning on the clinical split at $\eta=3\times10^{-4}$ for 60 epochs.
 
@@ -573,6 +570,63 @@ Classification Rate (CCR $=$ (sensitivity $+$ specificity) $/ 2$)},
 \emph{Receiver Operating Characteristic - Area Under Curve (ROC-AUC)}, \emph{Area Under the Precision-Recall Curve (PR-AUC)}, \emph{Matthews correlation coefficient (MCC)}, and \emph{F1-score}.
 We choose the widely adopted ROC-AUC and F1-score as the primary performance measures.
 
+\subsection{Additional Comparison on the Expanded Tox21 DILI and DICT Datasets}
+% ============================================================
+
+% To compare our modeling framework against published models directly, we applied it to the expanded Tox21 datasets
+% of Xu~\textit{etal.}~\cite{xu2026expanded}, following their modeling process.
+
+We performed an additional comparison by applying our graph models to the expanded Tox21 DILI and drug-induced cardiotoxicity (DICT) data sets of Xu et al. ~\cite{xu2026expanded} under their evaluation protocol, for all five of their feature categories.
+
+\paragraph{Data Sets}
+
+The DILI data set comprises 1,063 compounds and the DICT data set 591
+compounds, with \emph{in vivo} toxicity data serving as the toxicity endpoint.
+Input features were \emph{in vitro} assays and/or ECFP4 fingerprints, as in
+their study.
+
+\paragraph{Feature Selection}
+
+Four feature selection methods were performed to identify the most informative
+features, following their described methods. For the Fisher's exact test
+method, features were selected at p-value cutoffs ranging from 0.01 to 0.1. For
+the AUC-ROC method, features were selected at cutoff thresholds ranging from
+0.51 to 0.57. For the random forest and XGBoost methods, feature importance
+scores -- Gini importance and Gain scores, respectively -- were calculated,
+and features were selected at 20 intervals from the top 20 to the top 200
+ranked features. For each of the five feature categories, we adopted the
+selection method and cutoff of their best-performing reported model, so that
+our models were built on the same feature sets.
+
+\paragraph{Graph Model Construction}
+
+In place of their naive Bayes, SVM, neural network, random forest and XGBoost
+classifiers, seven graph models were constructed: GCN, GAT, GIN, GraphSAGE,
+MV-GNN$^{\text{cross}}$, Graphormer and GraphGPS with Laplacian positional
+encodings.Selected features were concatenated to the pooled graph
+representation through a 128-dimensional encoder. Hyperparameters were drawn
+from the ranges in Supplementary Table S8. Eight configurations were sampled
+per model and feature category and scored by AUC-ROC on a stratified 20\%
+partition of the training fold of each of the first three repeats; the
+configuration with the highest mean score was then applied unchanged to all
+twenty repeats. No test-fold compound entered this search. As
+Xu~\textit{et al.} hold no data back and fit each classifier on the full 70\%
+training set, our models were likewise trained on the full training fold for a
+fixed epoch budget, without early stopping. Decision thresholds were taken
+from the test-fold ROC curve, as in their evaluation. We additionally report a
+consensus prediction, obtained by averaging the predicted probabilities of the
+seven models for each compound.
+
+
+\paragraph{Model Evaluation}
+
+For model evaluation, the data set was randomly split into training (70\%) and
+test (30\%) sets using their deposited partitioning script. This process was
+repeated 20 times with different random seeds to assess model stability. The
+evaluation of model performance was conducted by calculating the AUC-ROC value
+and balanced accuracy (BA) at the best threshold of the ROC curve, together
+with the Matthews correlation coefficient (MCC), the three metrics they reported.
+
 
 
 % ============================================================
@@ -593,13 +647,15 @@ We choose the widely adopted ROC-AUC and F1-score as the primary performance mea
 Mitochondrial membrane potential (MMP) plays a central role in maintaining
 cellular energy homeostasis and survival, and its loss is an early initiating
 event in the intrinsic apoptotic pathway leading to Caspase-3/7 activation.
-For MMP modelling we use the PubChem MMP summary assay (AID~720637), in which
-the activity calls already take the parallel cell-viability counter screen into
-account, so that compounds registering as MMP-active only as a consequence of
-general cytotoxicity are not labelled active. The raw MMP assay (AID~720635)
-and its viability counter screen (AID~720634) are retained for the cross-assay
-analysis reported later in this section, where the relationship between MMP
-disruption, Caspase-3/7 activation and cell viability is examined directly.
+For MMP modeling, we use the PubChem MMP summary assay (AID~720637).
+
+% in which
+% the activity calls already take the parallel cell-viability counter screen into
+% account, so that compounds registering as MMP-active only as a consequence of
+% general cytotoxicity are not labelled active. The raw MMP assay (AID~720635)
+% and its viability counter screen (AID~720634) are retained for the cross-assay
+% analysis reported later in this section, where the relationship between MMP
+% disruption, Caspase-3/7 activation and cell viability is examined directly.
 
 \begin{table*}[t]
 \centering
@@ -610,50 +666,119 @@ disruption, Caspase-3/7 activation and cell viability is examined directly.
 \begin{tabular}{llccccccc}
 \toprule
 \textbf{Model} & \textbf{CPT} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{CCR} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{MCC} & \textbf{F1} \\
- & & (\%) & (\%) & (\%) & & & & \\
 \midrule
 \multicolumn{9}{l}{\textit{Classical Machine Learning}} \\
 \midrule
-\multirow{2}{*}{Random Forest} & 0.5 & $54.02 \pm 5.00$ & $95.75 \pm 2.85$ & $74.89 \pm 1.69$ & \multirow{2}{*}{$0.897 \pm 0.026$} & \multirow{2}{*}{$0.678 \pm 0.051$} & $0.556 \pm 0.045$ & $0.605 \pm 0.034$ \\
- & 0.8 & $19.61 \pm 7.15$ & {\boldmath$99.49 \pm 0.39$} & $59.55 \pm 3.44$ &  &  & $0.374 \pm 0.072$ & $0.314 \pm 0.099$ \\
-\multirow{2}{*}{SVM} & 0.5 & $48.31 \pm 8.67$ & $97.48 \pm 0.90$ & $72.90 \pm 4.02$ & \multirow{2}{*}{$0.903 \pm 0.023$} & \multirow{2}{*}{$0.701 \pm 0.046$} & $0.559 \pm 0.055$ & $0.588 \pm 0.065$ \\
- & 0.8 & $36.18 \pm 8.46$ & $98.74 \pm 0.51$ & $67.46 \pm 4.12$ &  &  & $0.503 \pm 0.071$ & $0.499 \pm 0.088$ \\
-\multirow{2}{*}{XGBoost} & 0.5 & $65.47 \pm 5.13$ & $92.60 \pm 2.12$ & $79.04 \pm 2.94$ & \multirow{2}{*}{$0.891 \pm 0.024$} & \multirow{2}{*}{$0.674 \pm 0.060$} & $0.562 \pm 0.064$ & $0.627 \pm 0.053$ \\
- & 0.8 & $43.53 \pm 5.47$ & $97.85 \pm 0.65$ & $70.69 \pm 2.78$ &  &  & $0.532 \pm 0.055$ & $0.556 \pm 0.053$ \\
+\multirow{2}{*}{Random Forest}
+ & 0.5 & $54.0\,{\scriptstyle \pm 5.0}$ & $95.8\,{\scriptstyle \pm 2.9}$ & $74.9\,{\scriptstyle \pm 1.7}$
+ & \multirow{2}{*}{$0.897\,{\scriptstyle \pm 0.03}$}
+ & \multirow{2}{*}{$0.678\,{\scriptstyle \pm 0.05}$}
+ & $0.556\,{\scriptstyle \pm 0.05}$ & $0.605\,{\scriptstyle \pm 0.03}$ \\
+ & 0.8 & $19.6\,{\scriptstyle \pm 7.2}$ & {\boldmath$99.5\,{\scriptstyle \pm 0.4}$} & $59.6\,{\scriptstyle \pm 3.4}$
+ & & & $0.374\,{\scriptstyle \pm 0.07}$ & $0.314\,{\scriptstyle \pm 0.10}$ \\
+\multirow{2}{*}{SVM}
+ & 0.5 & $48.3\,{\scriptstyle \pm 8.7}$ & $97.5\,{\scriptstyle \pm 0.9}$ & $72.9\,{\scriptstyle \pm 4.0}$
+ & \multirow{2}{*}{$0.903\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.701\,{\scriptstyle \pm 0.05}$}
+ & $0.559\,{\scriptstyle \pm 0.06}$ & $0.588\,{\scriptstyle \pm 0.07}$ \\
+ & 0.8 & $36.2\,{\scriptstyle \pm 8.5}$ & $98.7\,{\scriptstyle \pm 0.5}$ & $67.5\,{\scriptstyle \pm 4.1}$
+ & & & $0.503\,{\scriptstyle \pm 0.07}$ & $0.499\,{\scriptstyle \pm 0.09}$ \\
+\multirow{2}{*}{XGBoost}
+ & 0.5 & $65.5\,{\scriptstyle \pm 5.1}$ & $92.6\,{\scriptstyle \pm 2.1}$ & $79.0\,{\scriptstyle \pm 2.9}$
+ & \multirow{2}{*}{$0.891\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.674\,{\scriptstyle \pm 0.06}$}
+ & $0.562\,{\scriptstyle \pm 0.06}$ & $0.627\,{\scriptstyle \pm 0.05}$ \\
+ & 0.8 & $43.5\,{\scriptstyle \pm 5.5}$ & $97.9\,{\scriptstyle \pm 0.7}$ & $70.7\,{\scriptstyle \pm 2.8}$
+ & & & $0.532\,{\scriptstyle \pm 0.06}$ & $0.556\,{\scriptstyle \pm 0.05}$ \\
 \midrule
 \multicolumn{9}{l}{\textit{Graph Neural Networks}} \\
 \midrule
-\multirow{2}{*}{GCN} & 0.5 & $81.46 \pm 4.88$ & $87.66 \pm 3.10$ & $84.56 \pm 2.28$ & \multirow{2}{*}{$0.915 \pm 0.018$} & \multirow{2}{*}{$0.691 \pm 0.072$} & $0.586 \pm 0.048$ & $0.642 \pm 0.042$ \\
- & 0.8 & $66.64 \pm 7.08$ & $95.14 \pm 1.36$ & $80.89 \pm 3.48$ &  &  & $0.631 \pm 0.057$ & $0.681 \pm 0.049$ \\
-\multirow{2}{*}{GAT} & 0.5 & $80.74 \pm 3.85$ & $86.42 \pm 1.97$ & $83.58 \pm 1.84$ & \multirow{2}{*}{$0.906 \pm 0.017$} & \multirow{2}{*}{$0.681 \pm 0.077$} & $0.560 \pm 0.034$ & $0.619 \pm 0.029$ \\
- & 0.8 & $68.14 \pm 6.29$ & $93.90 \pm 1.19$ & $81.02 \pm 2.80$ &  &  & $0.610 \pm 0.036$ & $0.666 \pm 0.032$ \\
-\multirow{2}{*}{GIN} & 0.5 & $77.14 \pm 4.89$ & $91.69 \pm 2.17$ & $84.41 \pm 2.40$ & \multirow{2}{*}{$0.923 \pm 0.017$} & \multirow{2}{*}{$0.728 \pm 0.058$} & $0.628 \pm 0.049$ & $0.683 \pm 0.041$ \\
- & 0.8 & $67.22 \pm 6.05$ & $95.73 \pm 1.25$ & $81.47 \pm 2.79$ &  &  & \underline{$0.651 \pm 0.042$} & \underline{$0.698 \pm 0.039$} \\
-\multirow{2}{*}{SAGE} & 0.5 & $79.00 \pm 5.67$ & $89.21 \pm 2.89$ & $84.11 \pm 2.55$ & \multirow{2}{*}{$0.912 \pm 0.019$} & \multirow{2}{*}{$0.700 \pm 0.072$} & $0.595 \pm 0.048$ & $0.652 \pm 0.041$ \\
- & 0.8 & $63.12 \pm 5.80$ & $95.53 \pm 0.78$ & $79.33 \pm 2.82$ &  &  & $0.614 \pm 0.043$ & $0.665 \pm 0.039$ \\
+\multirow{2}{*}{GCN}
+ & 0.5 & $81.5\,{\scriptstyle \pm 4.9}$ & $87.7\,{\scriptstyle \pm 3.1}$ & $84.6\,{\scriptstyle \pm 2.3}$
+ & \multirow{2}{*}{$0.915\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.691\,{\scriptstyle \pm 0.07}$}
+ & $0.586\,{\scriptstyle \pm 0.05}$ & $0.642\,{\scriptstyle \pm 0.04}$ \\
+ & 0.8 & $66.6\,{\scriptstyle \pm 7.1}$ & $95.1\,{\scriptstyle \pm 1.4}$ & $80.9\,{\scriptstyle \pm 3.5}$
+ & & & $0.631\,{\scriptstyle \pm 0.06}$ & $0.681\,{\scriptstyle \pm 0.05}$ \\
+\multirow{2}{*}{GAT}
+ & 0.5 & $80.7\,{\scriptstyle \pm 3.9}$ & $86.4\,{\scriptstyle \pm 2.0}$ & $83.6\,{\scriptstyle \pm 1.8}$
+ & \multirow{2}{*}{$0.906\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.681\,{\scriptstyle \pm 0.08}$}
+ & $0.560\,{\scriptstyle \pm 0.03}$ & $0.619\,{\scriptstyle \pm 0.03}$ \\
+ & 0.8 & $68.1\,{\scriptstyle \pm 6.3}$ & $93.9\,{\scriptstyle \pm 1.2}$ & $81.0\,{\scriptstyle \pm 2.8}$
+ & & & $0.610\,{\scriptstyle \pm 0.04}$ & $0.666\,{\scriptstyle \pm 0.03}$ \\
+\multirow{2}{*}{GIN}
+ & 0.5 & $77.1\,{\scriptstyle \pm 4.9}$ & $91.7\,{\scriptstyle \pm 2.2}$ & $84.4\,{\scriptstyle \pm 2.4}$
+ & \multirow{2}{*}{$0.923\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.728\,{\scriptstyle \pm 0.06}$}
+ & $0.628\,{\scriptstyle \pm 0.05}$ & $0.683\,{\scriptstyle \pm 0.04}$ \\
+ & 0.8 & $67.2\,{\scriptstyle \pm 6.1}$ & $95.7\,{\scriptstyle \pm 1.3}$ & $81.5\,{\scriptstyle \pm 2.8}$
+ & & & \underline{$0.651\,{\scriptstyle \pm 0.04}$} & \underline{$0.698\,{\scriptstyle \pm 0.04}$} \\
+\multirow{2}{*}{SAGE}
+ & 0.5 & $79.0\,{\scriptstyle \pm 5.7}$ & $89.2\,{\scriptstyle \pm 2.9}$ & $84.1\,{\scriptstyle \pm 2.6}$
+ & \multirow{2}{*}{$0.912\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.700\,{\scriptstyle \pm 0.07}$}
+ & $0.595\,{\scriptstyle \pm 0.05}$ & $0.652\,{\scriptstyle \pm 0.04}$ \\
+ & 0.8 & $63.1\,{\scriptstyle \pm 5.8}$ & $95.5\,{\scriptstyle \pm 0.8}$ & $79.3\,{\scriptstyle \pm 2.8}$
+ & & & $0.614\,{\scriptstyle \pm 0.04}$ & $0.665\,{\scriptstyle \pm 0.04}$ \\
 \midrule
 \multicolumn{9}{l}{\textit{Multi-View Graph Neural Network}} \\
 \midrule
-\multirow{2}{*}{MV-GNN-cross} & 0.5 & $78.18 \pm 8.31$ & $89.25 \pm 4.88$ & $83.71 \pm 3.35$ & \multirow{2}{*}{$0.907 \pm 0.026$} & \multirow{2}{*}{$0.697 \pm 0.062$} & $0.595 \pm 0.066$ & $0.651 \pm 0.059$ \\
- & 0.8 & $64.05 \pm 6.79$ & $95.65 \pm 1.78$ & $79.85 \pm 2.95$ &  &  & $0.627 \pm 0.047$ & $0.674 \pm 0.042$ \\
+\multirow{2}{*}{MV-GNN$^{cross}$}
+ & 0.5 & $78.2\,{\scriptstyle \pm 8.3}$ & $89.3\,{\scriptstyle \pm 4.9}$ & $83.7\,{\scriptstyle \pm 3.4}$
+ & \multirow{2}{*}{$0.907\,{\scriptstyle \pm 0.03}$}
+ & \multirow{2}{*}{$0.697\,{\scriptstyle \pm 0.06}$}
+ & $0.595\,{\scriptstyle \pm 0.07}$ & $0.651\,{\scriptstyle \pm 0.06}$ \\
+ & 0.8 & $64.1\,{\scriptstyle \pm 6.8}$ & $95.7\,{\scriptstyle \pm 1.8}$ & $79.9\,{\scriptstyle \pm 3.0}$
+ & & & $0.627\,{\scriptstyle \pm 0.05}$ & $0.674\,{\scriptstyle \pm 0.04}$ \\
 \midrule
 \multicolumn{9}{l}{\textit{Graph Transformers}} \\
 \midrule
-\multirow{2}{*}{Graphormer} & 0.5 & $85.41 \pm 5.45$ & $74.98 \pm 7.28$ & $80.20 \pm 2.98$ & \multirow{2}{*}{$0.880 \pm 0.027$} & \multirow{2}{*}{$0.607 \pm 0.075$} & $0.455 \pm 0.059$ & $0.517 \pm 0.054$ \\
- & 0.8 & $72.23 \pm 8.73$ & $85.96 \pm 4.53$ & $79.10 \pm 3.98$ &  &  & $0.495 \pm 0.072$ & $0.568 \pm 0.060$ \\
-\multirow{2}{*}{GraphGPS} & 0.5 & \underline{$86.23 \pm 4.05$} & $81.22 \pm 5.13$ & $83.73 \pm 2.41$ & \multirow{2}{*}{$0.914 \pm 0.017$} & \multirow{2}{*}{$0.707 \pm 0.043$} & $0.530 \pm 0.058$ & $0.584 \pm 0.053$ \\
- & 0.8 & $78.18 \pm 5.68$ & $88.72 \pm 4.06$ & $83.45 \pm 2.36$ &  &  & $0.584 \pm 0.056$ & $0.642 \pm 0.049$ \\
+\multirow{2}{*}{Graphormer}
+ & 0.5 & $85.4\,{\scriptstyle \pm 5.5}$ & $75.0\,{\scriptstyle \pm 7.3}$ & $80.2\,{\scriptstyle \pm 3.0}$
+ & \multirow{2}{*}{$0.880\,{\scriptstyle \pm 0.03}$}
+ & \multirow{2}{*}{$0.607\,{\scriptstyle \pm 0.08}$}
+ & $0.455\,{\scriptstyle \pm 0.06}$ & $0.517\,{\scriptstyle \pm 0.05}$ \\
+ & 0.8 & $72.2\,{\scriptstyle \pm 8.7}$ & $86.0\,{\scriptstyle \pm 4.5}$ & $79.1\,{\scriptstyle \pm 4.0}$
+ & & & $0.495\,{\scriptstyle \pm 0.07}$ & $0.568\,{\scriptstyle \pm 0.06}$ \\
+\multirow{2}{*}{GraphGPS}
+ & 0.5 & \underline{$86.2\,{\scriptstyle \pm 4.1}$} & $81.2\,{\scriptstyle \pm 5.1}$ & $83.7\,{\scriptstyle \pm 2.4}$
+ & \multirow{2}{*}{$0.914\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.707\,{\scriptstyle \pm 0.04}$}
+ & $0.530\,{\scriptstyle \pm 0.06}$ & $0.584\,{\scriptstyle \pm 0.05}$ \\
+ & 0.8 & $78.2\,{\scriptstyle \pm 5.7}$ & $88.7\,{\scriptstyle \pm 4.1}$ & $83.5\,{\scriptstyle \pm 2.4}$
+ & & & $0.584\,{\scriptstyle \pm 0.06}$ & $0.642\,{\scriptstyle \pm 0.05}$ \\
 \midrule
 \multicolumn{9}{l}{\textit{Consensus Ensembles}} \\
 \midrule
-\multirow{2}{*}{Consensus-Classical} & 0.5 & $52.98 \pm 6.21$ & $96.69 \pm 1.21$ & $74.83 \pm 2.90$ & \multirow{2}{*}{$0.903 \pm 0.024$} & \multirow{2}{*}{$0.703 \pm 0.050$} & $0.571 \pm 0.047$ & $0.613 \pm 0.045$ \\
- & 0.8 & $32.33 \pm 5.85$ & \underline{$99.17 \pm 0.28$} & $65.75 \pm 2.93$ &  &  & $0.489 \pm 0.057$ & $0.469 \pm 0.066$ \\
-\multirow{2}{*}{Consensus-GNN} & 0.5 & $80.16 \pm 4.46$ & $90.79 \pm 1.57$ & {\boldmath$85.48 \pm 2.05$} & \multirow{2}{*}{\underline{$0.924 \pm 0.016$}} & \multirow{2}{*}{\underline{$0.737 \pm 0.075$}} & $0.631 \pm 0.034$ & $0.683 \pm 0.028$ \\
- & 0.8 & $63.37 \pm 5.99$ & $96.63 \pm 0.94$ & $80.00 \pm 3.00$ &  &  & $0.649 \pm 0.052$ & $0.691 \pm 0.047$ \\
-\multirow{2}{*}{Consensus-GT} & 0.5 & {\boldmath$86.82 \pm 4.35$} & $81.81 \pm 5.90$ & $84.31 \pm 3.07$ & \multirow{2}{*}{$0.916 \pm 0.019$} & \multirow{2}{*}{$0.707 \pm 0.059$} & $0.543 \pm 0.070$ & $0.595 \pm 0.064$ \\
- & 0.8 & $72.22 \pm 6.51$ & $91.89 \pm 3.20$ & $82.06 \pm 2.91$ &  &  & $0.600 \pm 0.060$ & $0.658 \pm 0.050$ \\
-\multirow{2}{*}{Consensus (Full)} & 0.5 & $77.60 \pm 5.07$ & $92.91 \pm 1.51$ & \underline{$85.26 \pm 2.49$} & \multirow{2}{*}{{\boldmath$0.932 \pm 0.016$}} & \multirow{2}{*}{{\boldmath$0.772 \pm 0.051$}} & {\boldmath$0.657 \pm 0.043$} & {\boldmath$0.707 \pm 0.036$} \\
- & 0.8 & $46.10 \pm 5.97$ & $98.64 \pm 0.75$ & $72.37 \pm 2.97$ &  &  & $0.586 \pm 0.054$ & $0.597 \pm 0.055$ \\
+\multirow{2}{*}{Consensus-Classical}
+ & 0.5 & $53.0\,{\scriptstyle \pm 6.2}$ & $96.7\,{\scriptstyle \pm 1.2}$ & $74.8\,{\scriptstyle \pm 2.9}$
+ & \multirow{2}{*}{$0.903\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.703\,{\scriptstyle \pm 0.05}$}
+ & $0.571\,{\scriptstyle \pm 0.05}$ & $0.613\,{\scriptstyle \pm 0.05}$ \\
+ & 0.8 & $32.3\,{\scriptstyle \pm 5.9}$ & \underline{$99.2\,{\scriptstyle \pm 0.3}$} & $65.8\,{\scriptstyle \pm 2.9}$
+ & & & $0.489\,{\scriptstyle \pm 0.06}$ & $0.469\,{\scriptstyle \pm 0.07}$ \\
+\multirow{2}{*}{Consensus-GNN}
+ & 0.5 & $80.2\,{\scriptstyle \pm 4.5}$ & $90.8\,{\scriptstyle \pm 1.6}$ & {\boldmath$85.5\,{\scriptstyle \pm 2.1}$}
+ & \multirow{2}{*}{\underline{$0.924\,{\scriptstyle \pm 0.02}$}}
+ & \multirow{2}{*}{\underline{$0.737\,{\scriptstyle \pm 0.08}$}}
+ & $0.631\,{\scriptstyle \pm 0.03}$ & $0.683\,{\scriptstyle \pm 0.03}$ \\
+ & 0.8 & $63.4\,{\scriptstyle \pm 6.0}$ & $96.6\,{\scriptstyle \pm 0.9}$ & $80.0\,{\scriptstyle \pm 3.0}$
+ & & & $0.649\,{\scriptstyle \pm 0.05}$ & $0.691\,{\scriptstyle \pm 0.05}$ \\
+\multirow{2}{*}{Consensus-GT}
+ & 0.5 & {\boldmath$86.8\,{\scriptstyle \pm 4.4}$} & $81.8\,{\scriptstyle \pm 5.9}$ & $84.3\,{\scriptstyle \pm 3.1}$
+ & \multirow{2}{*}{$0.916\,{\scriptstyle \pm 0.02}$}
+ & \multirow{2}{*}{$0.707\,{\scriptstyle \pm 0.06}$}
+ & $0.543\,{\scriptstyle \pm 0.07}$ & $0.595\,{\scriptstyle \pm 0.06}$ \\
+ & 0.8 & $72.2\,{\scriptstyle \pm 6.5}$ & $91.9\,{\scriptstyle \pm 3.2}$ & $82.1\,{\scriptstyle \pm 2.9}$
+ & & & $0.600\,{\scriptstyle \pm 0.06}$ & $0.658\,{\scriptstyle \pm 0.05}$ \\
+\multirow{2}{*}{Consensus (Full)}
+ & 0.5 & $77.6\,{\scriptstyle \pm 5.1}$ & $92.9\,{\scriptstyle \pm 1.5}$ & \underline{$85.3\,{\scriptstyle \pm 2.5}$}
+ & \multirow{2}{*}{{\boldmath$0.932\,{\scriptstyle \pm 0.02}$}}
+ & \multirow{2}{*}{{\boldmath$0.772\,{\scriptstyle \pm 0.05}$}}
+ & {\boldmath$0.657\,{\scriptstyle \pm 0.04}$} & {\boldmath$0.707\,{\scriptstyle \pm 0.04}$} \\
+ & 0.8 & $46.1\,{\scriptstyle \pm 6.0}$ & $98.6\,{\scriptstyle \pm 0.8}$ & $72.4\,{\scriptstyle \pm 3.0}$
+ & & & $0.586\,{\scriptstyle \pm 0.05}$ & $0.597\,{\scriptstyle \pm 0.06}$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -673,101 +798,68 @@ disruption, Caspase-3/7 activation and cell viability is examined directly.
 \end{figure*}
 
 
-Table~\ref{tab:mmp_up_loo} presents the 10-fold cross-validation performance of all fourteen models at both decision thresholds for the mitochondrial toxicity dataset, with the training set balanced by random up-sampling; Figure~\ref{fig:roc_all} shows the corresponding ROC and PR curves. Repeated random-split and scaffold-split results are given in Supplementary Table~S2.
+Table~\ref{tab:mmp_up_loo} presents the 10-fold cross-validation performance of all fourteen models at both decision thresholds for the mitochondrial toxicity dataset, with the training set balanced by up-sampling; Figure~\ref{fig:roc_all} shows the corresponding ROC and PR curves. Repeated random-split and scaffold-split results along with their downsampling results are given in Supplementary Table~S2.
 
-The full consensus model achieved the highest ROC-AUC (0.932) and the best F1 (0.707) at CPT-1 among all fourteen models. This model combines all three architecture families, and its advantage over each of the three family-specific ensembles indicates that the classical machine learning, message passing GNN and transformer attention-based representations contribute complementary information. The graph-based ensembles, Consensus-GNN and Consensus-GT achieve the second-best performance overall after the full consensus (ROC-AUC 0.924 and 0.916), ahead of Consensus-Classical (0.903). The observations are consistent in the random-split and scaffold-split setups, with a larger margin of $>2\%$ between Consensus-Classical and graph-based ensembles in the scaffold split.
+The full consensus model achieved the highest ROC-AUC (0.93 $\pm$ 0.02) and the best F1 (0.71 $\pm$ 0.04) at CPT-1 among all fourteen models. This model combines all three architecture families, and its advantage over each of the three family-specific ensembles indicates that the classical machine learning, message passing GNN and transformer attention-based representations contribute complementary information. The graph-based ensembles, Consensus-GNN and Consensus-GT achieve the second-best performance overall after the full consensus (ROC-AUC 0.92 $\pm$ 0.02), ahead of Consensus-Classical (0.9 $\pm$ 0.02). The observations are consistent in the random-split and scaffold-split setups.
 
-Among individual models under cross-validation, graph-based models outperformed: GIN was the strongest (ROC-AUC 0.923), followed by GCN (0.915) and GraphGPS (0.914), all surpassing the traditional models (SVM 0.903, Random Forest 0.897, XGBoost 0.891). PR-AUC showed similar results, with GIN (0.728) and GraphGPS (0.707) topping. Graphormer performed normal in this endpoint but became much more competitive in other datasets. MV-GNN$^{cross}$ performed not bad in this data (0.907, PR-AUC 0.697) and even led in the scaffold split. Each family-specific ensemble generally improves on its own best constituent on ROC-AUC and other metrics.
+%with a larger margin of $>2\%$ between Consensus-Classical and graph-based ensembles in the scaffold split.
+
+Among individual models under cross-validation, graph-based models outperformed: GIN was the strongest (ROC-AUC 0.92 $\pm$ 0.02), followed by GCN (0.92 $\pm$ 0.02) and GraphGPS (0.91 $\pm$ 0.02), all surpassing the traditional models (SVM 0.9 $\pm$ 0.02, Random Forest 0.9 $\pm$ 0.03, XGBoost 0.89 $\pm$ 0.02). PR-AUC showed similar results, with GIN (0.73 $\pm$ 0.06) and GraphGPS (0.71 $\pm$ 0.04) topping. Graphormer performed normal in this endpoint but became much more competitive in other datasets. MV-GNN$^{cross}$ performed not bad in this data (0.91 $\pm$ 0.03, PR-AUC 0.7 $\pm$ 0.06) and even led in the scaffold split. Each family-specific ensemble generally improves on its own best constituent on ROC-AUC and other metrics. Under cross-validation, the improvement of the full consensus over the best individual model was statistically significant (ROC-AUC 0.93 vs 0.92 for GIN, Holm-adjusted $p = 0.011$).
 % with ties on individual metrics (Consensus-GNN and GIN both reach F1 0.683)
 % and one exception: Consensus-Classical falls below XGBoost on F1 (0.613 against 0.627).
 
-The relative position among individual models varies with the data partitioning scheme. GraphGPS and MV-GNN$^{cross}$ are the strongest on the repeated random split (0.906 and 0.904) and the scaffold split
-(0.875 and 0.878) while GIN, GCN and GraphGPS lead under cross-validation, as above. All of these methods are graph-based and GraphGPS shows consistently robust performance. The scaffold split is the most challenging split out of the three schemes: full-consensus's ROC-AUC falls from 0.932 under cross-validation to 0.892, and
-F1 from 0.707 to 0.663, consistent with the test compounds carrying scaffolds unseen during training.
+The relative position among individual models varies with the data partitioning scheme. GraphGPS and MV-GNN$^{cross}$ are the strongest on the repeated random split and the scaffold split while GIN, GCN and GraphGPS lead under cross-validation, as above. All of these methods are graph-based and GraphGPS shows consistently robust performance. The scaffold split is the most challenging split out of the three schemes: full-consensus's ROC-AUC falls from 0.93 $\pm$ 0.02 under cross-validation to 0.89 $\pm$ 0.03, and
+F1 from 0.71 $\pm$ 0.04 to 0.66 $\pm$ 0.06, consistent with the test compounds carrying scaffolds unseen during training.
 
-Our results show that when the number of known toxic compounds is relatively large, such as the 857 actives in the Tox21 mitochondrial membrane potential summary assay, it is promising to build a graph-based QSAR model with strong performance in predicting mitochondrial toxicity. This dataset is both larger and less imbalanced than the two Caspase-3/7 datasets, and its absolute performance is
+We observed larger standard deviations in F1, PR-AUC, and MCC compared to AUC-ROC. To see this, validation and test folds preserve the natural 5.9:1 class imbalance ($\sim$86 positives vs. $\sim$508 negatives per test fold). For the threshold-free metrics, ROC-AUC and PR-AUC share the same true-positive rate (Recall = TP/(TP+FN)), but differ in how they penalize false positives: ROC-AUC uses the false-positive rate (FP/(TN+FP)), normalizing false positives across all $\sim$508 true negatives, whereas PR-AUC uses Precision (TP/(TP+FP)), comparing false positives directly against true positives (TP$\leq$86) and omitting TN. Consequently, a few high-scoring borderline negatives in a test fold have less impact on ROC-AUC, yet substantially shift Precision and PR-AUC. Similarly, among the single-threshold metrics (CPT $=$ 0.5 and 0.8), Specificity (TN/(TN+FP)) is stabilized by the ~508-compound negative denominator, whereas Sensitivity, F1, and MCC depend on the smaller positive/predicted-positive counts (TP+FN$\approx$86 and TP+FP) at a fixed probability cutoff.
+
+Our results show that when the number of known toxic compounds is relatively large, such as the 857 actives in the Tox21 mitochondrial membrane potential summary assay, it is promising to build graph-based QSAR models and their consensus ensembles with strong performance in predicting mitochondrial toxicity. This dataset is both larger and less imbalanced than the two Caspase-3/7 datasets, and its absolute performance is
 correspondingly higher. Validation on different cell lines and organs/tissues beyond hepatotoxicity is needed as the relevant data is available.
 
 \subsubsection*{CHO-K1 and HepG2 Caspase-3/7 Datasets}
 
-The CHO-K1 Caspase-3/7 dataset is the most imbalanced endpoint in this study, with only 171 toxic compounds against 7,325 inactives (42.8:1), and is therefore the dataset on which the choice of balancing strategy matters most. We investigate the impacts of balancing strategies on the overall performance. All three strategies were run under the scaffold split, the most demanding scheme. Random up-sampling of the active class achieved the most robust performance (full-consensus's ROC-AUC 0.777, F1 0.237), surpassing 1:5
-downsampling (0.768, 0.162) and 1:1 downsampling (0.740, 0.124). The ordering is closely associated with how much of the inactive class each strategy retains: 1:5 downsampling keeps five times as many inactives as the 1:1
-scheme and sits between the 1:1 scheme and up-sampling. While up-sampling introduces no new chemicals, it not only preserves the entire inactive space but also presents each active in different SMILES representations within an epoch, acting as an effective form of
+The CHO-K1 Caspase-3/7 dataset is the most imbalanced endpoint in this study, with only 171 toxic compounds against 7,325 inactives (42.8:1), and is therefore the dataset on which the choice of balancing strategy matters most. In our study on PubChem assays where inactive class is usually predominant, random up-sampling of the active class achieved robust performance, surpassing 1:5
+downsampling and then 1:1 downsampling. The ordering is closely associated with how much of the inactive class each strategy retains. While up-sampling introduces no new chemicals, it not only preserves the entire inactive space but also presents each active in different SMILES representations within an epoch, acting as an effective form of
 minority-class augmentation. With only 171 actives, 1:1 downsampling instead discards the large majority of the inactive compounds and hence most of the chemical diversity available for learning.
-Therefore, up-sampling is used for the results reported below. Complete per-model results for up-sampling balancing and both downsampling ratios are given in Supplementary Table~S3.
-\begin{table}[htbp]
-\centering
-\caption{\textit Performance on the Caspase-3/7 CHO-K1 assay (AID 1347037) -- 10-fold cross-validation, random up-sampling (1:1).}
-\label{tab:chok1_uprep_loo}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llccccccc}
-\toprule
-\textbf{Model} & \textbf{CPT} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{CCR} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{MCC} & \textbf{F1} \\
- & & (\%) & (\%) & (\%) & & & & \\
-\midrule
-\multicolumn{9}{l}{\textit{Classical Machine Learning}} \\
-\midrule
-\multirow{2}{*}{Random Forest} & 0.5 & $21.54 \pm 9.78$ & $98.98 \pm 0.43$ & $60.26 \pm 4.76$ & \multirow{2}{*}{$0.784 \pm 0.078$} & \multirow{2}{*}{$0.227 \pm 0.044$} & $0.250 \pm 0.083$ & $0.254 \pm 0.084$ \\
- & 0.8 & $8.20 \pm 4.42$ & {\boldmath$99.63 \pm 0.29$} & $53.92 \pm 2.28$ &  &  & $0.166 \pm 0.094$ & $0.133 \pm 0.071$ \\
-\multirow{2}{*}{SVM} & 0.5 & $21.73 \pm 22.87$ & $97.42 \pm 3.45$ & $59.58 \pm 9.79$ & \multirow{2}{*}{$0.793 \pm 0.077$} & \multirow{2}{*}{$0.200 \pm 0.044$} & $0.174 \pm 0.073$ & $0.156 \pm 0.075$ \\
- & 0.8 & $15.85 \pm 13.00$ & $98.83 \pm 1.22$ & $57.34 \pm 5.98$ &  &  & $0.179 \pm 0.080$ & $0.170 \pm 0.092$ \\
-\multirow{2}{*}{XGBoost} & 0.5 & $26.31 \pm 7.96$ & $98.50 \pm 0.44$ & $62.40 \pm 3.96$ & \multirow{2}{*}{$0.781 \pm 0.070$} & \multirow{2}{*}{\underline{$0.243 \pm 0.069$}} & $0.262 \pm 0.080$ & \underline{$0.275 \pm 0.078$} \\
- & 0.8 & $19.28 \pm 8.35$ & $99.34 \pm 0.35$ & $59.31 \pm 4.20$ &  &  & \underline{$0.272 \pm 0.110$} & $0.260 \pm 0.105$ \\
-\midrule
-\multicolumn{9}{l}{\textit{Graph Neural Networks}} \\
-\midrule
-\multirow{2}{*}{GCN} & 0.5 & $51.47 \pm 15.97$ & $86.96 \pm 8.50$ & $69.22 \pm 5.32$ & \multirow{2}{*}{$0.797 \pm 0.032$} & \multirow{2}{*}{$0.166 \pm 0.070$} & $0.176 \pm 0.047$ & $0.158 \pm 0.045$ \\
- & 0.8 & $36.21 \pm 15.49$ & $95.84 \pm 1.75$ & $66.02 \pm 7.19$ &  &  & $0.220 \pm 0.080$ & $0.226 \pm 0.071$ \\
-\multirow{2}{*}{GAT} & 0.5 & $55.65 \pm 15.26$ & $85.22 \pm 7.06$ & $70.44 \pm 5.68$ & \multirow{2}{*}{$0.789 \pm 0.036$} & \multirow{2}{*}{$0.182 \pm 0.068$} & $0.176 \pm 0.051$ & $0.151 \pm 0.049$ \\
- & 0.8 & $38.04 \pm 10.52$ & $94.08 \pm 1.97$ & $66.06 \pm 5.01$ &  &  & $0.196 \pm 0.063$ & $0.198 \pm 0.057$ \\
-\multirow{2}{*}{GIN} & 0.5 & $46.80 \pm 16.86$ & $90.81 \pm 9.54$ & $68.81 \pm 4.47$ & \multirow{2}{*}{$0.808 \pm 0.041$} & \multirow{2}{*}{$0.206 \pm 0.052$} & $0.208 \pm 0.034$ & $0.199 \pm 0.048$ \\
- & 0.8 & $36.24 \pm 10.15$ & $94.92 \pm 4.00$ & $65.58 \pm 4.13$ &  &  & $0.214 \pm 0.058$ & $0.220 \pm 0.061$ \\
-\multirow{2}{*}{SAGE} & 0.5 & $55.52 \pm 10.50$ & $88.63 \pm 4.99$ & $72.07 \pm 4.95$ & \multirow{2}{*}{$0.797 \pm 0.045$} & \multirow{2}{*}{$0.184 \pm 0.073$} & $0.209 \pm 0.059$ & $0.185 \pm 0.056$ \\
- & 0.8 & $38.01 \pm 12.31$ & $94.78 \pm 2.66$ & $66.40 \pm 5.85$ &  &  & $0.213 \pm 0.078$ & $0.216 \pm 0.074$ \\
-\midrule
-\multicolumn{9}{l}{\textit{Multi-View Graph Neural Network}} \\
-\midrule
-\multirow{2}{*}{MV-GNN-cross} & 0.5 & $52.06 \pm 13.13$ & $89.97 \pm 6.33$ & $71.01 \pm 4.60$ & \multirow{2}{*}{$0.787 \pm 0.032$} & \multirow{2}{*}{$0.202 \pm 0.057$} & $0.218 \pm 0.062$ & $0.200 \pm 0.072$ \\
- & 0.8 & $33.30 \pm 11.77$ & $96.52 \pm 1.80$ & $64.91 \pm 5.65$ &  &  & $0.231 \pm 0.084$ & $0.242 \pm 0.081$ \\
-\midrule
-\multicolumn{9}{l}{\textit{Graph Transformers}} \\
-\midrule
-\multirow{2}{*}{Graphormer} & 0.5 & {\boldmath$62.52 \pm 21.16$} & $77.68 \pm 13.33$ & $70.10 \pm 5.57$ & \multirow{2}{*}{$0.784 \pm 0.048$} & \multirow{2}{*}{$0.148 \pm 0.062$} & $0.153 \pm 0.032$ & $0.125 \pm 0.034$ \\
- & 0.8 & $43.27 \pm 23.63$ & $89.54 \pm 7.82$ & $66.41 \pm 8.86$ &  &  & $0.156 \pm 0.078$ & $0.144 \pm 0.071$ \\
-\multirow{2}{*}{GraphGPS} & 0.5 & \underline{$60.23 \pm 21.83$} & $86.02 \pm 11.99$ & {\boldmath$73.13 \pm 7.25$} & \multirow{2}{*}{$0.807 \pm 0.051$} & \multirow{2}{*}{$0.239 \pm 0.080$} & $0.218 \pm 0.077$ & $0.190 \pm 0.082$ \\
- & 0.8 & $52.58 \pm 18.10$ & $91.06 \pm 7.40$ & $71.82 \pm 6.89$ &  &  & $0.240 \pm 0.087$ & $0.223 \pm 0.093$ \\
-\midrule
-\multicolumn{9}{l}{\textit{Consensus Ensembles}} \\
-\midrule
-\multirow{2}{*}{Consensus-Classical} & 0.5 & $21.01 \pm 11.07$ & $98.96 \pm 0.69$ & $59.99 \pm 5.40$ & \multirow{2}{*}{$0.797 \pm 0.069$} & \multirow{2}{*}{$0.241 \pm 0.050$} & $0.250 \pm 0.116$ & $0.248 \pm 0.110$ \\
- & 0.8 & $10.56 \pm 7.78$ & \underline{$99.59 \pm 0.25$} & $55.07 \pm 3.89$ &  &  & $0.187 \pm 0.106$ & $0.161 \pm 0.102$ \\
-\multirow{2}{*}{Consensus-GNN} & 0.5 & $46.18 \pm 9.86$ & $92.42 \pm 2.31$ & $69.30 \pm 4.53$ & \multirow{2}{*}{$0.812 \pm 0.030$} & \multirow{2}{*}{$0.211 \pm 0.062$} & $0.211 \pm 0.052$ & $0.200 \pm 0.049$ \\
- & 0.8 & $30.42 \pm 7.24$ & $97.54 \pm 0.88$ & $63.98 \pm 3.27$ &  &  & $0.244 \pm 0.037$ & $0.258 \pm 0.033$ \\
-\multirow{2}{*}{Consensus-GT} & 0.5 & $58.46 \pm 22.39$ & $87.69 \pm 10.62$ & \underline{$73.08 \pm 7.22$} & \multirow{2}{*}{\underline{$0.823 \pm 0.043$}} & \multirow{2}{*}{$0.242 \pm 0.066$} & $0.227 \pm 0.073$ & $0.201 \pm 0.083$ \\
- & 0.8 & $43.20 \pm 18.34$ & $95.21 \pm 3.36$ & $69.21 \pm 7.85$ &  &  & $0.257 \pm 0.072$ & $0.255 \pm 0.069$ \\
-\multirow{2}{*}{Consensus (Full)} & 0.5 & $41.47 \pm 10.97$ & $96.37 \pm 1.07$ & $68.92 \pm 5.21$ & \multirow{2}{*}{{\boldmath$0.837 \pm 0.032$}} & \multirow{2}{*}{{\boldmath$0.265 \pm 0.050$}} & {\boldmath$0.273 \pm 0.060$} & {\boldmath$0.279 \pm 0.054$} \\
- & 0.8 & $12.88 \pm 7.17$ & {\boldmath$99.63 \pm 0.23$} & $56.25 \pm 3.58$ &  &  & $0.232 \pm 0.095$ & $0.196 \pm 0.088$ \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-\FloatBarrier
-Graph-based architectures always lead under every partitioning scheme on this endpoint. GraphGPS and GraphSAGE are the strongest individual models on the repeated random split (ROC-AUC 0.818 and 0.815), GIN and GraphGPS under 10-fold
-cross-validation (0.808 and 0.807), and on the scaffold split GraphGPS separates clearly from the rest (0.755, against 0.732 for the next best model, GraphSAGE). The full consensus leads under all three schemes (0.840, 0.837 and 0.777) while consensus-GT outperformed consensus-GNN which further beated consensus-Classic. For example, they recorded 0.823, 0.812, 0.797 on the cross-validation and 0.741, 0.737, 0.708 on the scaffold split, respectively. Across all models under cross-validation, ROC-AUC ranges from 0.781 to 0.837 and F1 from
-0.125 to 0.279. The decreases relative to the MMP endpoint are likely due to the smaller active group and the high group imbalance. The scaffold split is consistently the hardest setting: full-consensus's ROC-AUC and F1 fall to 0.777 and 0.237, from 0.840 and 0.318 on the repeated random split and 0.837 and 0.279 under cross-validation.
+Therefore, up-sampling is used for the results reported below. Complete per-model results for up-sampling balancing and both downsampling ratios are given in Supplementary Table~S3 (also see Table~S2 for MMP downsampling).
 
-The HepG2 Caspase-3/7 dataset (AID~1347034) is less extreme in data imbalance, with 303 toxic compounds against 6,968 inactives (23:1). Complete per-model results for all three schemes are given in Supplementary Table~S4. Random Forest was the best individual model on the repeated random split (0.882 vs the second best GraphSAGE at 0.865) but performed normal on the scaffold split (0.802 vs. the best model GraphGPS 0.849), showing a large variance across split setups. Under 10-fold cross-validation and the scaffold split, GraphGPS became the strongest individual model (0.866 and 0.849 respectively), followed by GraphSAGE (0.863 and 0.834). The full consensus led under all three schemes (0.887, 0.890 and 0.861). Across
-all models under cross-validation, ROC-AUC ranges from 0.83 to 0.89 and F1 from 0.225 to 0.416, compared with 0.88--0.932 and 0.517--0.707 on the MMP dataset. The scaffold split is still the most demanding scheme, with full-consensus's ROC-AUC falling to 0.861 and F1 to 0.333. 
+
+Graph-based architectures always lead under every partitioning scheme in this CHO-K1 Caspase-3/7 dataset. GraphGPS and GraphSAGE are the strongest individual models on the repeated random split, GIN and GraphGPS under 10-fold
+cross-validation, and on the scaffold split GraphGPS remains competitive. The full consensus leads under all three schemes (0.84 $\pm$ 0.1, 0.84 $\pm$ 0.03 and 0.78 $\pm$ 0.11) while consensus-GT outperformed consensus-GNN which further beated consensus-Classic. 
+The decreases on the absolute performance relative to the MMP endpoint are likely due to the smaller active group and the higher group imbalance. The scaffold split is consistently the hardest setting.
+
+% full-consensus's ROC-AUC and F1 fall to 0.777 $\pm$ 0.11 and 0.24 $\pm$ 0.17, from 0.84 $\pm$ 0.1 and 0.32 $\pm$ 0.11 on the repeated random split and 0.84 $\pm$ 0.032 and 0.28 $\pm$ 0.05 under cross-validation.
+% For example, they recorded 0.82 $\pm$ 0.04, 0.81 $\pm$ 0.03, 0.8 $\pm$ 0.07 on the cross-validation and 0.74 $\pm$ 0.12, 0.74 $\pm$ 0.08, 0.71 $\pm$ 0.12 on the scaffold split, respectively. 
+% Across all models under cross-validation, ROC-AUC ranges from 0.78 $\pm$ 0.07 to 0.84 $\pm$ 0.03 and F1 from
+% 0.16 $\pm$ 0.03 to 0.28 $\pm$ 0.05. 
+
+The HepG2 Caspase-3/7 dataset (AID~1347034) is less extreme in data imbalance, with 303 toxic compounds against 6,968 inactives (23:1). Complete per-model results for all three schemes are given in Supplementary Table~S4. Random Forest was the best individual model on the repeated random split (0.88 $\pm$ 0.05 vs the second best GraphSAGE at 0.87 $\pm$ 0.05) but performed normal on the scaffold split (0.8 $\pm$ 0.09 vs. the best model GraphGPS 0.85 $\pm$ 0.04), showing a large variance across split setups. Under 10-fold cross-validation and the scaffold split, GraphGPS became the strongest individual model (0.87 $\pm$ 0.04 and 0.85 $\pm$ 0.04 respectively), followed by GraphSAGE (0.86 $\pm$ 0.04 and 0.83 $\pm$ 0.04). The full consensus led under all three schemes. The scaffold split is still the most demanding scheme, with full-consensus's ROC-AUC falling to 0.86 $\pm$ 0.05 and F1 to 0.33 $\pm$ 0.09. 
+
+% Across all models under cross-validation, ROC-AUC ranges from 0.83 $\pm$ 0.05 to 0.89 $\pm$ 0.04 and F1 from 0.23 $\pm$ 0.05 to 0.42 $\pm$ 0.08, compared with 0.88 $\pm$ 0.03--0.93 $\pm$ 0.02 and 0.31 $\pm$ 0.01--0.71 $\pm$ 0.04 on the MMP dataset. 
 % Here the family-specific ensembles behave less uniformly than on the other endpoints:
 % Consensus-Classical reaches the best F1 of any model under cross-validation (0.416), exceeding the full consensus (0.407), while the full consensus remains best on ROC-AUC and PR-AUC.
 
 Our results show that when the number of known toxic compounds is small and the class imbalance is severe, as in these Caspase-3/7 datasets, it is challenging to build a QSAR model with strong prediction performance,
-especially on reducing false negatives. In general, the full consensus model performs best, followed by Consensus-GT, Consensus-GNN, and then Consensus-Classic.
-For individual models, graph-based models usually achieve robust performance, 
-although classical models might remain competitive on some metrics and settings. Across all three \emph{in vitro} endpoints the scaffold split is consistently the hardest setting, where the graph transformers, GraphGPS in
-particular, often outperform with a large margin.
+especially on reducing false negatives. In general, the full consensus and graph-based ensembles usually performed
+relatively well while classic models Random Forest and SVM also showed relatively good performance in some settings. Across all three \emph{in vitro} endpoints the scaffold split is consistently the hardest setting, where the graph transformers, GraphGPS in particular, often outperformed.
 
-\subsubsection*{In vivo FDA-approved DILI Dataset \& Structural Alerts from Graph Transformers}
+\paragraph{Applicability Domain}
+Following the 5-NN Jaccard distance criterion described in Methods, we evaluated the applicability domain (AD) on both Caspase-3/7 datasets, HepG2 (AID~1347034) and CHO-K1 (AID~1347037). For each of the 10 cross-validation folds, the AD threshold was computed from that fold's training compounds, and the full consensus model was evaluated separately on the test compounds inside and outside the AD.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/ad_histogram_caspase_upsampled.png}
+    \caption{Distribution of the mean 5-NN Jaccard distance to the training set for training (blue) and test (red) compounds, pooled across the 10 cross-validation folds, for (left) HepG2 (AID~1347034) and (right) CHO-K1 (AID~1347037) Caspase-3/7. The dashed line marks the AD threshold (mean $+$ 1.5~SD of the training distances, averaged across folds); test compounds to the right of the line are outside the AD.}
+    \label{fig:ad_caspase}
+\end{figure*}
+
+\textbf{Figure~\ref{fig:ad_caspase}} shows that the training and test compounds have similar distance distributions for both datasets. At the cutoff used in this study (1.5~SD), the AD covered 94.5\% of the HepG2 test compounds and 94.1\% of the CHO-K1 test compounds. For both datasets, the consensus model performed better on compounds inside the AD than on those outside it: ROC-AUC $0.906 \pm 0.027$ versus $0.757 \pm 0.096$ for HepG2, and $0.852 \pm 0.027$ versus $0.679 \pm 0.182$ for CHO-K1 (mean $\pm$ 95\% CI across folds). This shows that predictions are more reliable for compounds that are structurally close to the training data. Since only about three toxic compounds per fold were outside the AD at 1.5~SD, the results outside the AD have wide confidence intervals and should be interpreted with caution.
+
+
+\subsubsection*{In vivo FDA-approved DILI Dataset \& Structural Alerts from Graph Models}
+
+\textbf{Table~\ref{tab:dili_cv_downsampled}} reports the performance under the cross-validation split, downsampled training for all tested models on the 222-compound FDA DILI held-out test set in the Proxy-only and Proxy+DILI stages. Here, downsampling results are shown since they are stronger than upsampling in DILI data that is relatively balanced.  The full consensus achieved the best overall performance (ROC-AUC 0.64 $\pm$ 0.02, F1 0.73 $\pm$ 0.02), followed by Consensus-GNN (0.63 $\pm$ 0.02, 0.71 $\pm$ 0.02), Consensus-GT (0.63 $\pm$ 0.02, 0.73 $\pm$ 0.02) and then Consensus-Classic (0.62 $\pm$ 0.03, 0.7 $\pm$ 0.02). For individual models, several models achieved decent performance of ROC-AUC at least 0.62, including GIN, GCN, XGBoost, and Graphormer in the Proxy+DILI setting. Interestingly, Graphormer recorded competitive performance with ROC-AUC of 0.62 $\pm$ 0.02 and F1 of 0.73 $\pm$ 0.04 in the Proxy-only setting. Involving DILI training data improves each of the GNNs and classic models by ROC-AUC of 0.01 to 0.07. However, the two graph transformers and the multi-view GNN got similar performance, which might be because their generally robust capabilities already learn useful information in the Proxy-only setting.
+In the repeated random split, the relative position of the consensus ensembles remains similar. Remarkably, Graphormer obtained competitive performance in both Proxy-only and Proxy-DILI settings. In the scaffold split, classic machine learning models appear to suffer and GCN achieved robust performance with ROC-AUC of 0.64 $\pm$ 0.02 and F1 of 0.76 $\pm$ 0.03.
 
 \begin{figure*}[!h]
     \centering
@@ -779,6 +871,8 @@ a 1:1 downsampled training set.}
 
     \label{fig:dili_cv_roc_pr}
 \end{figure*}
+\FloatBarrier
+
 
 \begin{table*}[t]
 \centering
@@ -794,79 +888,88 @@ a 1:1 downsampled training set.}
 \midrule
 \multicolumn{8}{l}{\textit{Classical Machine Learning}} \\
 \midrule
-Random Forest & $59.16 \pm 2.12$ & \underline{$54.78 \pm 6.12$} & $56.97 \pm 2.87$ & $0.596 \pm 0.025$ & $0.770 \pm 0.017$ & $0.129 \pm 0.053$ & $0.662 \pm 0.016$ \\
-SVM & $56.96 \pm 2.55$ & $54.02 \pm 4.24$ & $55.50 \pm 2.29$ & $0.576 \pm 0.030$ & $0.738 \pm 0.019$ & $0.101 \pm 0.042$ & $0.644 \pm 0.020$ \\
-XGBoost & $53.37 \pm 1.79$ & $53.88 \pm 6.72$ & $53.63 \pm 3.71$ & $0.557 \pm 0.037$ & $0.748 \pm 0.026$ & $0.066 \pm 0.068$ & $0.616 \pm 0.020$ \\
+Random Forest & $59.2\,{\scriptstyle \pm 2.1}$ & $54.8\,{\scriptstyle \pm 6.1}$ & $57.0\,{\scriptstyle \pm 2.9}$ & $0.596\,{\scriptstyle \pm 0.03}$ & $0.770\,{\scriptstyle \pm 0.02}$ & $0.129\,{\scriptstyle \pm 0.05}$ & $0.662\,{\scriptstyle \pm 0.02}$ \\
+SVM & $57.0\,{\scriptstyle \pm 2.6}$ & \underline{$54.0\,{\scriptstyle \pm 4.2}$} & $55.5\,{\scriptstyle \pm 2.3}$ & $0.576\,{\scriptstyle \pm 0.03}$ & $0.738\,{\scriptstyle \pm 0.02}$ & $0.101\,{\scriptstyle \pm 0.04}$ & $0.644\,{\scriptstyle \pm 0.02}$ \\
+XGBoost & $53.4\,{\scriptstyle \pm 1.8}$ & $53.9\,{\scriptstyle \pm 6.7}$ & $53.6\,{\scriptstyle \pm 3.7}$ & $0.557\,{\scriptstyle \pm 0.04}$ & $0.748\,{\scriptstyle \pm 0.03}$ & $0.066\,{\scriptstyle \pm 0.07}$ & $0.616\,{\scriptstyle \pm 0.02}$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Xu et al. ``Chemical Structure'' model }} \\
+\midrule
+Structure only & $56.5\,{\scriptstyle \pm 2.9}$ & {\boldmath$55.1\,{\scriptstyle \pm 5.1}$} & $55.8\,{\scriptstyle \pm 2.9}$ & $0.583\,{\scriptstyle \pm 0.02}$ & $0.764\,{\scriptstyle \pm 0.02}$ & $0.107\,{\scriptstyle \pm 0.05}$ & $0.642\,{\scriptstyle \pm 0.02}$ \\
 \midrule
 \multicolumn{8}{l}{\textit{Graph Neural Networks}} \\
 \midrule
-GCN & $69.61 \pm 5.70$ & $45.69 \pm 6.44$ & {\boldmath$57.65 \pm 1.17$} & $0.611 \pm 0.015$ & $0.779 \pm 0.013$ & {\boldmath$0.149 \pm 0.022$} & $0.719 \pm 0.029$ \\
-GAT & $69.42 \pm 5.99$ & $42.55 \pm 8.90$ & $55.98 \pm 2.72$ & $0.605 \pm 0.025$ & $0.769 \pm 0.021$ & $0.116 \pm 0.051$ & $0.713 \pm 0.030$ \\
-GIN & $69.51 \pm 6.03$ & $45.68 \pm 5.53$ & \underline{$57.58 \pm 2.50$} & $0.615 \pm 0.017$ & $0.770 \pm 0.015$ & \underline{$0.148 \pm 0.051$} & $0.719 \pm 0.034$ \\
-SAGE & $68.87 \pm 7.76$ & $42.68 \pm 8.17$ & $55.75 \pm 1.77$ & $0.604 \pm 0.021$ & $0.775 \pm 0.016$ & $0.114 \pm 0.034$ & $0.708 \pm 0.042$ \\
-\midrule
-\multicolumn{8}{l}{\textit{Xu et al. ``Chemical Structure'' model (replicated)}} \\
-\midrule
-Chemical Structure & $56.51 \pm 2.90$ & {\boldmath$55.07 \pm 5.11$} & $55.80 \pm 2.85$ & $0.583 \pm 0.024$ & $0.764 \pm 0.016$ & $0.107 \pm 0.052$ & $0.642 \pm 0.023$ \\
+GCN & $69.6\,{\scriptstyle \pm 5.7}$ & $45.7\,{\scriptstyle \pm 6.4}$ & {\boldmath$57.7\,{\scriptstyle \pm 1.2}$} & $0.611\,{\scriptstyle \pm 0.02}$ & $0.779\,{\scriptstyle \pm 0.01}$ & {\boldmath$0.149\,{\scriptstyle \pm 0.02}$} & $0.719\,{\scriptstyle \pm 0.03}$ \\
+GAT & $69.4\,{\scriptstyle \pm 6.0}$ & $42.6\,{\scriptstyle \pm 8.9}$ & $56.0\,{\scriptstyle \pm 2.7}$ & $0.605\,{\scriptstyle \pm 0.03}$ & $0.769\,{\scriptstyle \pm 0.02}$ & $0.116\,{\scriptstyle \pm 0.05}$ & $0.713\,{\scriptstyle \pm 0.03}$ \\
+GIN & $69.5\,{\scriptstyle \pm 6.0}$ & $45.7\,{\scriptstyle \pm 5.5}$ & \underline{$57.6\,{\scriptstyle \pm 2.5}$} & $0.615\,{\scriptstyle \pm 0.02}$ & $0.770\,{\scriptstyle \pm 0.02}$ & \underline{$0.148\,{\scriptstyle \pm 0.05}$} & $0.719\,{\scriptstyle \pm 0.03}$ \\
+SAGE & $68.9\,{\scriptstyle \pm 7.8}$ & $42.7\,{\scriptstyle \pm 8.2}$ & $55.8\,{\scriptstyle \pm 1.8}$ & $0.604\,{\scriptstyle \pm 0.02}$ & $0.775\,{\scriptstyle \pm 0.02}$ & $0.114\,{\scriptstyle \pm 0.03}$ & $0.708\,{\scriptstyle \pm 0.04}$ \\
 \midrule
 \multicolumn{8}{l}{\textit{Graph Transformers}} \\
 \midrule
-Graphormer & {\boldmath$73.49 \pm 7.36$} & $38.93 \pm 7.01$ & $56.21 \pm 1.28$ & $0.621 \pm 0.021$ & \underline{$0.783 \pm 0.014$} & $0.128 \pm 0.029$ & \underline{$0.733 \pm 0.038$} \\
-GraphGPS & $70.39 \pm 2.67$ & $43.29 \pm 4.85$ & $56.84 \pm 1.45$ & $0.607 \pm 0.026$ & $0.772 \pm 0.024$ & $0.133 \pm 0.027$ & $0.722 \pm 0.012$ \\
+Graphormer & {\boldmath$73.5\,{\scriptstyle \pm 7.4}$} & $38.9\,{\scriptstyle \pm 7.0}$ & $56.2\,{\scriptstyle \pm 1.3}$ & $0.621\,{\scriptstyle \pm 0.02}$ & \underline{$0.783\,{\scriptstyle \pm 0.01}$} & $0.128\,{\scriptstyle \pm 0.03}$ & \underline{$0.733\,{\scriptstyle \pm 0.04}$} \\
+GraphGPS & $70.4\,{\scriptstyle \pm 2.7}$ & $43.3\,{\scriptstyle \pm 4.9}$ & $56.8\,{\scriptstyle \pm 1.5}$ & $0.607\,{\scriptstyle \pm 0.03}$ & $0.772\,{\scriptstyle \pm 0.02}$ & $0.133\,{\scriptstyle \pm 0.03}$ & $0.722\,{\scriptstyle \pm 0.01}$ \\
 \midrule
 \multicolumn{8}{l}{\textit{Multi-View GNN }} \\
 \midrule
-MV-GNN$^{\text{cross}}$ & $63.22 \pm 3.24$ & $48.52 \pm 3.65$ & $55.85 \pm 2.09$ & $0.602 \pm 0.021$ & $0.776 \pm 0.014$ & $0.110 \pm 0.039$ & $0.681 \pm 0.022$ \\
+MV-GNN$^{\text{cross}}$ & $63.2\,{\scriptstyle \pm 3.2}$ & $48.5\,{\scriptstyle \pm 3.7}$ & $55.9\,{\scriptstyle \pm 2.1}$ & $0.602\,{\scriptstyle \pm 0.02}$ & $0.776\,{\scriptstyle \pm 0.01}$ & $0.110\,{\scriptstyle \pm 0.04}$ & $0.681\,{\scriptstyle \pm 0.02}$ \\
 \midrule
 \multicolumn{8}{l}{\textit{Consensus Ensembles}} \\
 \midrule
-Consensus-Classical & $55.48 \pm 2.14$ & $52.85 \pm 6.29$ & $54.16 \pm 3.55$ & $0.580 \pm 0.034$ & $0.756 \pm 0.022$ & $0.077 \pm 0.065$ & $0.631 \pm 0.021$ \\
-Consensus-GNN & $69.76 \pm 4.67$ & $44.18 \pm 5.71$ & $56.96 \pm 2.58$ & $0.620 \pm 0.019$ & {\boldmath$0.784 \pm 0.017$} & $0.136 \pm 0.050$ & $0.718 \pm 0.027$ \\
-Consensus-GT & \underline{$72.45 \pm 3.30$} & $42.53 \pm 5.38$ & $57.49 \pm 1.88$ & {\boldmath$0.624 \pm 0.017$} & $0.781 \pm 0.016$ & \underline{$0.148 \pm 0.035$} & {\boldmath$0.734 \pm 0.016$} \\
-Consensus (Full) & $69.55 \pm 2.00$ & $44.63 \pm 4.38$ & $57.09 \pm 2.28$ & \underline{$0.622 \pm 0.025$} & {\boldmath$0.784 \pm 0.015$} & $0.137 \pm 0.043$ & $0.719 \pm 0.014$ \\
+Consensus-Classical & $55.5\,{\scriptstyle \pm 2.1}$ & $52.9\,{\scriptstyle \pm 6.3}$ & $54.2\,{\scriptstyle \pm 3.6}$ & $0.580\,{\scriptstyle \pm 0.03}$ & $0.756\,{\scriptstyle \pm 0.02}$ & $0.077\,{\scriptstyle \pm 0.07}$ & $0.631\,{\scriptstyle \pm 0.02}$ \\
+Consensus-GNN & $69.8\,{\scriptstyle \pm 4.7}$ & $44.2\,{\scriptstyle \pm 5.7}$ & $57.0\,{\scriptstyle \pm 2.6}$ & $0.620\,{\scriptstyle \pm 0.02}$ & {\boldmath$0.784\,{\scriptstyle \pm 0.02}$} & $0.136\,{\scriptstyle \pm 0.05}$ & $0.718\,{\scriptstyle \pm 0.03}$ \\
+Consensus-GT & \underline{$72.5\,{\scriptstyle \pm 3.3}$} & $42.5\,{\scriptstyle \pm 5.4}$ & $57.5\,{\scriptstyle \pm 1.9}$ & {\boldmath$0.624\,{\scriptstyle \pm 0.02}$} & $0.781\,{\scriptstyle \pm 0.02}$ & \underline{$0.148\,{\scriptstyle \pm 0.04}$} & {\boldmath$0.734\,{\scriptstyle \pm 0.02}$} \\
+Consensus (Full) & $69.6\,{\scriptstyle \pm 2.0}$ & $44.6\,{\scriptstyle \pm 4.4}$ & $57.1\,{\scriptstyle \pm 2.3}$ & \underline{$0.622\,{\scriptstyle \pm 0.03}$} & {\boldmath$0.784\,{\scriptstyle \pm 0.02}$} & $0.137\,{\scriptstyle \pm 0.04}$ & $0.719\,{\scriptstyle \pm 0.01}$ \\
 \midrule
 \multicolumn{8}{c}{\textbf{Stage 2 (Proxy+DILI)}} \\
 \midrule
 \multicolumn{8}{l}{\textit{Classical Machine Learning}} \\
 \midrule
-Random Forest & $61.63 \pm 2.13$ & $51.80 \pm 4.12$ & $56.70 \pm 2.01$ & $0.606 \pm 0.020$ & $0.780 \pm 0.012$ & $0.125 \pm 0.037$ & $0.675 \pm 0.015$ \\
-SVM & $62.00 \pm 1.88$ & $49.11 \pm 6.27$ & $55.56 \pm 2.99$ & $0.594 \pm 0.032$ & $0.749 \pm 0.024$ & $0.103 \pm 0.055$ & $0.674 \pm 0.014$ \\
-XGBoost & $63.75 \pm 2.07$ & {\boldmath$55.97 \pm 5.09$} & {\boldmath$59.85 \pm 2.80$} & $0.625 \pm 0.039$ & \underline{$0.790 \pm 0.027$} & {\boldmath$0.183 \pm 0.052$} & $0.697 \pm 0.017$ \\
+Random Forest & $61.6\,{\scriptstyle \pm 2.1}$ & $51.8\,{\scriptstyle \pm 4.1}$ & $56.7\,{\scriptstyle \pm 2.0}$ & $0.606\,{\scriptstyle \pm 0.02}$ & $0.780\,{\scriptstyle \pm 0.01}$ & $0.125\,{\scriptstyle \pm 0.04}$ & $0.675\,{\scriptstyle \pm 0.02}$ \\
+SVM & $62.0\,{\scriptstyle \pm 1.9}$ & $49.1\,{\scriptstyle \pm 6.3}$ & $55.6\,{\scriptstyle \pm 3.0}$ & $0.594\,{\scriptstyle \pm 0.03}$ & $0.749\,{\scriptstyle \pm 0.02}$ & $0.103\,{\scriptstyle \pm 0.06}$ & $0.674\,{\scriptstyle \pm 0.01}$ \\
+XGBoost & $63.8\,{\scriptstyle \pm 2.1}$ & {\boldmath$56.0\,{\scriptstyle \pm 5.1}$} & {\boldmath$59.9\,{\scriptstyle \pm 2.8}$} & $0.625\,{\scriptstyle \pm 0.04}$ & \underline{$0.790\,{\scriptstyle \pm 0.03}$} & {\boldmath$0.183\,{\scriptstyle \pm 0.05}$} & $0.697\,{\scriptstyle \pm 0.02}$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Xu et al. ``Chemical Structure'' model }} \\
+\midrule
+Structure only & $62.0\,{\scriptstyle \pm 2.4}$ & $51.2\,{\scriptstyle \pm 5.4}$ & $56.6\,{\scriptstyle \pm 2.0}$ & $0.598\,{\scriptstyle \pm 0.02}$ & $0.767\,{\scriptstyle \pm 0.02}$ & $0.123\,{\scriptstyle \pm 0.04}$ & $0.677\,{\scriptstyle \pm 0.01}$ \\
 \midrule
 \multicolumn{8}{l}{\textit{Graph Neural Networks}} \\
 \midrule
-GCN & {\boldmath$71.04 \pm 5.88$} & $44.03 \pm 6.58$ & $57.53 \pm 1.81$ & $0.623 \pm 0.018$ & $0.780 \pm 0.014$ & $0.148 \pm 0.036$ & \underline{$0.726 \pm 0.031$} \\
-GAT & $69.60 \pm 3.36$ & $45.38 \pm 5.56$ & $57.48 \pm 2.46$ & $0.610 \pm 0.024$ & $0.769 \pm 0.020$ & $0.144 \pm 0.047$ & $0.720 \pm 0.020$ \\
-GIN & $66.91 \pm 6.25$ & $51.65 \pm 7.55$ & $59.27 \pm 1.87$ & $0.628 \pm 0.022$ & $0.778 \pm 0.021$ & $0.177 \pm 0.034$ & $0.710 \pm 0.034$ \\
-SAGE & $64.20 \pm 7.02$ & $50.46 \pm 9.23$ & $57.33 \pm 2.70$ & $0.610 \pm 0.021$ & $0.774 \pm 0.020$ & $0.139 \pm 0.050$ & $0.689 \pm 0.039$ \\
-\midrule
-\multicolumn{8}{l}{\textit{Xu et al. ``Chemical Structure'' model (replicated)}} \\
-\midrule
-Chemical Structure & $62.00 \pm 2.38$ & $51.20 \pm 5.35$ & $56.59 \pm 2.00$ & $0.598 \pm 0.020$ & $0.767 \pm 0.015$ & $0.123 \pm 0.036$ & $0.677 \pm 0.012$ \\
+GCN & {\boldmath$71.0\,{\scriptstyle \pm 5.9}$} & $44.0\,{\scriptstyle \pm 6.6}$ & $57.5\,{\scriptstyle \pm 1.8}$ & $0.623\,{\scriptstyle \pm 0.02}$ & $0.780\,{\scriptstyle \pm 0.01}$ & $0.148\,{\scriptstyle \pm 0.04}$ & \underline{$0.726\,{\scriptstyle \pm 0.03}$} \\
+GAT & $69.6\,{\scriptstyle \pm 3.4}$ & $45.4\,{\scriptstyle \pm 5.6}$ & $57.5\,{\scriptstyle \pm 2.5}$ & $0.610\,{\scriptstyle \pm 0.02}$ & $0.769\,{\scriptstyle \pm 0.02}$ & $0.144\,{\scriptstyle \pm 0.05}$ & $0.720\,{\scriptstyle \pm 0.02}$ \\
+GIN & $66.9\,{\scriptstyle \pm 6.3}$ & $51.7\,{\scriptstyle \pm 7.6}$ & $59.3\,{\scriptstyle \pm 1.9}$ & $0.628\,{\scriptstyle \pm 0.02}$ & $0.778\,{\scriptstyle \pm 0.02}$ & $0.177\,{\scriptstyle \pm 0.03}$ & $0.710\,{\scriptstyle \pm 0.03}$ \\
+SAGE & $64.2\,{\scriptstyle \pm 7.0}$ & $50.5\,{\scriptstyle \pm 9.2}$ & $57.3\,{\scriptstyle \pm 2.7}$ & $0.610\,{\scriptstyle \pm 0.02}$ & $0.774\,{\scriptstyle \pm 0.02}$ & $0.139\,{\scriptstyle \pm 0.05}$ & $0.689\,{\scriptstyle \pm 0.04}$ \\
+
 \midrule
 \multicolumn{8}{l}{\textit{Graph Transformers}} \\
 \midrule
-Graphormer & $70.00 \pm 5.69$ & $43.28 \pm 7.28$ & $56.64 \pm 1.55$ & $0.616 \pm 0.017$ & $0.779 \pm 0.010$ & $0.130 \pm 0.029$ & $0.718 \pm 0.029$ \\
-GraphGPS & $70.32 \pm 2.82$ & $43.30 \pm 4.07$ & $56.78 \pm 2.64$ & $0.607 \pm 0.029$ & $0.770 \pm 0.020$ & $0.132 \pm 0.052$ & $0.722 \pm 0.020$ \\
+Graphormer & $70.0\,{\scriptstyle \pm 5.7}$ & $43.3\,{\scriptstyle \pm 7.3}$ & $56.6\,{\scriptstyle \pm 1.6}$ & $0.616\,{\scriptstyle \pm 0.02}$ & $0.779\,{\scriptstyle \pm 0.01}$ & $0.130\,{\scriptstyle \pm 0.03}$ & $0.718\,{\scriptstyle \pm 0.03}$ \\
+GraphGPS & $70.3\,{\scriptstyle \pm 2.8}$ & $43.3\,{\scriptstyle \pm 4.1}$ & $56.8\,{\scriptstyle \pm 2.6}$ & $0.607\,{\scriptstyle \pm 0.03}$ & $0.770\,{\scriptstyle \pm 0.02}$ & $0.132\,{\scriptstyle \pm 0.05}$ & $0.722\,{\scriptstyle \pm 0.02}$ \\
 \midrule
 \multicolumn{8}{l}{\textit{Multi-View GNN }} \\
 \midrule
-MV-GNN$^{\text{cross}}$ & $61.35 \pm 6.46$ & $48.07 \pm 5.66$ & $54.72 \pm 2.12$ & $0.601 \pm 0.022$ & $0.776 \pm 0.017$ & $0.089 \pm 0.040$ & $0.665 \pm 0.043$ \\
+MV-GNN$^{\text{cross}}$ & $61.4\,{\scriptstyle \pm 6.5}$ & $48.1\,{\scriptstyle \pm 5.7}$ & $54.7\,{\scriptstyle \pm 2.1}$ & $0.601\,{\scriptstyle \pm 0.02}$ & $0.776\,{\scriptstyle \pm 0.02}$ & $0.089\,{\scriptstyle \pm 0.04}$ & $0.665\,{\scriptstyle \pm 0.04}$ \\
 \midrule
 \multicolumn{8}{l}{\textit{Consensus Ensembles}} \\
 \midrule
-Consensus-Classical & $64.07 \pm 2.34$ & \underline{$53.30 \pm 4.93$} & $58.66 \pm 2.23$ & $0.620 \pm 0.032$ & $0.779 \pm 0.021$ & $0.162 \pm 0.041$ & $0.695 \pm 0.015$ \\
-Consensus-GNN & $67.93 \pm 3.53$ & $48.52 \pm 5.04$ & $58.22 \pm 1.92$ & \underline{$0.631 \pm 0.020$} & $0.786 \pm 0.015$ & $0.157 \pm 0.036$ & $0.714 \pm 0.020$ \\
-Consensus-GT & \underline{$70.56 \pm 3.28$} & $44.33 \pm 4.01$ & $57.45 \pm 2.14$ & $0.626 \pm 0.020$ & $0.782 \pm 0.015$ & $0.145 \pm 0.043$ & $0.725 \pm 0.020$ \\
-Consensus (Full) & $70.46 \pm 3.00$ & $48.51 \pm 5.55$ & \underline{$59.47 \pm 2.78$} & {\boldmath$0.643 \pm 0.020$} & {\boldmath$0.795 \pm 0.013$} & \underline{$0.182 \pm 0.052$} & {\boldmath$0.731 \pm 0.020$} \\
+Consensus-Classical & $64.1\,{\scriptstyle \pm 2.3}$ & \underline{$53.3\,{\scriptstyle \pm 4.9}$} & $58.7\,{\scriptstyle \pm 2.2}$ & $0.620\,{\scriptstyle \pm 0.03}$ & $0.779\,{\scriptstyle \pm 0.02}$ & $0.162\,{\scriptstyle \pm 0.04}$ & $0.695\,{\scriptstyle \pm 0.02}$ \\
+Consensus-GNN & $67.9\,{\scriptstyle \pm 3.5}$ & $48.5\,{\scriptstyle \pm 5.0}$ & $58.2\,{\scriptstyle \pm 1.9}$ & \underline{$0.631\,{\scriptstyle \pm 0.02}$} & $0.786\,{\scriptstyle \pm 0.02}$ & $0.157\,{\scriptstyle \pm 0.04}$ & $0.714\,{\scriptstyle \pm 0.02}$ \\
+Consensus-GT & \underline{$70.6\,{\scriptstyle \pm 3.3}$} & $44.3\,{\scriptstyle \pm 4.0}$ & $57.5\,{\scriptstyle \pm 2.1}$ & $0.626\,{\scriptstyle \pm 0.02}$ & $0.782\,{\scriptstyle \pm 0.02}$ & $0.145\,{\scriptstyle \pm 0.04}$ & $0.725\,{\scriptstyle \pm 0.02}$ \\
+Consensus (Full) & $70.5\,{\scriptstyle \pm 3.0}$ & $48.5\,{\scriptstyle \pm 5.6}$ & \underline{$59.5\,{\scriptstyle \pm 2.8}$} & {\boldmath$0.643\,{\scriptstyle \pm 0.02}$} & {\boldmath$0.795\,{\scriptstyle \pm 0.01}$} & \underline{$0.182\,{\scriptstyle \pm 0.05}$} & {\boldmath$0.731\,{\scriptstyle \pm 0.02}$} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table*}
 
-
 \FloatBarrier
 
+\begin{figure*}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/subgraphx_consensus_gnn.png}
+    \caption{Consensus DILI compounds flagged by Consensus-GNN (GCN, GAT, GIN and
+    GraphSAGE). Red subgraphs highlight the toxic structural motifs; the consensus
+    confidence score, the mean of the four models, is shown above each compound.}
+    \label{fig:xai_consensus}
+\end{figure*}
+\FloatBarrier
 % \begin{figure}
 %     \includegraphics[width=\linewidth]{figures/liver_all_proxy_dili_f1_roc.png}
 %     \caption{F1 and ROC-AUC scores for all models under the Proxy+DILI
@@ -875,20 +978,6 @@ Consensus (Full) & $70.46 \pm 3.00$ & $48.51 \pm 5.55$ & \underline{$59.47 \pm 2
 %     \label{fig:liver_bar}
 % \end{figure}
 
-\begin{figure*}[h]
-    \centering
-    \includegraphics[width=\linewidth]{figures/subgraphx_consensus_gnn.png}
-    \caption{Consensus DILI compounds flagged by Consensus-GNN (GCN, GAT, GIN and
-    GraphSAGE). Red subgraphs highlight the toxic structural motifs; the consensus
-    confidence score, the mean of the four models, is shown above each compound.}
-    \label{fig:xai_consensus}
-\end{figure*}
-
-\FloatBarrier
-
-\textbf{Table~\ref{tab:dili_cv_downsampled}} reports the performance under the cross-validation split, downsampled training for all tested models on the 222-compound FDA DILI held-out test set in the Proxy-only and Proxy+DILI stages. The full consensus achieved the best overall performance (ROC-AUC 0.643, F1 0.731), followed by Consensus-GNN (0.631, 0.714), Consensus-GT (0.626, 0.725) and then Consensus-Classic (0.62, 0.695). For individual models, several models achieved decent performance of ROC-AUC at least 0.62, including GIN, GCN, XGBoost, and Graphormer in the Proxy+DILI setting. Interestingly, Graphormer recorded even better performance of ROC-AUC 0.621 and F1 0.733 in the Proxy-only setting, which drop slightly to 0.616 and 0.718. In fact, involving DILI training data improves each of the GNNs and classic models, often by ROC-AUC 0.01 and up to 0.07. However, the two graph transformers and multi-view GNN got the same or slightly decreased performance, possibly because their generally robust capabilities already learn useful information in the Proxy-only setting.
-
-In the repeated random split, the relative position of the consensus ensembles remains similar, where the full consensus achieved ROC-AUC 0.634 and F1 0.735, followed by Consensus-GT (0.623, 0.726), Consensus-GNN (0.622, 0.719), and Consensus-Classic (0.615, 0.688). Remarkably, Graphormer obtained competitive performance both in the Proxy-only setting (0.629, 0.748) and in the Proxy-DILI setting (0.625, 0.752). In the scaffold split, classic machine learning models appear to suffer, where Consensus-Classic recorded only ROC-AUC at 0.601, smaller than Consesus-GNN by 0.02. GCN achieved robust performance of ROC-AUC 0.636 and F1 0.748.
 
 % \textbf{Table~\ref{tab:dili_random_up_assay_style}} reports repeated
 % random-split performance with up-sampled training for all fifteen entries on
@@ -933,23 +1022,21 @@ In the repeated random split, the relative position of the consensus ensembles r
 
 Two external baselines were evaluated on the same splits. MV-GNN$^{cross}$, a
 multi-view message-passing architecture excluded from all consensus
-ensembles, reaches 0.593 under Proxy+DILI on the random split and 0.592 under
+ensembles, reaches 0.59 $\pm$ 0.01 under Proxy+DILI on the random split and 0.59 $\pm$ 0.02 under
 the scaffold split, below the full consensus in both. The replicated
 chemical-structure workflow of Xu~\textit{et al.}, which uses ECFP4
 fingerprints with Random-Forest feature selection and an SVM classifier,
-reaches 0.609 and 0.591 respectively, below every consensus ensemble and below
-GIN in both settings.
+reaches 0.60 $\pm$ 0.01 and 0.59 $\pm$ 0.02 respectively, below every consensus ensemble and below
+all four message-passing networks in both settings.
 
-\textbf{Figure~\ref{fig:xai_consensus}}
-presents SubgraphX explanations for the top-6 consensus true positives on the FDA-approved DILI held-out test set. SubgraphX~\cite{yuan2021subgraphx} identifies the minimal connected subgraph most responsible for the model's prediction; highlighted atoms (red) represent the structural alert driving the hepatotoxic classification. The consensus panel shows the top-6 of the 99 compounds flagged by Consensus-GNN, led by halothane (prob=0.970) and hexachlorophene (prob=0.926), where agreement across the four GNNs on known hepatotoxins suggests the models have learned chemically meaningful structural alerts. The number of six compounds was chosen only to keep the figure readable within the available page space.
+\textbf{Figures~\ref{fig:xai_consensus}}
+presents SubgraphX explanations for the top-6 consensus true positives on the FDA-approved DILI held-out test set. SubgraphX~\cite{yuan2021explainability} identifies the minimal connected subgraph most responsible for the model's prediction; highlighted atoms (red) represent the structural alert driving the hepatotoxic classification. The consensus panel shows the top-6 of the 99 compounds flagged by Consensus-GNN, led by halothane (prob=0.970) and hexachlorophene (prob=0.926), where agreement across the four GNNs on known hepatotoxins suggests the models have learned chemically meaningful structural alerts. The number of six compounds was chosen only to keep the figure readable within the available page space.
 
-Our proposed graph-based QSAR modeling pipeline, using only molecular graph
-structure, exceeded the previously best model, the multi-feature
-DILIPredictor \cite{seal2024} (ROC-AUC 0.63, F1 0.65 on the \emph{same}
-held-out test set), which additionally incorporated physicochemical
-descriptors and pharmacokinetic parameters; our full consensus model reached a
-ROC-AUC of 0.644 and GCN an F1 of 0.712 (Proxy+DILI, repeated random split,
-0.50 cutoff). Based on these results, we will further explore how to leverage
+
+Our proposed graph-based QSAR modeling pipeline exceeded the previous model, the multi-feature
+DILIPredictor \cite{seal2024improved} with ROC-AUC 0.63, F1 0.65 on the \emph{same}
+held-out test set, which additionally incorporated physicochemical
+descriptors and pharmacokinetic parameters. Based on these results, we will further explore how to leverage
 abundant existing hepatotoxicity studies from PubMed literature and use
 advanced LLM-driven approaches for improving DILI prediction of novel
 compounds.
@@ -964,11 +1051,70 @@ compounds.
 % Notably, the logistic-regression stacking meta-learner performed below the simple consensus average (ROC-AUC 0.659 vs.\ 0.692), consistent with the small training set limiting the meta-learner's ability to learn reliable model weights.
 % This demonstrates that molecular graph representations combined with transfer learning
 % and consensus aggregation are sufficient to exceed multi-feature baselines on this clinically challenging hepatotoxicity benchmark.
+\subsection{Comparison with Published DILI and DICT Models}
+% ============================================================
+\textbf{Figure~\ref{fig:ehp_dili}} compares the graph model consensus with the
+best-performing published model of Xu~\textit{et al.}~\cite{xu2026expanded}
+(baseline) for each of the five feature categories on their DILI data set,
+under the same evaluation protocol. The corresponding DICT comparison is given in
+Supplementary Figure~S2, and per-model results for both
+endpoints in Supplementary Table~S7.
+
+The consensus sits above the baseline on four of the five DILI feature
+categories. The margin is largest where assay readouts are used without
+structural descriptors: AUC-ROC rises from 0.65 to 0.68 on the expanded assay
+panel and from 0.62 to 0.64 on the old assay panel, with MCC rising from 0.26 to
+0.31 and from 0.23 to 0.25 respectively. Where the two feature types are
+combined the margin narrows, to 0.76 against 0.74 for Assay (new) + Structure
+and 0.75 against 0.74 for Assay (old) + Structure. On structural descriptors
+alone the consensus does not exceed the baseline, reaching 0.71 against 0.73.
+On DICT the ordering is the same but the margins are wider throughout, from
+0.01 to 0.07 AUC-ROC (Supplementary Figure S2).
+
+The comparison also supports the key finding of
+Xu~\textit{et al.}~\cite{xu2026expanded}, that the best-performing models developed using the expanded assay panel outperform by 0.04 AUC-ROC on DILI and 0.02 on DICT while requiring a smaller number of assays compared to those based on the pre-existing assays. Individual graph models perform comparable to the consensus, as shown in the per-model results  in Supplementary Table~S7.
+
+% the expanded assay panel is more
+% informative than the legacy panel, and locates where that advantage acts. Used
+% on their own, the expanded readouts outperform the legacy ones by 0.043 AUC-ROC
+% on DILI and 0.034 on DICT, slightly larger than the 0.03 separating the
+% published models on both endpoints. Once structural descriptors are added the
+% advantage largely disappears, falling to 0.015 on DILI and 0.014 on DICT. The
+% expanded panel therefore carries information the legacy panel does not, but
+% much of that information is also recoverable from molecular structure, so the
+% gain from expanding the panel is realised mainly when assay data are used
+% alone.
+
+% The consensus performs similarly to the individual graph models rather than
+% substantially better. Across the five DILI categories the best individual model
+% exceeds the consensus by 0.002 to 0.006 AUC-ROC, and on DICT the consensus
+% leads by up to 0.016; in every category the two agree to within one standard
+% deviation. Its value is therefore not a gain in accuracy but the removal of a
+% selection step, since it is defined before evaluation and requires no choice of
+% architecture after the test folds have been scored. The per-model results are
+% given in Supplementary Table~S7.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_ehp_dili.png}
+    \caption{Graph model consensus compared with the best-performing
+    model of Xu~\textit{et al.}~\cite{xu2026expanded} (baseline) for predicting
+    DILI potential, for each of the five feature categories, with the baseline
+    model, feature selection method and feature composition shown beneath the
+    panel. Striped bars are the baseline and solid bars the graph
+    consensus. Results are presented as mean $\pm$ standard deviation (SD) over 20 stratified 70/30 splits. Summary data is
+    available in Supplementary Table~S9.
+    Note: AUC-ROC, area under the receiver operating characteristic curve;
+    BA, balanced accuracy; MCC, Matthews correlation coefficient; NB, naive
+    Bayes; RF, random forest; XGBoost, eXtreme gradient boosting.}
+    \label{fig:ehp_dili}
+\end{figure*}
+\FloatBarrier
 
 \subsection{Cytotoxicity Induction Behavior and Structural Analysis}
 \subsubsection{Mitochondrial Membrane Potential (MMP) Disruption Pathway and Caspase-3/7 Activation}
 
-Since both Caspase-3/7 activation and MMP disruption data are available in HepG2 cells, this enables pairwise comparison between compounds tested in both assays to identify activation patterns and analyze the underlying apoptosis pathway. As shown in \textbf{Table~\ref{tab:caspase_mito}}, 106 of 4,879 compounds (2.2\%) were active in both Caspase and mitochondrial summary assays, consistent with the mitochondrial pathway leading to apoptosis. Twenty compounds (0.4\%) were Caspase-active but mitochondria-inactive. Compared with the 2.2\% dual-active category, this indicates a majority of the Caspase activation is associated with mitochondrial activity. Because the two assays were measured independently and at a single time point, this association does not establish causality or temporal ordering, though it is consistent with the general understanding on the mitochondrial pathway to apoptosis.  We now analyze representative substructures presented in "both active" compounds vs "both inactive" compounds in Table~\ref{tab:caspase_mito}.
+Since both Caspase-3/7 activation and MMP disruption data are available in HepG2 cells, this enables pairwise comparison between compounds tested in both assays to identify activation patterns and analyze the underlying apoptosis pathway. As shown in \textbf{Table~\ref{tab:caspase_mito}}, 106 of 4,879 compounds (2.2\%) were active in both Caspase and mitochondrial summary assays, consistent with the mitochondrial pathway leading to apoptosis. Twenty compounds (0.4\%) were Caspase-active but mitochondria-inactive. Compared with the 2.2\% dual-active category, this indicates a majority of the Caspase induction is associated with mitochondrial toxicity. Because the two assays were measured independently and at a single time point, this association does not establish causality or temporal ordering, though it is consistent with the general understanding on the mitochondrial pathway to apoptosis.  We now analyze representative substructures presented in "both active" compounds vs "both inactive" compounds in Table~\ref{tab:caspase_mito}.
 
 
 \begin{table}[t]
@@ -1094,7 +1240,7 @@ disubstituted hydroxyphenyl variant and a methyl-hydroxyphenyl (cresol-like)
 motif in the phenolic family further
 reinforced this finding. Together, these fragments establish
 hydroxyl-substituted aromatic rings as the most statistically reliable
-structural predictor of caspase--mitochondrial co-activation.
+structural predictor of caspase--mitochondrial co-toxicity.
 
 % [CORRECTED] the old draft attributed the methylene bridge and the second
 % dodecyl variant to "branched connectivity"; neither fragment is branched.
@@ -1136,10 +1282,10 @@ dual-active set; this is a negative result and does not by itself establish that
 structural inactivity lacks a defining chemical motif.
 
 
-Compounds featuring lipophilic alkyl chains and cationic groups, such as delocalized lipophilic cations, were reported to selectively accumulate within mitochondria due to the negative potential characteristic of the mitochondrial inner membrane; here, they can directly interfere with mitochondrial function \cite{dzajic2025lipophilic}. Notably, enhancing lipophilicity through the introduction of longer alkyl chains increases a compound's affinity for membranes as well as the extent of its accumulation within mitochondria. This heightened lipophilicity correlates positively with the compound's capacity to reduce the mitochondrial inner membrane potential ($\Delta \psi_m$); the underlying mechanism involves disrupting the integrity of the inner mitochondrial membrane and increasing proton leakage \cite{trnka2015lipophilic}. These lipophilic cationic compounds can intercalate into mitochondrial membranes, disrupt the function of respiratory chain complexes, and ultimately trigger the collapse of $\Delta \psi_m$ \cite{trnka2015lipophilic}, leading to the activation of caspases-3 and -7. Furthermore, phenolic groups and redox-active moieties can also induce mitochondrial dysfunction and thereby further destabilize the membrane potential by promoting oxidative stress and mitochondrial damage \cite{fernandes2021cytotoxicity}. This study's enrichment analysis associates phenolic compounds bearing a  para-hydroxyphenyl motif, as well as members of the lipophilic chain family specifically those possessing structural amphiphilicity (combining hydrophobic and polar characteristics) or ionophore-like structures, with disruption of the ion gradients across the mitochondrial membrane. Consistent with this description, the C12 chain co-occurs with an \textit{N}-methylimidazolium head group in four dual-active compounds and with a dimethyl quaternary ammonium head group in two, so that chain and cation are carried by the same molecules and together constitute delocalized lipophilic cations. This association is consistent with a mechanism in which such disruption contributes to dissipating $\Delta \psi_m$ and to mitochondrial swelling and dysfunction, though our data are associative and do not themselves establish this causal pathway. In contrast, compounds lacking sufficient lipophilicity or specific mitochondrial-targeting features exhibit lower levels of mitochondrial accumulation and, consequently, exert a relatively weaker disruptive effect on $\Delta \psi_m$.
-Moreover, amine-containing groups, such as the dimethyl quaternary ammonium and \textit{N}-methylimidazolium cations identified here, when permanently charged or integrated into an ionizable molecular scaffold, can influence a compound's mitochondrial-targeting behavior by modulating the balance between membrane permeability and charge-driven accumulation. Relevant experimental studies utilizing lipophilic cations coupled with ionizable groups (including amino groups) have demonstrated that the efficiency of compound uptake within mitochondria depends on the compound's $pK_a$ value, its protonation state, and the pH gradient across the mitochondrial membrane; this directly confirms that amino functional groups play a pivotal role in determining mitochondrial targeting behavior \cite{finichiu2013mitochondrial}. The quaternary ammonium and imidazolium fragments recovered here are permanently charged rather than ionizable, so for these compounds accumulation is expected to be driven directly by the membrane potential rather than by protonation state. This study suggests that, specifically for dual-activity compounds, namely those combining a permanently charged cationic head group with a long alkyl chain, likely key physicochemical determinants may be responsible for their ability to target mitochondria.
+Compounds featuring lipophilic alkyl chains and cationic groups, such as delocalized lipophilic cations, were reported to selectively accumulate within mitochondria due to the negative potential characteristic of the mitochondrial inner membrane; here, they can directly interfere with mitochondrial function \cite{dzajic2025lipophilic}. Notably, enhancing lipophilicity through the introduction of longer alkyl chains increases a compound's affinity for membranes as well as the extent of its accumulation within mitochondria. This heightened lipophilicity correlates positively with the compound's capacity to reduce the mitochondrial inner membrane potential ($\Delta \psi_m$); the underlying mechanism involves disrupting the integrity of the inner mitochondrial membrane and increasing proton leakage \cite{trnka2015lipophilic}. These lipophilic cationic compounds can intercalate into mitochondrial membranes, disrupt the function of respiratory chain complexes, and ultimately trigger the collapse of $\Delta \psi_m$ \cite{trnka2015lipophilic}, leading to the activation of caspases-3 and -7. Furthermore, phenolic groups and redox-active moieties can also induce mitochondrial dysfunction and thereby further destabilize the membrane potential by promoting oxidative stress and mitochondrial damage \cite{fernandes2021cytotoxicity}. This study's enrichment analysis associates phenolic compounds bearing a  para-hydroxyphenyl motif, as well as members of the lipophilic chain family specifically those possessing structural amphiphilicity (combining hydrophobic and polar characteristics) or ionophore-like structures, with disruption of the ion gradients across the mitochondrial membrane. Consistent with this description, the C12 chain co-occurs with an \textit{N}-methylimidazolium head group in four dual-active compounds and with a dimethyl quaternary ammonium head group in two, so that chain and cation are carried by the same molecules and together constitute delocalized lipophilic cations. This association is consistent with a mechanism in which such disruption contributes to dissipating $\Delta \psi_m$ and to mitochondrial swelling and dysfunction, though our data are associative and do not themselves establish this causal pathway. Notably, the trialkyltin fragment was identified exclusively within the set of "dual-active" compounds ($p_{\text{adj}} = 7.3 \times 10^{-5}$) and was entirely absent from the set of "dual-inactive" compounds. Triorganotin compounds are among the most thoroughly studied mitochondrial toxins; they act as uncouplers, dissipating the mitochondrial membrane potential and triggering the release of cytochrome c from mitochondria \cite{nishikimi2001tributyltin,kotake2025toxicity,bragadin2003tributyltin}. Specifically, tributyltin can further drive the formation of the apoptosome and the activation of caspase-3; it has been shown to induce apoptosis in hepatocytes via the mitochondrial pathway \cite{kotake2025toxicity,jurkiewicz2004involvement}. In this study, the trialkyltin fragment was identified through unsupervised fragment enrichment analysis, without the incorporation of any prior knowledge regarding mitochondrial pharmacology. This finding serves as an internal validation, suggesting that the determinants identified by the analysis are chemically interpretable rather than merely random substructures. In contrast, compounds lacking sufficient lipophilicity or specific mitochondrial-targeting features exhibit lower levels of mitochondrial accumulation and, consequently, exert a relatively weaker disruptive effect on $\Delta \psi_m$. 
+Moreover, amine-containing groups, such as the dimethyl quaternary ammonium and \textit{N}-methylimidazolium cations identified here, when permanently charged or integrated into an ionizable molecular scaffold, can influence a compound's mitochondrial-targeting behavior by modulating the balance between membrane permeability and charge-driven accumulation. The cationic fragments recovered here, the dimethyl quaternary ammonium and N-methylimidazolium groups, bear permanently charged rather than ionizable. Consequently, their accumulation may be directly regulated by the membrane potential, without the dependence on pKa and the transmembrane pH gradient that has been reported for ionizable amine-containing lipophilic cations \cite{finichiu2013mitochondrial}. Among dual-active compounds, the combination of a permanently charged cationic head group with a long alkyl chain is the most plausible structural basis for mitochondrial targeting in this dataset.
 
-Our results mainly support findings of the previous study on structural features for Caspase activation by Huang~\textit{et al.}~\cite{Huang2009}, which showed that cyclic alkyl ketones and alkyl halides were the most dominant features in the caspase-activating compounds; neither motif reached significance in the present dual-active foreground, in which no enriched fragment contains a ketone or a halogen. Our results further show a collection of structural motifs, such as lipophilic alkyl chains, phenolic motifs, and cationic head groups, may be responsible for dual-mitochondrial-caspase activation.
+Our results mainly support findings of the previous study on structural features for Caspase activation by Huang~\textit{et al.}~\cite{Huang2009}, which showed that cyclic alkyl ketones and alkyl halides were the most dominant features in the caspase-activating compounds. Our results further show a collection of structural motifs, such as lipophilic alkyl chains, phenolic motifs, and cationic head groups, may be associated with dual-mitochondrial-caspase toxicity.
 
 
 
@@ -1264,35 +1410,10 @@ Our results mainly support findings of the previous study on structural features
 \end{figure}
 
 
-% --- HepG2 activation pattern vs clinical DILI status ---------------------
-% ---------------------------------------------------------------------------
-%  HepG2 activation pattern vs clinical DILI status  -- CONDENSED
-%
-%  Every number below was recomputed from DILI_assay_link/make_fig_dili_rate_panels.py.
-%  Gold set = Held-223 + NCV-888 deduped (n = 1,098); 1,096 carry model
-%  probabilities. Measured in both HepG2 summary assays: 197. Measured in the
-%  MMP assay: 230. Measured in the Caspase-3/7 assay: 307.
-%
-%  The non-significance claim rests on Fisher's exact tests that the text no
-%  longer spells out. For the record: per-assay subsets give OR = 1.71
-%  (p = 0.37, n = 230) for MMP and OR = 1.04 (p = 1.0, n = 307) for
-%  Caspase-3/7; restricted to the 197 measured in both, OR = 1.96 (p = 0.310)
-%  and OR = 0.24 (p = 0.254). None is significant, so the claim holds on
-%  either subset.
-% ---------------------------------------------------------------------------
 
-% --- Reviewer point: the consensus assay models are plugged into the DILI
-% effort here, as grouping factors. Numbers recomputed from
-% DILI_assay_link/make_fig_dili_rate_panels.py, which also prints the detail
-% trimmed from the text below:
-%   panel (B) label sources: 197 compounds with two measured calls,
-%     143 with one measured and one predicted, 756 with two predicted
-%   leak-free agreement under a 5-fold CV cutoff: MMP 90.9% +/- 2.5%,
-%     Caspase-3/7 81.1% +/- 6.4% (the in-sample cutoff gives 95.2% / 85.0%,
-%     which is optimistic because that cutoff is fitted on the same compounds)
-%   non-significance: Fisher's exact, OR = 1.71 (p = 0.37, n = 230) for MMP and
-%     OR = 1.04 (p = 1.0, n = 307) for Caspase-3/7
-\paragraph{Relationship to Clinical DILI Status.}
+%model connection 
+
+\paragraph{Relationship to Clinical DILI Data.}
 
 To relate the assay models to the clinical endpoint, the consensus MMP and Caspase-3/7
 models were used as grouping factors on the gold-standard DILI reference set:
@@ -1347,18 +1468,16 @@ descriptive.
     }
     \label{fig:dili_invitro_pattern}
 \end{figure*}
-
-
 \subsubsection{Caspase Activations and Cell-Line-Specific Structural Motifs}
 
-The only study on Caspase-3/7 activation prior to the present work is Huang et al. [12], who considered a “pan-Caspase-3/7 activator” by combining data from 13 different cell types and taking their average, and also identified structural features associated with pan-caspase toxicity. However, this approach does not account for the potential effects of cell-type heterogeneity on Caspase-3/7 activation, as different cell types may exhibit substantially different responses to the same compound or biological event. Consequently, their approach cannot provide a finer-grained cross-cell-line analysis or characterize differences in activation patterns among the tested cell lines. Similarly, their weighted feature significance method combines structural features across cell types for pan-caspase toxicity and therefore has the same limitation. For caspase toxicity prediction, their model performed slightly worse than the classical Naive Bayes model, whereas our results show that graph-based approaches, particularly graph transformers, and consensus models generally achieved stronger predictive performance. In the following, we provide a comprehensive analysis of cross-cell-line caspase activation and identify cell-line-specific structural motifs that are selectively associated with activation in individual cell types.
+The only study on Caspase-3/7 activation prior to the present work is Huang et al. [12], who considered a “pan-Caspase-3/7 activator” by combining data from 13 different cell types and taking their average, and also identified structural features associated with pan-caspase toxicity. However, this approach does not account for the potential effects of cell-type heterogeneity on Caspase-3/7 activation, as different cell types may exhibit substantially different responses to the same compound or biological event. Consequently, their approach cannot provide a finer-grained cross-cell-line analysis or characterize differences in activation patterns among the tested cell lines. The weighted feature significance method combines structural features of the pan-caspase toxicity and thus suffers the same limitation. For caspase toxicity prediction, their model performed slightly worse than the classical Naive Bayes model, whereas our results show that graph-based approaches and their consensus ensembles generally achieved stronger predictive performance. In the following, we provide a comprehensive analysis of cross-cell-line caspase activation and identify cell-line-specific structural motifs that are selectively associated with activation in individual cell types.
 
 
 
 \paragraph{Chemical Structures of the Top Ten Most Broadly Active Compounds.}
 
-We first analyze the structures resulting in the Caspase-3/7 activation for the largest number of cell lines. The top ten compounds, plotted in \textbf{Figure \ref{fig:top10_structures}}, impacted a significant number, five to ten out of the fourteen cell lines tested and their structural similarity were analyzed using pairwise Tanimoto similarity shown in \ref{fig:top10_tanimoto}. 
-The similarity matrix in Figure~\ref{fig:top10_structures} reveals consistently low pairwise similarity across the set, indicating highly diverse structures can result in similarly broad caspase toxicity across multiple cell lines. We further performed a clustering analysis and extracted the common structure in each cluster. The Maximum Common Substructure (MCS)-based scaffold extraction was adopted, which is a cheminformatics approach used to identify the largest shared structural core among a group of compounds. Only two pairs of compounds exhibit notable scaffold overlap: compounds 2724411 and 11057 share a 25-atom scaffold, and compounds 62770 and 443939 share a 38-atom scaffold, as highlighted in Figure~\ref{fig:top10_structures}. The remaining six compounds form singleton clusters with no significant shared substructures.
+We first analyze the structures resulting in the Caspase-3/7 activation for the largest number of cell lines. The top ten compounds, plotted in \textbf{Figure \ref{fig:top10_structures}}, impacted a significant number, five to ten out of the fourteen cell lines tested and their structural similarity were analyzed using pairwise Tanimoto similarity shown in Figure \ref{fig:top10_tanimoto}. 
+The similarity matrix in Figure~\ref{fig:top10_tanimoto} reveals consistently low pairwise similarity across the set, indicating highly diverse structures can result in similarly broad caspase toxicity across multiple cell lines. We further performed a clustering analysis using $k$-means on a two-dimensional embedding (classical multidimensional scaling) of the pairwise Tanimoto distance matrix of ECFP4 fingerprints (Morgan, radius 2, 2{,}048 bits), where the number of clusters was determined by an elbow and silhouette sweep over $k = 2$--$9$ ($k = 5$, silhouette $= 0.443$), and extracted the common structure in each cluster. The Maximum Common Substructure (MCS)-based scaffold extraction was adopted, which is a cheminformatics approach used to identify the largest shared structural core among a group of compounds. Clusters were retained as chemically meaningful only where the within-cluster mean Tanimoto similarity exceeded a cutoff of 0.5. Only two pairs of compounds exhibit notable scaffold overlap: compounds 2724411 and 11057 (within-cluster similarity 0.675) share a 25-atom scaffold, and compounds 62770 and 443939 (0.855) share a 38-atom scaffold, as highlighted in Figure~\ref{fig:top10_structures}. The remaining six compounds fall below the similarity cutoff (within-cluster similarity $\leq 0.085$) and share no significant substructures.
 
 Despite this structural diversity, all compounds demonstrate activity across multiple cell lines, suggesting that Caspase-3/7 activation is not driven by a single conserved scaffold but instead may arise from diverse chemotypes associated with complex cytotoxic mechanisms.
 
@@ -1402,7 +1521,7 @@ Despite this structural diversity, all compounds demonstrate activity across mul
 
 
 \paragraph{Cell-Line-Specific Structural Motifs.}
-To assess whether structural features predict cell-line selectivity, BRICS fragment enrichment was applied to each cell line. A one-sided Fisher's exact test compared fragments enriched in compounds active in a given cell line against compounds active in other cell lines. The FDR threshold was set to $\alpha = 0.10$ because several per-cell-line foreground groups were small ($n = 10$--$19$ active compounds); at $\alpha = 0.05$ the test is severely underpowered for groups of this size. Six cell lines with fewer than ten active compounds were excluded from further analysis. For the remaining eight cell lines, HepG2 ($n = 303$) and SH-SY5Y ($n = 10$) returned zero significant fragments, while CHO-K1 ($n = 171$), Jurkat ($n = 48$), SK-N-SH ($n = 19$), H-4-II-E ($n = 19$), HEK293 ($n = 17$) and NIH 3T3 ($n = 12$) produced enriched fragments. Seven fragments were enriched in exactly one cell line; these are illustrated in \textbf{Figure~\ref{fig:brics_cellline_fragments}}, with full enrichment statistics provided in Supplementary Table S8. The four fragments recovered for NIH 3T3 were each also enriched in at least one other cell line and are therefore not cell-line-specific. Five of the seven cell-line-unique fragments also satisfy the conventional $\alpha = 0.05$. Given the small per-cell-line sample sizes and the relaxed FDR threshold needed to retain statistical power at this scale, these enrichments are exploratory associations rather than confirmed determinants of cell-line selectivity, and would benefit from independent validation in larger or orthogonal datasets. With that caveat, HEK293 showed the most distinct structural pattern among those tested: 1,1-dichloroethane (OR~$= \infty$, $p_{\text{adj}} = 0.013$), absent from every other cell line, together with chlorobenzene (OR~$= 6.3$, $p_{\text{adj}} = 0.063$). SK-N-SH uniquely enriched an epoxide fragment (OR~$= 46.1$, $p_{\text{adj}} = 0.032$). H-4-II-E uniquely enriched a tetramethylcyclohexene motif (OR~$= 73.5$, $p_{\text{adj}} = 0.005$) and an acetaldehyde fragment (OR~$= 46.1$, $p_{\text{adj}} = 0.023$). CHO-K1 uniquely enriched an acryloyl group (OR~$= 16.5$, $p_{\text{adj}} = 0.031$) and Jurkat a 2-chloroethyl group (OR~$= 24.2$, $p_{\text{adj}} = 0.088$).
+To assess whether structural features predict cell-line selectivity, BRICS fragment enrichment was applied to each cell line. A one-sided Fisher's exact test compared fragments enriched in compounds active in a given cell line against compounds active in other cell lines. The FDR threshold was set to $\alpha = 0.10$ because several per-cell-line foreground groups were small ($n = 10$--$19$ active compounds); at $\alpha = 0.05$ the test is severely underpowered for groups of this size. Six cell lines with fewer than ten active compounds were excluded from further analysis. For the remaining eight cell lines, HepG2 ($n = 303$) and SH-SY5Y ($n = 10$) returned zero significant fragments, while CHO-K1 ($n = 171$), Jurkat ($n = 48$), SK-N-SH ($n = 19$), H-4-II-E ($n = 19$), HEK293 ($n = 17$) and NIH 3T3 ($n = 12$) produced enriched fragments. Seven fragments were enriched in exactly one cell line; these are illustrated in \textbf{Figure~\ref{fig:brics_cellline_fragments}}, with full enrichment statistics provided in Supplementary Table S6. The four fragments recovered for NIH 3T3 were each also enriched in at least one other cell line and are therefore not cell-line-specific. Five of the seven cell-line-unique fragments also satisfy the conventional $\alpha = 0.05$. Given the small per-cell-line sample sizes and the relaxed FDR threshold needed to retain statistical power at this scale, these enrichments are exploratory associations rather than confirmed determinants of cell-line selectivity, and would benefit from independent validation in larger or orthogonal datasets. With that caveat, HEK293 showed the most distinct structural pattern among those tested: 1,1-dichloroethane (OR~$= \infty$, $p_{\text{adj}} = 0.013$), absent from every other cell line, together with chlorobenzene (OR~$= 6.3$, $p_{\text{adj}} = 0.063$). SK-N-SH uniquely enriched an epoxide fragment (OR~$= 46.1$, $p_{\text{adj}} = 0.032$). H-4-II-E uniquely enriched a tetramethylcyclohexene motif (OR~$= 73.5$, $p_{\text{adj}} = 0.005$) and an acetaldehyde fragment (OR~$= 46.1$, $p_{\text{adj}} = 0.023$). CHO-K1 uniquely enriched an acryloyl group (OR~$= 16.5$, $p_{\text{adj}} = 0.031$) and Jurkat a 2-chloroethyl group (OR~$= 24.2$, $p_{\text{adj}} = 0.088$).
 
 The observed differences in Caspase-3/7 activation across these cell lines can be attributed to the interplay between their chemical structures and the cell-specific capacity for biotransformation. In SK-N-SH neuroblastoma cells, the presence of an epoxide functional group introduces a highly reactive electrophilic center; this feature is capable of directly forming adducts with proteins and DNA, thereby triggering apoptotic signaling. Notably, neuroblastoma cells such as SK-N-SH lack certain detoxification enzymes (including microsomal glutathione S-transferase 1, or MGST1); this deficiency impairs the cells' ability to neutralize electrophilic intermediates, allowing these intermediates to persist and subsequently promote Caspase activation \cite{kelner2014absence}. Unlike in hepatic systems, CYP enzyme-mediated bioactivation is also relatively limited in SK-N-SH cells; this implies that in this specific cell line, direct chemical reactivity specifically the epoxide structure—rather than metabolic transformation, is the primary driver of apoptosis.
 In contrast, the situation is markedly different in H-4-II-E cells, which are derived from hepatocytes; this distinction is primarily attributable to their robust capacity for xenobiotic metabolism. These cells express inducible CYP1A1/CYP1A2 and other Phase I metabolic enzymes, enabling them to convert lipophilic compounds—such as 1,2,3,3-tetramethylcyclohexene into reactive epoxide intermediates. Concurrently, aldehyde-containing structures (e.g., acetaldehyde) can undergo further transformation via metabolic pathways involving alcohol dehydrogenase (ADH) and CYP2E1, thereby generating electrophilic metabolites \cite{kaisarevic2015differential,markovic2022effect}. It is well established that within hepatocyte systems, these reactive species are capable of activating apoptotic signaling cascades and promoting the activation of Caspase-3/7 \cite{michels2006resveratrol}. Consequently, the robust metabolic capacity of H-4-II-E cells amplifies chemical toxicity by converting relatively inert lipophilic precursors into active electrophilic reagents; this also explains why these cells exhibit heightened sensitivity compared to non-hepatic cell lines.
@@ -1778,7 +1897,7 @@ Regarding HEK293 cells, it is well established that halogenated hydrocarbons dis
 \section{Conclusion}
 % ============================================================
 
-Caspase-3/7 is a key biomarker and the final common pathway for cells to irreversibly enter apoptosis. Simultaneous monitoring of Caspase-3/7 activity and mitochondrial membrane potential (MMP) disruption can provide a mechanistically clear series of biomarkers for evaluating compound-induced apoptotic toxicity. We propose a graph-based QSAR modeling pipeline that can take public \emph{in vitro} and \emph{in vivo} biological datasets as input, preprocess for machine learning training, construct feature representations, and leverage advanced graph deep learning approaches, such as graph neural networks (GNNs) and graph transformers (GTs). Graph-based approaches, combined into a consensus model, gave the best or near-best performance for predicting Caspase-3/7 activation, MMP disruption, and \emph{in vivo} FDA-approved DILI. For example in predicting human hepatotoxicity, the full consensus model achieved an ROC-AUC of 0.643 and an F1 score of 0.731, exceeding the previous best model on the same DILI test data (ROC-AUC 0.63, F1 0.65) despite using only molecular graph structure. Moreover, we analyzed the mechanistic interplay between Caspase-3/7 and MMP disruption, and identified structural motifs that may be responsible for dual activation, such as fragments from the phenolic family, lipophilic chain family and complex ring systems. We also studied the impacts of cell types on Caspase-3/7 activation and extracted cell-type-specific structural motifs that are exclusively active for a chosen cell type.
+Caspase-3/7 is a key biomarker and the final common pathway for cells to irreversibly enter apoptosis. Simultaneous monitoring of Caspase-3/7 activity and mitochondrial membrane potential (MMP) disruption can provide a mechanistically clear series of biomarkers for evaluating compound-induced apoptotic toxicity. We propose a graph-based QSAR modeling pipeline that can take public \emph{in vitro} and \emph{in vivo} biological datasets as input, preprocess for machine learning training, construct feature representations, and leverage advanced graph deep learning approaches, such as graph neural networks (GNNs) and graph transformers (GTs). Graph-based approaches, combined into a consensus model, gave the best or near-best performance for predicting Caspase-3/7 activation, MMP disruption, and \emph{in vivo} FDA-approved DILI. For example in predicting human hepatotoxicity, the full consensus model achieved an ROC-AUC of 0.643 and an F1 score of 0.731, exceeding the previous best model on the same DILI test data (ROC-AUC 0.63, F1 0.65). Moreover, we analyzed the mechanistic interplay between Caspase-3/7 and MMP disruption, and identified structural motifs that may be associated with dual induction, such as fragments from the phenolic family, lipophilic chain family and aromatic ring systems. We also studied the impacts of cell types on Caspase-3/7 activation and extracted cell-type-specific structural motifs that are exclusively active for a chosen cell type.
 
 For future research directions, we will enhance our graph-based QSAR modeling pipeline by feeding large-scale literature-derived toxicological data. Large language model (LLM)- and agentic AI-driven data mining holds great potential to automatically extract large-scale toxicological knowledge from rapidly expanding scientific literature. Moreover, exploring the use of advanced LLMs for compound-induced toxicity prediction and conducting systematic comparisons with our graph-based QSAR approaches represent promising avenues for future work.
 
@@ -1786,13 +1905,13 @@ For future research directions, we will enhance our graph-based QSAR modeling pi
 
 The following files are available free of charge.
 \begin{itemize}
-  \item Supplementary Methods (PDF)
-  \item Supplementary Tables and Figures (PDF)
+  \item Supplementary Methods: Cell Line Descriptions, Graph Transformer Architectures, and Hyperparameter Settings
+  \item Supplementary Tables and Figures: Figure S1: Applicability domain train/test 5-nearest-neighbour Jaccard distance distributions for the Caspase-3/7 datasets. Table S1: Basis for selecting the Xu~\textit{et al.} ``Chemical Structure'' configuration - grid search over four feature-selection methods and five classifiers, ranked by validation ROC-AUC across the 10 cross-validation folds. Table S2: QSAR model performance on the MMP summary assay (AID 720637), paired by split protocol -- repeated random split, 10-fold cross-validation and scaffold split, each with 1:1 downsampled training followed by random up-sampling. Table S3: QSAR model performance on the Caspase-3/7 CHO-K1 assay (AID 1347037), paired by split protocol -- repeated random split, 10-fold cross-validation and scaffold split, each with 1:1 downsampled training followed by random up-sampling; then a single 80/10/10 up-sampled split and a 1:5 downsampled scaffold split. Table S4: QSAR model performance on the Caspase-3/7 HepG2 assay (AID 1347034 only), random up-sampling of the training set -- repeated random split, 10-fold cross-validation, and scaffold split. Table S5: QSAR model performance on the DILI held-out test set under the three split protocols with 1:1 downsampled training -- repeated random split, 10-fold cross-validation and scaffold split; both stages in every part. Table S6: Cell-line-specific structural motifs. Table S7: Per-model results on the expanded Tox21 DILI and DICT datasets of Xu~\textit{et al.}~[27]. Table S8: Hyperparameter ranges searched for the graph models on the expanded Tox21 DILI and DICT datasets. Table S9: Comparison with the best-performing models of Xu~\textit{et al.}~[27] on their DILI and DICT data sets. Figure S2: Graph model consensus compared with the best-performing model of Xu~\textit{et al.}~[27] (baseline) for predicting DICT potential
 \end{itemize}
 
 \section*{Data and Code Availability}
 
-We have released the Python code for our graph-based QSAR modeling pipeline and all the datasets used in this study, which are publicly available on GitHub at \url{https://github.com/yaminichitikela/qsar_project_dili}.
+We have released the Python (version 3.9.25) code for our graph-based QSAR modeling pipeline and all the datasets used in this study, which are publicly available on GitHub at \url{https://github.com/yaminichitikela/qsar_project_dili}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% If you are using classical BibTeX rather than biblatex,

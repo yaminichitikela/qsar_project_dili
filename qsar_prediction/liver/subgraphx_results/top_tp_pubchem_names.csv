@@ -1,0 +1,21 @@
+rank,prob,cid,iupac_name,common_name,highlighted,smiles,model
+1,0.774,3663.0,"9,11,13,16,18,20-hexahydroxy-5,24-dimethyloctacyclo[13.11.1.12,10.03,8.04,25.019,27.021,26.014,28]octacosa-1(26),2,4(25),5,8,10,12,14(28),15(27),16,18,20,23-tridecaene-7,22-dione","9,11,13,16,18,20-hexahydroxy-5,24-dimethyl-octacyclo[13.11.1.12,10.03,8.04,25.019,27.021,26.014,28]octacosa-1(26),2,4(25),5,8,10,12,14(28),15(27),16,18,20,23-tridecaene-7,22-quinone",15/38,Cc1cc(=O)c2c(O)c3c(O)cc(O)c4c5c(O)cc(O)c6c(=O)c7c(O)cc(C)c8c1c2c(c34)c(c65)c78,Graphormer
+2,0.7,3562.0,"2-bromo-2-chloro-1,1,1-trifluoroethane","2-bromo-2-chloro-1,1,1-trifluoro-ethane",3/7,FC(F)(F)C(Cl)Br,Graphormer
+3,0.696,5070.0,"6-(trifluoromethoxy)-1,3-benzothiazol-2-amine","[6-(trifluoromethoxy)-1,3-benzothiazol-2-yl]amine",4/15,N=c1[nH]c2ccc(OC(F)(F)F)cc2s1,Graphormer
+4,0.682,4993.0,"5-(4-chlorophenyl)-6-ethylpyrimidine-2,4-diamine",[2-amino-5-(4-chlorophenyl)-6-ethyl-pyrimidin-4-yl]amine,5/17,CCc1[nH]c(=N)[nH]c(=N)c1-c1ccc(Cl)cc1,Graphormer
+5,0.679,3902.0,"4-[(4-cyanophenyl)-(1,2,4-triazol-1-yl)methyl]benzonitrile","4-[(4-cyanophenyl)-(1,2,4-triazol-1-yl)methyl]benzonitrile",4/22,N#Cc1ccc(C(c2ccc(C#N)cc2)n2cncn2)cc1,Graphormer
+6,0.675,,not found,'id',4/33,CC(C)=Nc1cc2c(cc1Nc1ccc(Cl)cc1)Nc1ccccc1N2c1ccc(Cl)cc1,Graphormer
+7,0.669,3598.0,"3,4,6-trichloro-2-[(2,3,5-trichloro-6-hydroxyphenyl)methyl]phenol","3,4,6-trichloro-2-(2,3,5-trichloro-6-hydroxy-benzyl)phenol",6/21,Oc1c(Cl)cc(Cl)c(Cl)c1Cc1c(O)c(Cl)cc(Cl)c1Cl,Graphormer
+8,0.666,11597571.0,"3-[1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-ylpyrazol-4-yl)pyridin-2-amine","[3-[1-(2,6-dichloro-3-fluoro-phenyl)ethoxy]-5-[1-(4-piperidyl)pyrazol-4-yl]-2-pyridyl]amine",6/30,CC(Oc1cc(-c2cnn(C3CCNCC3)c2)c[nH]c1=N)c1c(Cl)ccc(F)c1Cl,Graphormer
+9,0.664,42611257.0,"N-[3-[5-(4-chlorophenyl)-1H-pyrrolo[2,3-b]pyridine-3-carbonyl]-2,4-difluorophenyl]propane-1-sulfonamide","N-[3-[5-(4-chlorophenyl)-1H-pyrrolo[2,3-b]pyridine-3-carbonyl]-2,4-difluoro-phenyl]propane-1-sulfonamide",3/33,CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(Cl)cc4)cc23)c1F,Graphormer
+10,0.662,14403.0,"11-methoxy-6,8,19-trioxapentacyclo[10.7.0.02,9.03,7.013,17]nonadeca-1,4,9,11,13(17)-pentaene-16,18-dione","11-methoxy-6,8,19-trioxapentacyclo[10.7.0.02,9.03,7.013,17]nonadeca-1,4,9,11,13(17)-pentaene-16,18-quinone",10/23,COc1cc2c(c3oc(=O)c4c(c13)CCC4=O)C1C=COC1O2,Graphormer
+1,0.814,,not found,'id',10/33,CC(C)=Nc1cc2c(cc1Nc1ccc(Cl)cc1)Nc1ccccc1N2c1ccc(Cl)cc1,GraphGPS
+2,0.812,16231.0,"3,5-diamino-6-chloro-N-(diaminomethylidene)pyrazine-2-carboxamide","3,5-diamino-6-chloro-N-(diaminomethylene)pyrazinamide",5/15,N=C(N)NC(=O)c1nc(Cl)c(=N)[nH]c1N,GraphGPS
+3,0.811,5070.0,"6-(trifluoromethoxy)-1,3-benzothiazol-2-amine","[6-(trifluoromethoxy)-1,3-benzothiazol-2-yl]amine",4/15,N=c1[nH]c2ccc(OC(F)(F)F)cc2s1,GraphGPS
+4,0.81,3899.0,"5-methyl-N-[4-(trifluoromethyl)phenyl]-1,2-oxazole-4-carboxamide",5-methyl-N-[4-(trifluoromethyl)phenyl]isoxazole-4-carboxamide,5/19,Cc1oncc1C(=O)Nc1ccc(C(F)(F)F)cc1,GraphGPS
+5,0.809,5042.0,2-[(4-chlorobenzoyl)amino]-3-(2-oxo-1H-quinolin-4-yl)propanoic acid,2-[(4-chlorobenzoyl)amino]-3-(2-keto-1H-quinolin-4-yl)propionic acid,7/26,O=C(NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)O)c1ccc(Cl)cc1,GraphGPS
+6,0.809,3598.0,"3,4,6-trichloro-2-[(2,3,5-trichloro-6-hydroxyphenyl)methyl]phenol","3,4,6-trichloro-2-(2,3,5-trichloro-6-hydroxy-benzyl)phenol",10/21,Oc1c(Cl)cc(Cl)c(Cl)c1Cc1c(O)c(Cl)cc(Cl)c1Cl,GraphGPS
+7,0.809,3902.0,"4-[(4-cyanophenyl)-(1,2,4-triazol-1-yl)methyl]benzonitrile","4-[(4-cyanophenyl)-(1,2,4-triazol-1-yl)methyl]benzonitrile",5/22,N#Cc1ccc(C(c2ccc(C#N)cc2)n2cncn2)cc1,GraphGPS
+8,0.805,216239.0,4-[4-[[4-chloro-3-(trifluoromethyl)phenyl]carbamoylamino]phenoxy]-N-methylpyridine-2-carboxamide,4-[4-[[4-chloro-3-(trifluoromethyl)phenyl]carbamoylamino]phenoxy]-N-methyl-picolinamide,7/32,CNC(=O)c1cc(Oc2ccc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)cc2)ccn1,GraphGPS
+9,0.804,41781.0,1-[[4-(3-methylanilino)-3-pyridinyl]sulfonyl]-3-propan-2-ylurea,1-isopropyl-3-[[4-(m-toluidino)-3-pyridyl]sulfonyl]urea,7/24,Cc1cccc(N=c2cc[nH]cc2S(=O)(=O)NC(=O)NC(C)C)c1,GraphGPS
+10,0.803,3086685.0,N-methyl-2-[[3-(2-pyridin-2-ylethenyl)-1H-indazol-6-yl]sulfanyl]benzamide,N-methyl-2-[[3-[2-(2-pyridyl)vinyl]-1H-indazol-6-yl]thio]benzamide,6/28,CNC(=O)c1ccccc1Sc1ccc2c(C=Cc3ccccn3)[nH]nc2c1,GraphGPS

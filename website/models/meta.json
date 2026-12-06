@@ -1,0 +1,33 @@
+{
+  "assay": "PubChem AID 720635 (mitochondrial membrane potential, HepG2)",
+  "n_train": 1808,
+  "n_val": 740,
+  "n_test": 925,
+  "ad_threshold": 0.6504207066729581,
+  "test_metrics": {
+    "Random Forest": {
+      "ROC-AUC": 0.8886,
+      "PR-AUC": 0.8183,
+      "F1": 0.704,
+      "MCC": 0.5599
+    },
+    "SVM": {
+      "ROC-AUC": 0.8763,
+      "PR-AUC": 0.7643,
+      "F1": 0.7055,
+      "MCC": 0.5626
+    },
+    "XGBoost": {
+      "ROC-AUC": 0.8802,
+      "PR-AUC": 0.787,
+      "F1": 0.6967,
+      "MCC": 0.5485
+    },
+    "Consensus (RF+SVM+XGB)": {
+      "ROC-AUC": 0.8927,
+      "PR-AUC": 0.8205,
+      "F1": 0.7215,
+      "MCC": 0.5873
+    }
+  }
+}

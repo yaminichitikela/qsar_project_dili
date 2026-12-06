@@ -1,0 +1,102 @@
+{
+ "DICT|Assay (new) + Structure": {
+  "auc": "0.82\u00b10.02",
+  "ba": "0.76\u00b10.02",
+  "cut": 60,
+  "mcc": "0.53\u00b10.05",
+  "model": "XGboost",
+  "na": 23,
+  "ns": 37,
+  "sel": "XGboost"
+ },
+ "DICT|Assay (old) + Structure": {
+  "auc": "0.83\u00b10.02",
+  "ba": "0.77\u00b10.02",
+  "cut": 60,
+  "mcc": "0.53\u00b10.04",
+  "model": "XGboost",
+  "na": 18,
+  "ns": 42,
+  "sel": "XGboost"
+ },
+ "DICT|Assay only (new)": {
+  "auc": "0.69\u00b10.02",
+  "ba": "0.66\u00b10.02",
+  "cut": 20,
+  "mcc": "0.34\u00b10.04",
+  "model": "XGboost",
+  "na": 20,
+  "ns": 0,
+  "sel": "XGboost"
+ },
+ "DICT|Assay only (old)": {
+  "auc": "0.66\u00b10.04",
+  "ba": "0.65\u00b10.03",
+  "cut": 60,
+  "mcc": "0.30\u00b10.07",
+  "model": "XGboost",
+  "na": 60,
+  "ns": 0,
+  "sel": "XGboost"
+ },
+ "DICT|Structure only": {
+  "auc": "0.80\u00b10.04",
+  "ba": "0.76\u00b10.03",
+  "cut": 100,
+  "mcc": "0.51\u00b10.06",
+  "model": "NB",
+  "na": 0,
+  "ns": 100,
+  "sel": "XGboost"
+ },
+ "DILI|Assay (new) + Structure": {
+  "auc": "0.74\u00b10.03",
+  "ba": "0.70\u00b10.02",
+  "cut": 160,
+  "mcc": "0.41\u00b10.04",
+  "model": "XGboost",
+  "na": 71,
+  "ns": 89,
+  "sel": "XGboost"
+ },
+ "DILI|Assay (old) + Structure": {
+  "auc": "0.74\u00b10.03",
+  "ba": "0.69\u00b10.02",
+  "cut": 160,
+  "mcc": "0.40\u00b10.04",
+  "model": "XGboost",
+  "na": 67,
+  "ns": 93,
+  "sel": "XGboost"
+ },
+ "DILI|Assay only (new)": {
+  "auc": "0.65\u00b10.03",
+  "ba": "0.62\u00b10.02",
+  "cut": 40,
+  "mcc": "0.26\u00b10.04",
+  "model": "RF",
+  "na": 40,
+  "ns": 0,
+  "sel": "XGboost"
+ },
+ "DILI|Assay only (old)": {
+  "auc": "0.62\u00b10.03",
+  "ba": "0.61\u00b10.02",
+  "cut": 60,
+  "mcc": "0.23\u00b10.05",
+  "model": "RF",
+  "na": 60,
+  "ns": 0,
+  "sel": "XGboost"
+ },
+ "DILI|Structure only": {
+  "auc": "0.73\u00b10.03",
+  "ba": "0.70\u00b10.02",
+  "cut": 160,
+  "mcc": "0.40\u00b10.04",
+  "model": "NB",
+  "na": 0,
+  "ns": 160,
+  "sel": "XGboost"
+ }
+}
